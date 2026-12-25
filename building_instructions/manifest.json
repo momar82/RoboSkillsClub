@@ -1,0 +1,994 @@
+{
+  "schema_version": "1.0",
+  "studio_version": "0.2.0",
+  "default_robot_id": "ws_base_robot_mecanum",
+  "kit_catalog": {
+    "kit_part_number": "70211",
+    "kit_name": "WorldSkills Autonomous Mobile Robotics FULL Collection",
+    "json_file": "Kit_70211_WorldSkills_AMR/kit_70211_parts_list.json",
+    "csv_file": "Kit_70211_WorldSkills_AMR/kit_70211_parts_list.csv",
+    "md_file": "Kit_70211_WorldSkills_AMR/kit_70211_parts_list.md",
+    "total_line_items": 141
+  },
+  "robots": [
+    {
+      "id": "ws_base_robot_mecanum",
+      "name": "WS Base Robot Mecanum",
+      "subtitle": "WorldSkills AMR 4WD Mecanum Base Robot \u2014 Animated 3D Sub-Steps",
+      "manual_version": "V1.15",
+      "drive_type": "4wd_mecanum",
+      "folder": "WS_Base_Robot_Mecanum",
+      "html_entry": "WS_Base_Robot_Mecanum/BUILDING_INSTRUCTIONS.html",
+      "md_entry": "WS_Base_Robot_Mecanum/BUILDING_INSTRUCTIONS.md",
+      "parts_json": "WS_Base_Robot_Mecanum/parts_list.json",
+      "hero_image": "WS_Base_Robot_Mecanum/images/hero_overview.png",
+      "exploded_image": "WS_Base_Robot_Mecanum/images/architecture_exploded.png",
+      "total_main_steps": 12,
+      "total_sub_steps": 37,
+      "unique_part_types": 37,
+      "total_part_instances": 330,
+      "phases": [
+        {
+          "id": "phase-1",
+          "title": "Phase 1: Base Chassis & Mecanum Drivetrain (Level 0)",
+          "steps": [
+            {
+              "step": 1,
+              "anchor": "step-1",
+              "title": "Build the Main Chassis Frame (U-Channels & Crossbars)",
+              "sub_steps": 3,
+              "image": "WS_Base_Robot_Mecanum/images/step_01.png"
+            },
+            {
+              "step": 2,
+              "anchor": "step-2",
+              "title": "Install Clover Motor Mounts & 4\u00d7 Maverick 50.9:1 Motors",
+              "sub_steps": 4,
+              "image": "WS_Base_Robot_Mecanum/images/step_02.png"
+            },
+            {
+              "step": 3,
+              "anchor": "step-3",
+              "title": "Assemble the Right-Angle Miter Gears, Axles & Bearings",
+              "sub_steps": 5,
+              "image": "WS_Base_Robot_Mecanum/images/step_03.png"
+            },
+            {
+              "step": 4,
+              "anchor": "step-4",
+              "title": "Assemble & Mount the 4\u00d7 100mm Slim Mecanum Wheels",
+              "sub_steps": 4,
+              "image": "WS_Base_Robot_Mecanum/images/step_04.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-2",
+          "title": "Phase 2: Level 1 Deck \u2014 Base Plate, Titans & LiDARs",
+          "steps": [
+            {
+              "step": 5,
+              "anchor": "step-5",
+              "title": "Attach Level 1 Base Plate B & 4\u00d7 Level-1 Vertical Columns",
+              "sub_steps": 3,
+              "image": "WS_Base_Robot_Mecanum/images/step_05.png"
+            },
+            {
+              "step": 6,
+              "anchor": "step-6",
+              "title": "Mount the 2\u00d7 Titan Quad Motor Controllers (Level 1)",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Mecanum/images/step_06.png"
+            },
+            {
+              "step": 7,
+              "anchor": "step-7",
+              "title": "Mount Front & Rear T-Mini LiDARs & LiDAR Control Units",
+              "sub_steps": 3,
+              "image": "WS_Base_Robot_Mecanum/images/step_07.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-3",
+          "title": "Phase 3: Level 2 Deck \u2014 Power, Compute & Batteries",
+          "steps": [
+            {
+              "step": 8,
+              "anchor": "step-8",
+              "title": "Attach the Level 2 Middle Deck (Base Plate B #2)",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Mecanum/images/step_08.png"
+            },
+            {
+              "step": 9,
+              "anchor": "step-9",
+              "title": "Mount the HCPDB & VMX2 Robotics Controller (Level 2)",
+              "sub_steps": 3,
+              "image": "WS_Base_Robot_Mecanum/images/step_09.png"
+            },
+            {
+              "step": 10,
+              "anchor": "step-10",
+              "title": "Install Side-Mounted Batteries & 4\u00d7 Level-2 Columns",
+              "sub_steps": 3,
+              "image": "WS_Base_Robot_Mecanum/images/step_10.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-4",
+          "title": "Phase 4: Level 3 \u2014 Top Plate, Control Panel & LED Tower",
+          "steps": [
+            {
+              "step": 11,
+              "anchor": "step-11",
+              "title": "Mount Control Panel Housing, LED Interface Board & Top Plate",
+              "sub_steps": 3,
+              "image": "WS_Base_Robot_Mecanum/images/step_11.png"
+            },
+            {
+              "step": 12,
+              "anchor": "step-12",
+              "title": "Install Power Control Panel V2 (E-Stop) & LED Light Tower",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Mecanum/images/step_12.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ws_base_robot_diff_all_terrain",
+      "name": "WS Base Robot Diff Drive (All-Terrain)",
+      "subtitle": "WorldSkills AMR 4WD All-Terrain Differential Drive \u2014 125mm Treaded Wheels",
+      "manual_version": "V2.0",
+      "drive_type": "4wd_diff",
+      "folder": "WS_Base_Robot_Diff_Drive_All_Terrain",
+      "html_entry": "WS_Base_Robot_Diff_Drive_All_Terrain/BUILDING_INSTRUCTIONS.html",
+      "md_entry": "WS_Base_Robot_Diff_Drive_All_Terrain/BUILDING_INSTRUCTIONS.md",
+      "parts_json": "WS_Base_Robot_Diff_Drive_All_Terrain/parts_list.json",
+      "hero_image": "WS_Base_Robot_Diff_Drive_All_Terrain/images/hero_overview.png",
+      "exploded_image": "WS_Base_Robot_Diff_Drive_All_Terrain/images/architecture_exploded.png",
+      "total_main_steps": 12,
+      "total_sub_steps": 22,
+      "unique_part_types": 40,
+      "total_part_instances": 358,
+      "measured_geometry": {
+        "robot_id": "ws_base_robot_diff_all_terrain",
+        "source_step": "WS Base Robot Diff Drive All Terrain.STEP",
+        "bbox_min_mm": [
+          -476.7,
+          -181.2,
+          -340.5
+        ],
+        "bbox_max_mm": [
+          44.7,
+          283.7,
+          52.5
+        ],
+        "span_x_mm": 521.5,
+        "span_y_height_mm": 464.9,
+        "span_z_mm": 393.0,
+        "scene_js_mb": 30.01
+      },
+      "phases": [
+        {
+          "id": "phase-1",
+          "title": "Phase 1: Base Chassis & Drivetrain (Level 0)",
+          "steps": [
+            {
+              "step": 1,
+              "anchor": "step-1",
+              "title": "Build Main Chassis Frame (U-Channels & Crossbars)",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_All_Terrain/images/step_01.png"
+            },
+            {
+              "step": 2,
+              "anchor": "step-2",
+              "title": "Install Clover Motor Mounts & 4\u00d7 Maverick 50.9:1 Motors",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_All_Terrain/images/step_02.png"
+            },
+            {
+              "step": 3,
+              "anchor": "step-3",
+              "title": "Assemble Miter/Bevel Gears, Hex Shafts & Flanged Bearings",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_All_Terrain/images/step_03.png"
+            },
+            {
+              "step": 4,
+              "anchor": "step-4",
+              "title": "Assemble & Mount 4\u00d7 125mm All-Terrain Wheels",
+              "sub_steps": 1,
+              "image": "WS_Base_Robot_Diff_Drive_All_Terrain/images/step_04.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-2",
+          "title": "Phase 2: Level 1 Deck \u2014 Base Plate, Titans & LiDARs",
+          "steps": [
+            {
+              "step": 5,
+              "anchor": "step-5",
+              "title": "Attach Level 1 Base Plate B & Vertical Columns",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_All_Terrain/images/step_05.png"
+            },
+            {
+              "step": 6,
+              "anchor": "step-6",
+              "title": "Mount 2\u00d7 Titan Quad Motor Controllers (Level 1)",
+              "sub_steps": 1,
+              "image": "WS_Base_Robot_Diff_Drive_All_Terrain/images/step_06.png"
+            },
+            {
+              "step": 7,
+              "anchor": "step-7",
+              "title": "Mount Front & Rear T-Mini LiDARs & Control Units",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_All_Terrain/images/step_07.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-3",
+          "title": "Phase 3: Level 2 Deck \u2014 Power, VMX2 & Batteries",
+          "steps": [
+            {
+              "step": 8,
+              "anchor": "step-8",
+              "title": "Attach Level 2 Middle Deck (Base Plate B #2)",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_All_Terrain/images/step_08.png"
+            },
+            {
+              "step": 9,
+              "anchor": "step-9",
+              "title": "Mount HCPDB Power Board & VMX2 Robotics Controller",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_All_Terrain/images/step_09.png"
+            },
+            {
+              "step": 10,
+              "anchor": "step-10",
+              "title": "Install Side-Mounted 12V Batteries & Level-2 Columns",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_All_Terrain/images/step_10.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-4",
+          "title": "Phase 4: Level 3 \u2014 Top Plate, Control Panel & LED Tower",
+          "steps": [
+            {
+              "step": 11,
+              "anchor": "step-11",
+              "title": "Mount Control Panel Housing, LED Interface & Top Plate",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_All_Terrain/images/step_11.png"
+            },
+            {
+              "step": 12,
+              "anchor": "step-12",
+              "title": "Install Power Control Panel V2 (E-Stop) & LED Light Tower",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_All_Terrain/images/step_12.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ws_base_robot_diff_reg_wheel",
+      "name": "WS Base Robot Diff Drive (Regular Wheel)",
+      "subtitle": "WorldSkills AMR 4WD Differential Drive \u2014 100mm High-Grip Drive Wheels",
+      "manual_version": "V2.0",
+      "drive_type": "4wd_diff",
+      "folder": "WS_Base_Robot_Diff_Drive_Reg_Wheel",
+      "html_entry": "WS_Base_Robot_Diff_Drive_Reg_Wheel/BUILDING_INSTRUCTIONS.html",
+      "md_entry": "WS_Base_Robot_Diff_Drive_Reg_Wheel/BUILDING_INSTRUCTIONS.md",
+      "parts_json": "WS_Base_Robot_Diff_Drive_Reg_Wheel/parts_list.json",
+      "hero_image": "WS_Base_Robot_Diff_Drive_Reg_Wheel/images/hero_overview.png",
+      "exploded_image": "WS_Base_Robot_Diff_Drive_Reg_Wheel/images/architecture_exploded.png",
+      "total_main_steps": 12,
+      "total_sub_steps": 22,
+      "unique_part_types": 35,
+      "total_part_instances": 330,
+      "measured_geometry": {
+        "robot_id": "ws_base_robot_diff_reg_wheel",
+        "source_step": "WS Base Robot Diff Drive Reg Wheel.STEP",
+        "bbox_min_mm": [
+          -456.5,
+          -97.5,
+          -325.5
+        ],
+        "bbox_max_mm": [
+          0.0,
+          271.1,
+          37.5
+        ],
+        "span_x_mm": 456.5,
+        "span_y_height_mm": 368.6,
+        "span_z_mm": 363.0,
+        "scene_js_mb": 27.5
+      },
+      "phases": [
+        {
+          "id": "phase-1",
+          "title": "Phase 1: Base Chassis & Drivetrain (Level 0)",
+          "steps": [
+            {
+              "step": 1,
+              "anchor": "step-1",
+              "title": "Build Main Chassis Frame (U-Channels & Crossbars)",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_Reg_Wheel/images/step_01.png"
+            },
+            {
+              "step": 2,
+              "anchor": "step-2",
+              "title": "Install Clover Motor Mounts & 4\u00d7 Maverick 50.9:1 Motors",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_Reg_Wheel/images/step_02.png"
+            },
+            {
+              "step": 3,
+              "anchor": "step-3",
+              "title": "Assemble Miter/Bevel Gears, Hex Shafts & Flanged Bearings",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_Reg_Wheel/images/step_03.png"
+            },
+            {
+              "step": 4,
+              "anchor": "step-4",
+              "title": "Assemble & Mount 4\u00d7 100mm Drive Wheels (50A)",
+              "sub_steps": 1,
+              "image": "WS_Base_Robot_Diff_Drive_Reg_Wheel/images/step_04.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-2",
+          "title": "Phase 2: Level 1 Deck \u2014 Base Plate, Titans & LiDARs",
+          "steps": [
+            {
+              "step": 5,
+              "anchor": "step-5",
+              "title": "Attach Level 1 Base Plate B & Vertical Columns",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_Reg_Wheel/images/step_05.png"
+            },
+            {
+              "step": 6,
+              "anchor": "step-6",
+              "title": "Mount 2\u00d7 Titan Quad Motor Controllers (Level 1)",
+              "sub_steps": 1,
+              "image": "WS_Base_Robot_Diff_Drive_Reg_Wheel/images/step_06.png"
+            },
+            {
+              "step": 7,
+              "anchor": "step-7",
+              "title": "Mount Front & Rear T-Mini LiDARs & Control Units",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_Reg_Wheel/images/step_07.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-3",
+          "title": "Phase 3: Level 2 Deck \u2014 Power, VMX2 & Batteries",
+          "steps": [
+            {
+              "step": 8,
+              "anchor": "step-8",
+              "title": "Attach Level 2 Middle Deck (Base Plate B #2)",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_Reg_Wheel/images/step_08.png"
+            },
+            {
+              "step": 9,
+              "anchor": "step-9",
+              "title": "Mount HCPDB Power Board & VMX2 Robotics Controller",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_Reg_Wheel/images/step_09.png"
+            },
+            {
+              "step": 10,
+              "anchor": "step-10",
+              "title": "Install Side-Mounted 12V Batteries & Level-2 Columns",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_Reg_Wheel/images/step_10.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-4",
+          "title": "Phase 4: Level 3 \u2014 Top Plate, Control Panel & LED Tower",
+          "steps": [
+            {
+              "step": 11,
+              "anchor": "step-11",
+              "title": "Mount Control Panel Housing, LED Interface & Top Plate",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_Reg_Wheel/images/step_11.png"
+            },
+            {
+              "step": 12,
+              "anchor": "step-12",
+              "title": "Install Power Control Panel V2 (E-Stop) & LED Light Tower",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_Diff_Drive_Reg_Wheel/images/step_12.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ws_base_robot_xdrive",
+      "name": "WS Base Robot X-Drive (Holonomic Omni)",
+      "subtitle": "WorldSkills AMR 4WD 45\u00b0 X-Drive Holonomic \u2014 4\u00d7 100mm Omni Wheels",
+      "manual_version": "V2.0",
+      "drive_type": "4wd_xdrive",
+      "folder": "WS_Base_Robot_X_Drive",
+      "html_entry": "WS_Base_Robot_X_Drive/BUILDING_INSTRUCTIONS.html",
+      "md_entry": "WS_Base_Robot_X_Drive/BUILDING_INSTRUCTIONS.md",
+      "parts_json": "WS_Base_Robot_X_Drive/parts_list.json",
+      "hero_image": "WS_Base_Robot_X_Drive/images/hero_overview.png",
+      "exploded_image": "WS_Base_Robot_X_Drive/images/architecture_exploded.png",
+      "total_main_steps": 12,
+      "total_sub_steps": 21,
+      "unique_part_types": 34,
+      "total_part_instances": 330,
+      "measured_geometry": {
+        "robot_id": "ws_base_robot_xdrive",
+        "source_step": "WS Base Robot X-Drive.STEP",
+        "bbox_min_mm": [
+          -483.0,
+          -81.9,
+          -339.0
+        ],
+        "bbox_max_mm": [
+          51.0,
+          216.2,
+          51.0
+        ],
+        "span_x_mm": 534.0,
+        "span_y_height_mm": 298.1,
+        "span_z_mm": 390.0,
+        "scene_js_mb": 33.76
+      },
+      "phases": [
+        {
+          "id": "phase-1",
+          "title": "Phase 1: Base Chassis & Drivetrain (Level 0)",
+          "steps": [
+            {
+              "step": 1,
+              "anchor": "step-1",
+              "title": "Build Main Chassis Frame (U-Channels & Crossbars)",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_X_Drive/images/step_01.png"
+            },
+            {
+              "step": 2,
+              "anchor": "step-2",
+              "title": "Install Clover Motor Mounts & 4\u00d7 Maverick 50.9:1 Motors",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_X_Drive/images/step_02.png"
+            },
+            {
+              "step": 3,
+              "anchor": "step-3",
+              "title": "Assemble Miter/Bevel Gears, Hex Shafts & Flanged Bearings",
+              "sub_steps": 1,
+              "image": "WS_Base_Robot_X_Drive/images/step_03.png"
+            },
+            {
+              "step": 4,
+              "anchor": "step-4",
+              "title": "Assemble & Mount 4\u00d7 100mm Omni Wheels (45\u00b0 X-Drive)",
+              "sub_steps": 1,
+              "image": "WS_Base_Robot_X_Drive/images/step_04.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-2",
+          "title": "Phase 2: Level 1 Deck \u2014 Base Plate, Titans & LiDARs",
+          "steps": [
+            {
+              "step": 5,
+              "anchor": "step-5",
+              "title": "Attach Level 1 Base Plate B & Vertical Columns",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_X_Drive/images/step_05.png"
+            },
+            {
+              "step": 6,
+              "anchor": "step-6",
+              "title": "Mount 2\u00d7 Titan Quad Motor Controllers (Level 1)",
+              "sub_steps": 1,
+              "image": "WS_Base_Robot_X_Drive/images/step_06.png"
+            },
+            {
+              "step": 7,
+              "anchor": "step-7",
+              "title": "Mount Front & Rear T-Mini LiDARs & Control Units",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_X_Drive/images/step_07.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-3",
+          "title": "Phase 3: Level 2 Deck \u2014 Power, VMX2 & Batteries",
+          "steps": [
+            {
+              "step": 8,
+              "anchor": "step-8",
+              "title": "Attach Level 2 Middle Deck (Base Plate B #2)",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_X_Drive/images/step_08.png"
+            },
+            {
+              "step": 9,
+              "anchor": "step-9",
+              "title": "Mount HCPDB Power Board & VMX2 Robotics Controller",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_X_Drive/images/step_09.png"
+            },
+            {
+              "step": 10,
+              "anchor": "step-10",
+              "title": "Install Side-Mounted 12V Batteries & Level-2 Columns",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_X_Drive/images/step_10.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-4",
+          "title": "Phase 4: Level 3 \u2014 Top Plate, Control Panel & LED Tower",
+          "steps": [
+            {
+              "step": 11,
+              "anchor": "step-11",
+              "title": "Mount Control Panel Housing, LED Interface & Top Plate",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_X_Drive/images/step_11.png"
+            },
+            {
+              "step": 12,
+              "anchor": "step-12",
+              "title": "Install Power Control Panel V2 (E-Stop) & LED Light Tower",
+              "sub_steps": 2,
+              "image": "WS_Base_Robot_X_Drive/images/step_12.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bordeaux_training_robot",
+      "name": "Bordeaux WorldSkills Training Robot",
+      "subtitle": "Full WorldSkills Competition Training AMR with Sensors & Manipulation Stack",
+      "manual_version": "V2.0",
+      "drive_type": "4wd_mecanum",
+      "folder": "Bordeaux_Training_Robot",
+      "html_entry": "Bordeaux_Training_Robot/BUILDING_INSTRUCTIONS.html",
+      "md_entry": "Bordeaux_Training_Robot/BUILDING_INSTRUCTIONS.md",
+      "parts_json": "Bordeaux_Training_Robot/parts_list.json",
+      "hero_image": "Bordeaux_Training_Robot/images/hero_overview.png",
+      "exploded_image": "Bordeaux_Training_Robot/images/architecture_exploded.png",
+      "total_main_steps": 7,
+      "total_sub_steps": 10,
+      "unique_part_types": 73,
+      "total_part_instances": 163,
+      "measured_geometry": {
+        "robot_id": "bordeaux_training_robot",
+        "source_step": "Bordeaux_Training_Robot.stp",
+        "bbox_min_mm": [
+          -252.2,
+          -86.8,
+          -309.7
+        ],
+        "bbox_max_mm": [
+          117.5,
+          566.7,
+          258.0
+        ],
+        "span_x_mm": 369.7,
+        "span_y_height_mm": 653.5,
+        "span_z_mm": 567.7,
+        "scene_js_mb": 28.77
+      },
+      "phases": [
+        {
+          "id": "phase-1",
+          "title": "Phase 1: Base Chassis & Drivetrain",
+          "steps": [
+            {
+              "step": 1,
+              "anchor": "step-1",
+              "title": "Assemble Lower U-Channel & Bracket Chassis Frame",
+              "sub_steps": 2,
+              "image": "Bordeaux_Training_Robot/images/step_01.png"
+            },
+            {
+              "step": 2,
+              "anchor": "step-2",
+              "title": "Install Maverick Motors, Gears, Shafts & Bearings",
+              "sub_steps": 2,
+              "image": "Bordeaux_Training_Robot/images/step_02.png"
+            },
+            {
+              "step": 3,
+              "anchor": "step-3",
+              "title": "Mount Drive Wheels & Hub Assemblies",
+              "sub_steps": 1,
+              "image": "Bordeaux_Training_Robot/images/step_03.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-2",
+          "title": "Phase 2: Electronics, Power & Sensors",
+          "steps": [
+            {
+              "step": 4,
+              "anchor": "step-4",
+              "title": "Install Power Distribution, Battery & Titan Controllers",
+              "sub_steps": 1,
+              "image": "Bordeaux_Training_Robot/images/step_04.png"
+            },
+            {
+              "step": 5,
+              "anchor": "step-5",
+              "title": "Mount VMX Controller, Cobra Line Sensor & Range Sensors",
+              "sub_steps": 1,
+              "image": "Bordeaux_Training_Robot/images/step_05.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-3",
+          "title": "Phase 3: Upper Mast, Linear Slide & Manipulation",
+          "steps": [
+            {
+              "step": 6,
+              "anchor": "step-6",
+              "title": "Build Upper Support Structure & Cable Chain",
+              "sub_steps": 2,
+              "image": "Bordeaux_Training_Robot/images/step_06.png"
+            },
+            {
+              "step": 7,
+              "anchor": "step-7",
+              "title": "Install Servos, End-Effector & Final Hardware",
+              "sub_steps": 1,
+              "image": "Bordeaux_Training_Robot/images/step_07.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "building_a_basic_amr",
+      "name": "Modular Basic AMR (Drive Base + Elevator + OMS)",
+      "subtitle": "Complete Modular AMR: Drive Base, A-Frame Mast, Linear Slide Elevator & OMS",
+      "manual_version": "V2.0",
+      "drive_type": "4wd_diff",
+      "folder": "Building_A_Basic_AMR",
+      "html_entry": "Building_A_Basic_AMR/BUILDING_INSTRUCTIONS.html",
+      "md_entry": "Building_A_Basic_AMR/BUILDING_INSTRUCTIONS.md",
+      "parts_json": "Building_A_Basic_AMR/parts_list.json",
+      "hero_image": "Building_A_Basic_AMR/images/hero_overview.png",
+      "exploded_image": "Building_A_Basic_AMR/images/architecture_exploded.png",
+      "total_main_steps": 5,
+      "total_sub_steps": 9,
+      "unique_part_types": 49,
+      "total_part_instances": 265,
+      "measured_geometry": {
+        "robot_id": "building_a_basic_amr",
+        "source_step": "Building-a-basic-AMR.stp",
+        "bbox_min_mm": [
+          -139.7,
+          107.0,
+          -622.0
+        ],
+        "bbox_max_mm": [
+          345.1,
+          657.6,
+          -186.9
+        ],
+        "span_x_mm": 484.8,
+        "span_y_height_mm": 550.6,
+        "span_z_mm": 435.1,
+        "scene_js_mb": 15.43
+      },
+      "phases": [
+        {
+          "id": "phase-1",
+          "title": "Phase 1: Drive Base Chassis & Drivetrain",
+          "steps": [
+            {
+              "step": 1,
+              "anchor": "step-1",
+              "title": "Assemble Main U-Channel Drive Base Frame",
+              "sub_steps": 2,
+              "image": "Building_A_Basic_AMR/images/step_01.png"
+            },
+            {
+              "step": 2,
+              "anchor": "step-2",
+              "title": "Install Maverick Motors, Gears & Drive Wheels",
+              "sub_steps": 2,
+              "image": "Building_A_Basic_AMR/images/step_02.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-2",
+          "title": "Phase 2: A-Frame Vertical Support Mast",
+          "steps": [
+            {
+              "step": 3,
+              "anchor": "step-3",
+              "title": "Build & Mount the A-Frame Vertical Structure",
+              "sub_steps": 1,
+              "image": "Building_A_Basic_AMR/images/step_03.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-3",
+          "title": "Phase 3: Linear Slide Elevator Mechanism",
+          "steps": [
+            {
+              "step": 4,
+              "anchor": "step-4",
+              "title": "Assemble & Mount 250mm Linear Slide Elevator",
+              "sub_steps": 2,
+              "image": "Building_A_Basic_AMR/images/step_04.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-4",
+          "title": "Phase 4: Object Manipulation System (OMS)",
+          "steps": [
+            {
+              "step": 5,
+              "anchor": "step-5",
+              "title": "Assemble & Attach Servo-Actuated OMS Gripper",
+              "sub_steps": 2,
+              "image": "Building_A_Basic_AMR/images/step_05.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drive_train_frame_1",
+      "name": "Drive Train Frame 1 (4WD Rectangular Direct-Drive)",
+      "subtitle": "Studica Modular 4WD Rectangular U-Channel Chassis with 4\u00d7 Maverick Motors",
+      "manual_version": "V2.0",
+      "drive_type": "4wd_diff",
+      "folder": "Drive_Train_Frame_1",
+      "html_entry": "Drive_Train_Frame_1/BUILDING_INSTRUCTIONS.html",
+      "md_entry": "Drive_Train_Frame_1/BUILDING_INSTRUCTIONS.md",
+      "parts_json": "Drive_Train_Frame_1/parts_list.json",
+      "hero_image": "Drive_Train_Frame_1/images/hero_overview.png",
+      "exploded_image": "Drive_Train_Frame_1/images/architecture_exploded.png",
+      "total_main_steps": 3,
+      "total_sub_steps": 3,
+      "unique_part_types": 8,
+      "total_part_instances": 28,
+      "measured_geometry": {
+        "robot_id": "drive_train_frame_1",
+        "source_step": "Drive_Train_Frame_1.stp",
+        "bbox_min_mm": [
+          -646.8,
+          -186.5,
+          -193.4
+        ],
+        "bbox_max_mm": [
+          -253.3,
+          -60.6,
+          230.5
+        ],
+        "span_x_mm": 393.5,
+        "span_y_height_mm": 125.9,
+        "span_z_mm": 423.9,
+        "scene_js_mb": 6.77
+      },
+      "phases": [
+        {
+          "id": "phase-1",
+          "title": "Phase 1: Structural U-Channel Chassis",
+          "steps": [
+            {
+              "step": 1,
+              "anchor": "step-1",
+              "title": "Assemble Main U-Channels & Structural Brackets",
+              "sub_steps": 1,
+              "image": "Drive_Train_Frame_1/images/step_01.png"
+            },
+            {
+              "step": 2,
+              "anchor": "step-2",
+              "title": "Attach End Pieces, L-Brackets & Chassis Fasteners",
+              "sub_steps": 1,
+              "image": "Drive_Train_Frame_1/images/step_02.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-2",
+          "title": "Phase 2: Motor & Drivetrain Sub-Assemblies",
+          "steps": [
+            {
+              "step": 3,
+              "anchor": "step-3",
+              "title": "Install Motor Mounts, Gearbox & Maverick DC Motors",
+              "sub_steps": 1,
+              "image": "Drive_Train_Frame_1/images/step_03.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drive_train_frame_2",
+      "name": "Drive Train Frame 2 (3WD 60\u00b0 Kiwi Omni)",
+      "subtitle": "Studica Triangular 3WD Omnidirectional (Kiwi) Frame with 60\u00b0/120\u00b0 Brackets",
+      "manual_version": "V2.0",
+      "drive_type": "3wd_omni",
+      "folder": "Drive_Train_Frame_2",
+      "html_entry": "Drive_Train_Frame_2/BUILDING_INSTRUCTIONS.html",
+      "md_entry": "Drive_Train_Frame_2/BUILDING_INSTRUCTIONS.md",
+      "parts_json": "Drive_Train_Frame_2/parts_list.json",
+      "hero_image": "Drive_Train_Frame_2/images/hero_overview.png",
+      "exploded_image": "Drive_Train_Frame_2/images/architecture_exploded.png",
+      "total_main_steps": 3,
+      "total_sub_steps": 3,
+      "unique_part_types": 7,
+      "total_part_instances": 24,
+      "measured_geometry": {
+        "robot_id": "drive_train_frame_2",
+        "source_step": "Drive_Train_Frame_2.stp",
+        "bbox_min_mm": [
+          -252.0,
+          -9.3,
+          -54.4
+        ],
+        "bbox_max_mm": [
+          188.1,
+          119.5,
+          363.0
+        ],
+        "span_x_mm": 440.1,
+        "span_y_height_mm": 128.9,
+        "span_z_mm": 417.4,
+        "scene_js_mb": 6.27
+      },
+      "phases": [
+        {
+          "id": "phase-1",
+          "title": "Phase 1: Structural U-Channel Chassis",
+          "steps": [
+            {
+              "step": 1,
+              "anchor": "step-1",
+              "title": "Assemble Main U-Channels & Structural Brackets",
+              "sub_steps": 1,
+              "image": "Drive_Train_Frame_2/images/step_01.png"
+            },
+            {
+              "step": 2,
+              "anchor": "step-2",
+              "title": "Attach End Pieces, L-Brackets & Chassis Fasteners",
+              "sub_steps": 1,
+              "image": "Drive_Train_Frame_2/images/step_02.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-2",
+          "title": "Phase 2: Motor & Drivetrain Sub-Assemblies",
+          "steps": [
+            {
+              "step": 3,
+              "anchor": "step-3",
+              "title": "Install Motor Mounts, Gearbox & Maverick DC Motors",
+              "sub_steps": 1,
+              "image": "Drive_Train_Frame_2/images/step_03.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drive_train_frame_3",
+      "name": "Drive Train Frame 3 (Right-Angle Bevel Gear)",
+      "subtitle": "Compact Right-Angle 13T/26T Helical Bevel Drivetrain Chassis Frame",
+      "manual_version": "V2.0",
+      "drive_type": "2wd_diff",
+      "folder": "Drive_Train_Frame_3",
+      "html_entry": "Drive_Train_Frame_3/BUILDING_INSTRUCTIONS.html",
+      "md_entry": "Drive_Train_Frame_3/BUILDING_INSTRUCTIONS.md",
+      "parts_json": "Drive_Train_Frame_3/parts_list.json",
+      "hero_image": "Drive_Train_Frame_3/images/hero_overview.png",
+      "exploded_image": "Drive_Train_Frame_3/images/architecture_exploded.png",
+      "total_main_steps": 4,
+      "total_sub_steps": 5,
+      "unique_part_types": 16,
+      "total_part_instances": 62,
+      "measured_geometry": {
+        "robot_id": "drive_train_frame_3",
+        "source_step": "Drive_Train_Frame_3.stp",
+        "bbox_min_mm": [
+          -198.0,
+          -60.0,
+          -43.4
+        ],
+        "bbox_max_mm": [
+          213.0,
+          62.8,
+          294.8
+        ],
+        "span_x_mm": 411.0,
+        "span_y_height_mm": 122.8,
+        "span_z_mm": 338.2,
+        "scene_js_mb": 7.15
+      },
+      "phases": [
+        {
+          "id": "phase-1",
+          "title": "Phase 1: Structural U-Channel Chassis",
+          "steps": [
+            {
+              "step": 1,
+              "anchor": "step-1",
+              "title": "Assemble Main U-Channels & Structural Brackets",
+              "sub_steps": 1,
+              "image": "Drive_Train_Frame_3/images/step_01.png"
+            },
+            {
+              "step": 2,
+              "anchor": "step-2",
+              "title": "Attach End Pieces, L-Brackets & Chassis Fasteners",
+              "sub_steps": 1,
+              "image": "Drive_Train_Frame_3/images/step_02.png"
+            }
+          ]
+        },
+        {
+          "id": "phase-2",
+          "title": "Phase 2: Motor & Drivetrain Sub-Assemblies",
+          "steps": [
+            {
+              "step": 3,
+              "anchor": "step-3",
+              "title": "Install Motor Mounts, Gearbox & Maverick DC Motors",
+              "sub_steps": 1,
+              "image": "Drive_Train_Frame_3/images/step_03.png"
+            },
+            {
+              "step": 4,
+              "anchor": "step-4",
+              "title": "Assemble Shafts, Bearings, Gears, Encoders & Hubs",
+              "sub_steps": 2,
+              "image": "Drive_Train_Frame_3/images/step_04.png"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

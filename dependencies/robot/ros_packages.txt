@@ -1,0 +1,19 @@
+# ==============================================================================
+# RDMS Robot ROS 2 Humble Packages (Ubuntu 22.04 LTS, aarch64 / ARM64)
+# Preserves official ~/studica_ws, ~/ydlidar_ros2_ws, and ~/orbbec_ws builds.
+# Note: RTAB-Map VSLAM runs offloaded on the x86_64 student laptop (not Pi 4).
+# ==============================================================================
+ros-humble-rmw-cyclonedds-cpp
+ros-humble-tf2-ros
+ros-humble-tf2-tools
+ros-humble-robot-state-publisher
+ros-humble-xacro
+ros-humble-cv-bridge
+ros-humble-image-transport
+ros-humble-compressed-image-transport
+ros-humble-compressed-depth-image-transport
+ros-humble-usb-cam
+ros-humble-slam-toolbox
+ros-humble-navigation2
+ros-humble-nav2-bringup
+ros-humble-robot-localization

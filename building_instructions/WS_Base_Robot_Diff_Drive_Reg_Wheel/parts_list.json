@@ -1,0 +1,323 @@
+{
+  "robot_name": "WS Base Robot Diff Drive (Regular Wheel)",
+  "source_step": "WS Base Robot Diff Drive Reg Wheel.STEP",
+  "unique_part_types": 35,
+  "total_part_instances": 330,
+  "parts": [
+    {
+      "no": 1,
+      "build_level": "Step 01",
+      "kit_part_number": "76306H-24",
+      "part_name": "6mm Hex Shaft Nylon Spacer 2mm",
+      "proto_name": "M3 x 12mm Socket Head",
+      "qty_in_robot": 100,
+      "qty_in_kit_70211": 48
+    },
+    {
+      "no": 2,
+      "build_level": "Step 01",
+      "kit_part_number": "76201-100",
+      "part_name": "M3 \u00d7 10mm Socket Head Cap Screw",
+      "proto_name": "M3 x 10mm Socket Head",
+      "qty_in_robot": 40,
+      "qty_in_kit_70211": 200
+    },
+    {
+      "no": 3,
+      "build_level": "Step 01",
+      "kit_part_number": "76200-100",
+      "part_name": "M3 \u00d7 8mm Socket Head Cap Screw",
+      "proto_name": "M3 x 8mm Socket Head",
+      "qty_in_robot": 34,
+      "qty_in_kit_70211": 200
+    },
+    {
+      "no": 4,
+      "build_level": "Step 01",
+      "kit_part_number": "76205-100",
+      "part_name": "M3 Nyloc Nut",
+      "proto_name": "M3 Nyloc Nut",
+      "qty_in_robot": 24,
+      "qty_in_kit_70211": 100
+    },
+    {
+      "no": 5,
+      "build_level": "Step 01",
+      "kit_part_number": "76203-50",
+      "part_name": "M3 \u00d7 10mm Button Head Cap Screw",
+      "proto_name": "M3 x 10mm Button Head",
+      "qty_in_robot": 20,
+      "qty_in_kit_70211": 100
+    },
+    {
+      "no": 6,
+      "build_level": "Step 01",
+      "kit_part_number": "76217",
+      "part_name": "M3 Stainless Steel Flat Washer",
+      "proto_name": "M3 Washer",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 50
+    },
+    {
+      "no": 7,
+      "build_level": "Step 01",
+      "kit_part_number": "76012",
+      "part_name": "336mm U-Channel",
+      "proto_name": "76012-336mm-u-channel",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 8,
+      "build_level": "Step 01",
+      "kit_part_number": "76125",
+      "part_name": "192mm T-Slot Extrusion",
+      "proto_name": "76125-192mm-t-slot-extrusion",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 9,
+      "build_level": "Step 02",
+      "kit_part_number": "75001-509",
+      "part_name": "Maverick Planetary Gearbox Motor 50.9:1",
+      "proto_name": "50.9 Maverick",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 4
+    },
+    {
+      "no": 10,
+      "build_level": "Step 02",
+      "kit_part_number": "76137",
+      "part_name": "Clover Motor Mount",
+      "proto_name": "Clover Mount",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 6
+    },
+    {
+      "no": 11,
+      "build_level": "Step 03",
+      "kit_part_number": "76306H-24",
+      "part_name": "6mm Hex Shaft Nylon Spacer 2mm",
+      "proto_name": "2mm - 6mm Hex Spacer",
+      "qty_in_robot": 12,
+      "qty_in_kit_70211": 48
+    },
+    {
+      "no": 12,
+      "build_level": "Step 03",
+      "kit_part_number": "76307H-12",
+      "part_name": "6mm Hex Shaft Nylon Spacer 5mm",
+      "proto_name": "5mm - 6mm Hex Spacer",
+      "qty_in_robot": 12,
+      "qty_in_kit_70211": 24
+    },
+    {
+      "no": 13,
+      "build_level": "Step 03",
+      "kit_part_number": "76302H-12",
+      "part_name": "6mm Hex-Shaft Flanged Bearing",
+      "proto_name": "6mm Hex Flanged Bearing",
+      "qty_in_robot": 8,
+      "qty_in_kit_70211": 24
+    },
+    {
+      "no": 14,
+      "build_level": "Step 03",
+      "kit_part_number": "77224H",
+      "part_name": "36T Hex-Shaft Helical Bevel Gear 1:1",
+      "proto_name": "Miter Gear V2 - 6mm Hex",
+      "qty_in_robot": 8,
+      "qty_in_kit_70211": 8
+    },
+    {
+      "no": 15,
+      "build_level": "Step 03",
+      "kit_part_number": "76305H-24",
+      "part_name": "6mm Hex Shaft Nylon Spacer 1mm",
+      "proto_name": "1mm - 6mm Hex Spacer",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 48
+    },
+    {
+      "no": 16,
+      "build_level": "Step 03",
+      "kit_part_number": "76295H",
+      "part_name": "Clamping 6mm Hex Shaft Hub",
+      "proto_name": "6mm Hex Hub",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 10
+    },
+    {
+      "no": 17,
+      "build_level": "Step 03",
+      "kit_part_number": "76160H-6",
+      "part_name": "6mm \u00d7 70mm Hex-Shaft",
+      "proto_name": "70mm - 6mm Hex Shaft",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 6
+    },
+    {
+      "no": 18,
+      "build_level": "Step 04",
+      "kit_part_number": "76262",
+      "part_name": "100mm Drive Wheel (50A)",
+      "proto_name": "100mm Drive Wheel",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 4
+    },
+    {
+      "no": 19,
+      "build_level": "Step 05",
+      "kit_part_number": "76129",
+      "part_name": "64mm T-Slot Extrusion",
+      "proto_name": "60mm-t-slot-extrusion",
+      "qty_in_robot": 8,
+      "qty_in_kit_70211": 8
+    },
+    {
+      "no": 20,
+      "build_level": "Step 05",
+      "kit_part_number": "76206-50",
+      "part_name": "M3 \u00d7 30mm Socket Head Cap Screw",
+      "proto_name": "M3 x 30mm Socket Head",
+      "qty_in_robot": 8,
+      "qty_in_kit_70211": 50
+    },
+    {
+      "no": 21,
+      "build_level": "Step 05",
+      "kit_part_number": "73998",
+      "part_name": "Robot Base Plate B (432\u00d7336\u00d73mm)",
+      "proto_name": "Base Plate V2",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 22,
+      "build_level": "Step 06",
+      "kit_part_number": "70152",
+      "part_name": "Titan Quad Motor Controller",
+      "proto_name": "Titan",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 23,
+      "build_level": "Step 07",
+      "kit_part_number": "70499",
+      "part_name": "T-Mini LiDAR & Control Unit",
+      "proto_name": "Lidar Control Unit",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 24,
+      "build_level": "Step 07",
+      "kit_part_number": "70499",
+      "part_name": "T-Mini LiDAR & Control Unit",
+      "proto_name": "Micro Lidar",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 25,
+      "build_level": "Step 08",
+      "kit_part_number": "76209-50",
+      "part_name": "M3 \u00d7 20mm Socket Head Cap Screw",
+      "proto_name": "M3 x 20mm Socket Head",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 50
+    },
+    {
+      "no": 26,
+      "build_level": "Step 09",
+      "kit_part_number": "70028",
+      "part_name": "High-Current Power Distribution Board (HCPDB)",
+      "proto_name": "Assem1",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": 1
+    },
+    {
+      "no": 27,
+      "build_level": "Step 09",
+      "kit_part_number": "70174",
+      "part_name": "VMX2 Robotics Controller",
+      "proto_name": "VMX",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": 1
+    },
+    {
+      "no": 28,
+      "build_level": "Step 10",
+      "kit_part_number": "70018",
+      "part_name": "12V 3,000 mAh NiMH Battery Pack",
+      "proto_name": "Side Mounted Battery",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 29,
+      "build_level": "Step 10",
+      "kit_part_number": "70018",
+      "part_name": "12V 3,000 mAh NiMH Battery Pack",
+      "proto_name": "Updated Battery",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 30,
+      "build_level": "Step 11",
+      "kit_part_number": "70171CPM",
+      "part_name": "Control Panel Mount",
+      "proto_name": "CP Mount V2",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": 1
+    },
+    {
+      "no": 31,
+      "build_level": "Step 11",
+      "kit_part_number": "70113PCBM",
+      "part_name": "Light Tower PCB Mount",
+      "proto_name": "LED Tower Interface Board Mount",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": 1
+    },
+    {
+      "no": 32,
+      "build_level": "Step 11",
+      "kit_part_number": "70113PCBM",
+      "part_name": "Light Tower PCB Mount",
+      "proto_name": "LED Tower Interface Board PCB",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": 1
+    },
+    {
+      "no": 33,
+      "build_level": "Step 11",
+      "kit_part_number": "73999",
+      "part_name": "Robot Base Plate T (432\u00d7336\u00d73mm)",
+      "proto_name": "Top Plate V2",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": 1
+    },
+    {
+      "no": 34,
+      "build_level": "Step 12",
+      "kit_part_number": "70171",
+      "part_name": "Power Control Panel V2",
+      "proto_name": "CPV2",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": 1
+    },
+    {
+      "no": 35,
+      "build_level": "Step 12",
+      "kit_part_number": "70113",
+      "part_name": "LED Light Tower",
+      "proto_name": "LED Light Tower",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": 1
+    }
+  ]
+}

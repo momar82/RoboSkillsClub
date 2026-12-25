@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoboSkills Studio V0.2 — Open-Source AMR VS Code Robotics Platform</title>
+  <link rel="icon" type="image/svg+xml" href="dashboard/frontend/assets/roboskills_icon.svg">
+  <style>
+    :root {
+      --bg: #08101e;
+      --surface: #111c2e;
+      --surface-2: #17253d;
+      --border: #243652;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --blue: #2563eb;
+      --orange: #f97316;
+      --green: #10b981;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 18% 0%, #102446 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(8, 16, 30, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1320px; margin: 0 auto; padding: 12px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; color: #fff; }
+    .brand img { width: 32px; height: 32px; }
+    .pill-ver { background: linear-gradient(90deg, var(--orange), #ea580c); color: #fff; font-size: 11px; padding: 2px 9px; border-radius: 99px; font-weight: 800; }
+    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 13.5px; font-weight: 600; }
+    .nav-links a { color: #cbd5e1; padding: 5px 8px; border-radius: 6px; }
+    .nav-links a:hover { background: rgba(56, 189, 248, 0.14); color: #fff; text-decoration: none; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      border: 1px solid var(--border); background: var(--surface-2); color: #fff; cursor: pointer;
+      transition: transform 0.14s, background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); text-decoration: none; }
+    .btn-primary { background: linear-gradient(135deg, var(--blue), #0284c7); border-color: transparent; }
+    .btn-orange { background: linear-gradient(135deg, var(--orange), #ea580c); border-color: transparent; }
+    .btn-green { background: linear-gradient(135deg, var(--green), #059669); border-color: transparent; }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 8px; }
+
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 0 22px; }
+
+    /* Hero */
+    .hero {
+      padding: 54px 0 42px;
+      display: grid; grid-template-columns: 1.12fr 1fr; gap: 34px; align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(30px, 4vw, 46px); line-height: 1.12; margin: 0 0 14px; letter-spacing: -0.02em; }
+    .hero h1 span { background: linear-gradient(90deg, #38bdf8, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 16px; color: var(--muted); margin: 0 0 22px; }
+    .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+    .stat-card strong { display: block; font-size: 22px; color: var(--accent); }
+    .stat-card span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+    .hero-showcase {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+    }
+    .hero-grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hero-mini {
+      background: linear-gradient(180deg, #f2f7fd 0%, #dce8f5 100%);
+      border-radius: 12px; overflow: hidden; text-align: center; padding: 8px;
+    }
+    .hero-mini img { width: 100%; height: 150px; object-fit: contain; display: block; }
+    .hero-mini span { display: block; font-size: 12px; font-weight: 800; color: #0b2d5c; margin-top: 4px; }
+
+    /* Sections */
+    section { padding: 48px 0; border-top: 1px solid rgba(36, 54, 82, 0.55); }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    .sec-head h2 { margin: 0 0 6px; font-size: 28px; }
+    .sec-head p { margin: 0; color: var(--muted); max-width: 760px; }
+
+    /* 9-Robot Gallery */
+    .robot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .robot-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.16s, border-color 0.16s;
+    }
+    .robot-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .robot-img-wrap {
+      position: relative; height: 195px;
+      background: linear-gradient(180deg, #f2f7fd 0%, #dbe7f4 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .robot-img-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+    .badge-drive {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(11, 45, 92, 0.9); color: #fff; font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 99px;
+    }
+    .badge-steps {
+      position: absolute; top: 10px; right: 10px;
+      background: var(--orange); color: #fff; font-size: 11px; font-weight: 800;
+      padding: 3px 9px; border-radius: 99px;
+    }
+    .robot-body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+    .robot-body h3 { margin: 0 0 6px; font-size: 16px; }
+    .robot-body p { margin: 0 0 12px; font-size: 13px; color: var(--muted); flex: 1; }
+    .robot-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Kit 70211 Matrix */
+    .kit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .kit-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .kit-card h3 { margin: 0 0 8px; font-size: 15px; color: var(--accent); }
+    .kit-card ul { margin: 0; padding-left: 18px; font-size: 13px; color: #cbd5e1; }
+    .kit-card li { margin-bottom: 4px; }
+
+    /* Interactive 2-Step Tutorial Viewer */
+    .tut-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tut-tab {
+      padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: #cbd5e1; font-weight: 700; cursor: pointer;
+    }
+    .tut-tab.active { background: var(--blue); border-color: var(--accent); color: #fff; }
+    .tut-viewer {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px;
+    }
+    .tut-toolbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .tut-screen-frame {
+      background: #020617; border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; cursor: zoom-in;
+    }
+    .tut-screen-frame img { width: 100%; height: auto; display: block; }
+    .tut-dots { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tut-dot {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: #cbd5e1; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .tut-dot.active { background: var(--orange); border-color: var(--orange); color: #fff; }
+    .tut-cmd-bar {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      background: #020617; border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #4ade80;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+
+    /* Functions Grid */
+    .fn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    .fn-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .fn-card h3 { margin: 0 0 8px; font-size: 15.5px; color: #fff; }
+    .fn-card p { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+    .fn-card code { background: rgba(56, 189, 248, 0.12); color: var(--accent); padding: 1px 6px; border-radius: 5px; font-size: 12px; }
+
+    /* Lightbox */
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.92); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 12px; border: 2px solid var(--accent); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 44px; text-align: center;
+      color: var(--muted); font-size: 13px;
+    }
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+<div style="background:#0f172a;color:#cbd5e1;border-bottom:1px solid #334155;padding:8px 18px;font-size:12px;text-align:center;">
+  <strong style="color:#38bdf8;">Independent Open-Source Educational Project:</strong>
+  RoboSkills Studio is <strong>not</strong> affiliated with, endorsed by, or sponsored by Studica® or WorldSkills®.
+  All 3D views &amp; images are <strong>100% original procedural schematics</strong> (zero third-party CAD meshes redistributed; use <code>tools/import_local_step.py</code> for private local STEP files).
+</div>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <img src="dashboard/frontend/assets/roboskills_icon.svg" alt="RoboSkills">
+        <span>RoboSkills Studio</span>
+        <span class="pill-ver">V0.2.0</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#robots">9 Robots &amp; 3D Manuals</a>
+        <a href="#kit70211">Kit 70211 &amp; Custom</a>
+        <a href="#tutorials">2-Step Visual Tutorials</a>
+        <a href="#functions">All Software Functions</a>
+        <a class="btn btn-orange btn-sm" href="release/roboskills-studio-0.2.0.vsix" download>📦 Download .VSIX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <div class="hero">
+      <div>
+        <div class="hero-eyebrow">🏆 WorldSkills Autonomous Mobile Robotics • Studica Kit 70211</div>
+        <h1>Build, Configure &amp; Control <span>All 9 Modular AMR Robots</span> Inside VS Code</h1>
+        <p>
+          <strong>RoboSkills Studio V0.2</strong> unifies offline interactive 3D WebGL building instructions for all 9 Studica CAD assemblies, a Robot-First Kit 70211 &amp; Custom hardware configurator, zero-internet VMX2 deployment, SLAM/Nav2/VSLAM, and the Python Mission SDK into one VS Code extension.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-orange" href="release/roboskills-studio-0.2.0.vsix" download>📦 Download VS Code Extension (.vsix)</a>
+          <a class="btn btn-primary" href="#tutorials">📘 2-Step Install &amp; User Tutorials</a>
+          <a class="btn btn-green" href="#robots">🛠️ Explore 9 3D Robot Manuals</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card"><strong>9</strong><span>3D CAD Robots</span></div>
+          <div class="stat-card"><strong>141</strong><span>Kit 70211 Parts</span></div>
+          <div class="stat-card"><strong>19</strong><span>VS Code Commands</span></div>
+          <div class="stat-card"><strong>12</strong><span>2-Step Screens</span></div>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <div class="hero-grid-4">
+          <a class="hero-mini" href="building_instructions/WS_Base_Robot_Mecanum/BUILDING_INSTRUCTIONS.html">
+            <img src="building_instructions/WS_Base_Robot_Mecanum/images/hero_overview.png" alt="WS Base Mecanum">
+            <span>WS Base Mecanum</span>
+          </a>
+          <a class="hero-mini" href="building_instructions/WS_Base_Robot_Diff_Drive_All_Terrain/BUILDING_INSTRUCTIONS.html">
+            <img src="building_instructions/WS_Base_Robot_Diff_Drive_All_Terrain/images/hero_overview.png" alt="WS Base All-Terrain">
+            <span>Diff Drive All-Terrain</span>
+          </a>
+          <a class="hero-mini" href="building_instructions/WS_Base_Robot_Diff_Drive_Reg_Wheel/BUILDING_INSTRUCTIONS.html">
+            <img src="building_instructions/WS_Base_Robot_Diff_Drive_Reg_Wheel/images/hero_overview.png" alt="WS Base Regular Wheel">
+            <span>Diff Drive Reg Wheel</span>
+          </a>
+          <a class="hero-mini" href="building_instructions/WS_Base_Robot_X_Drive/BUILDING_INSTRUCTIONS.html">
+            <img src="building_instructions/WS_Base_Robot_X_Drive/images/hero_overview.png" alt="WS Base X-Drive">
+            <span>WS Base X-Drive Omni</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 ROBOTS GALLERY -->
+    <section id="robots">
+      <div class="sec-head">
+        <div>
+          <h2>🛠️ All 9 Modular AMR Robot Presets — Interactive 3D Building Instructions</h2>
+          <p>Select any robot below to open its full offline interactive 3D WebGL assembly manual (rotate 360°, animate sub-steps, toggle SolidWorks CAD feature edges, and inspect the complete Kit 70211 Bill of Materials).</p>
+        </div>
+      </div>
+      <div class="robot-grid" id="home-robot-grid"></div>
+    </section>
+
+    <!-- KIT 70211 + CUSTOM HARDWARE -->
+    <section id="kit70211">
+      <div class="sec-head">
+        <div>
+          <h2>⚙️ Robot-First Preset Selector &amp; Kit 70211 / Custom Hardware Configurator</h2>
+          <p>Step 1 inside RoboSkills Studio: choose any of the 9 imported robots (or Custom Robot) to auto-preset every kinematic, motor, sensor, and GPIO parameter — then swap any Kit 70211 component or enter manual custom specs for any part.</p>
+        </div>
+      </div>
+      <div class="kit-grid">
+        <div class="kit-card">
+          <h3>⚡ DC Motors (5 Kit 70211 + Custom)</h3>
+          <ul>
+            <li><code>75001-192</code> Maverick Planetary 19.2:1 (312 RPM, 4×)</li>
+            <li><code>75001-269</code> Maverick Planetary 26.9:1 (223 RPM, 2×)</li>
+            <li><code>75001-509</code> Maverick Planetary 50.9:1 (118 RPM, 4×)</li>
+            <li><code>75001-712</code> Maverick Planetary 71.2:1 (84 RPM, 1×)</li>
+            <li><code>75001-995</code> Maverick Planetary 99.5:1 (60 RPM, 1×)</li>
+            <li><strong>+ Custom DC Motor:</strong> manual ratio, encoder ticks/rev, RPM &amp; torque</li>
+          </ul>
+        </div>
+        <div class="kit-card">
+          <h3>🛞 Wheels (5 Kit 70211 + Custom)</h3>
+          <ul>
+            <li><code>76246</code> 100mm Slim Mecanum Set (2L / 2R)</li>
+            <li><code>76249</code> 125mm All-Terrain Wheel Set (4×)</li>
+            <li><code>76262</code> 100mm Drive Wheel 50A (4×)</li>
+            <li><code>76272</code> 100mm Omni Wheel (4×)</li>
+            <li><code>76259</code> 38mm Omni Wheel w/ 6mm Hex (4×)</li>
+            <li><strong>+ Custom Wheel:</strong> manual diameter (mm), width &amp; kinematics</li>
+          </ul>
+        </div>
+        <div class="kit-card">
+          <h3>⚙️ Gears, Pulleys &amp; Chains (+ Custom)</h3>
+          <ul>
+            <li><code>77224H</code> 36T Helical Bevel Gear 1:1 (WS Base Standard)</li>
+            <li><code>77223H</code> 13T &rarr; 26T Helical Bevel Gear 2:1</li>
+            <li><code>76220-2 / 76221-2</code> 32T &rarr; 64T Spur Gears (2:1)</li>
+            <li><code>76226-2 / 76227-2</code> #25 Chain 24T &rarr; 32T Sprockets</li>
+            <li><code>76450H / 76452H</code> GT2 Timing Pulleys 20T &rarr; 40T</li>
+            <li><strong>+ Custom External Ratio:</strong> manual teeth &amp; belt/chain length</li>
+          </ul>
+        </div>
+        <div class="kit-card">
+          <h3>🧠 Controllers, Power &amp; Safety (+ Custom)</h3>
+          <ul>
+            <li><code>70174</code> VMX2 Robotics Controller (Pi 4 + NavX 9-Axis IMU)</li>
+            <li><code>70152</code> 2× Titan Quad Motor Controller (CAN ID 42 &amp; 43)</li>
+            <li><code>70018</code> 2× 12V 3,000 mAh NiMH Batteries + <code>70028</code> HCPDB</li>
+            <li><code>70171</code> Power Control Panel V2 (E-Stop, Start/Reset/Stop)</li>
+            <li><code>70113</code> LED Light Tower + Interface PCB</li>
+            <li><strong>+ Custom Controller &amp; Power</strong> specs</li>
+          </ul>
+        </div>
+        <div class="kit-card">
+          <h3>📡 LiDAR, 3D Camera &amp; Sensors (+ Custom)</h3>
+          <ul>
+            <li><code>70499</code> 2× T-Mini Pro 360° LiDAR (Front + Rear Dual-LiDAR)</li>
+            <li><code>71044</code> 3D Depth Camera (Orbbec Gemini RGB-D)</li>
+            <li><code>70149</code> Parsec ToF Distance (2×) • <code>70753</code> Ultrasonic (2×)</li>
+            <li><code>40117</code> IR Range 10–80cm (2×) • <code>70150</code> Cobra Line Follower V3</li>
+            <li><code>72060</code> Short Lever Limit Switches (4-pack)</li>
+            <li><strong>+ Custom Sensors:</strong> port, baud, range &amp; REP-103 TF extrinsics</li>
+          </ul>
+        </div>
+        <div class="kit-card">
+          <h3>🦾 Servos, Encoders &amp; Chassis (+ Custom)</h3>
+          <ul>
+            <li><code>75002</code> Multi-Mode Smart Servo (2×)</li>
+            <li><code>75007</code> Multi-Mode Smart Servo 200 (2×)</li>
+            <li><code>75051</code> Cypher MAX Through Bore Encoder (4×)</li>
+            <li><code>73998 / 73999</code> Robot Base Plate B &amp; Top Plate T (432×336mm)</li>
+            <li><code>72064</code> 250mm Linear Slide Kit &amp; U-Channels</li>
+            <li><strong>+ Custom Chassis L×W×H, Track Width &amp; Wheelbase</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-STEP VISUAL TUTORIAL VIEWER -->
+    <section id="tutorials">
+      <div class="sec-head">
+        <div>
+          <h2>📘 Step-by-Step Illustrated Tutorials (Max 2 Steps Per Screen)</h2>
+          <p>Every screen highlights strictly 2 steps with numbered badges, click-target frames, and exact text to write. Click any screenshot to zoom fullscreen, or open the full Markdown manuals.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn btn-sm" href="docs/tutorials/INSTALL_VSCODE_TUTORIAL.md">📄 Install Tutorial (MD)</a>
+          <a class="btn btn-sm" href="docs/tutorials/USER_GUIDE_TUTORIAL.md">📄 Full User Guide (MD)</a>
+        </div>
+      </div>
+
+      <div class="tut-tabs">
+        <button type="button" class="tut-tab active" data-deck="install">1. Install Extension in VS Code (6 Screens • Steps 1–12)</button>
+        <button type="button" class="tut-tab" data-deck="usage">2. Build, Setup Laptop, Connect &amp; Control Robot (6 Screens • Steps 1–12)</button>
+      </div>
+
+      <div class="tut-viewer">
+        <div class="tut-toolbar">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" class="btn btn-sm" id="tut-prev">← Previous</button>
+            <button type="button" class="btn btn-primary btn-sm" id="tut-next">Next Screen →</button>
+            <strong id="tut-caption" style="margin-left:8px;">Screen 1 of 6</strong>
+          </div>
+          <div class="tut-dots" id="tut-dots"></div>
+        </div>
+        <div class="tut-screen-frame" id="tut-zoom-trigger" title="Click to view fullscreen">
+          <img id="tut-img" src="docs/tutorials/images/install_screen_01.png" alt="Tutorial Screen">
+        </div>
+        <div class="tut-cmd-bar">
+          <span id="tut-cmd-text">git clone https://github.com/momar82/RoboSkillsClub.git ~/RoboSkills</span>
+          <button type="button" class="btn btn-sm" id="tut-copy-btn">📋 Copy Command</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL SOFTWARE FUNCTIONS REFERENCE -->
+    <section id="functions">
+      <div class="sec-head">
+        <div>
+          <h2>🧩 Complete Reference — All Functions Available in RoboSkills Studio V0.2</h2>
+          <p>Every tool, tab, VS Code command, safety interlock, and Python SDK module included out of the box.</p>
+        </div>
+      </div>
+      <div class="fn-grid">
+        <div class="fn-card">
+          <h3>1. Interactive 3D Building Instructions (9 Robots)</h3>
+          <p>Offline WebGL CAD viewer inside VS Code &amp; Cockpit with SolidWorks-style crease edges, Play All sub-step animations, exploded view, clickable 3D part modal, searchable BOM, Kit 70211 catalog (141 items), and persisted step checklists.</p>
+          <code>RoboSkills: Open 3D Robot Building Instructions</code>
+        </div>
+        <div class="fn-card">
+          <h3>2. Robot Selector &amp; Kit 70211 Customizer</h3>
+          <p>Select any of the 9 imported Studica robots or Custom Robot to pre-set kinematics (<code>2wd_diff</code>, <code>4wd_diff</code>, <code>4wd_mecanum</code>, <code>4wd_xdrive</code>, <code>3wd_omni</code>), wheels, 5 Maverick DC motors, gears, dual LiDARs, 3D camera, and custom part parameters.</p>
+          <code>RoboSkills: Select Robot Preset or Custom Robot...</code>
+        </div>
+        <div class="fn-card">
+          <h3>3. Laptop Setup &amp; Zero-Internet Robot Provisioning</h3>
+          <p>One-command Ubuntu 22.04 laptop setup (online &amp; offline), mDNS/ARP auto-discovery, OS Keyring SSH credentials, UTC clock sync, CycloneDDS network profiles (Ethernet <code>172.22.11.2</code> ↔ Hotspot <code>10.12.34.2</code>), and backup-first Robot Clean &amp; Fresh Setup Wizard.</p>
+          <code>RoboSkills: Setup Student Laptop</code>
+        </div>
+        <div class="fn-card">
+          <h3>4. Digital Twin Cockpit &amp; Safe Driving</h3>
+          <p>Clickable Digital Twin SVG for instant LiDAR/Camera/Motor/GPIO inspection, Turtle/Normal/Fast speed caps, hold-to-drive WASD/QE + USB/Bluetooth Gamepad mapping, live Orbbec RGB stream, obstacle shield, and persistent software-interlocked <strong>E-STOP</strong>.</p>
+          <code>RoboSkills: EMERGENCY STOP</code>
+        </div>
+        <div class="fn-card">
+          <h3>5. Motor Bench Tester, VMX GPIO &amp; 4-Pane Sensors</h3>
+          <p>Bounded ≤3.0s / ≤60% Titan M0–M3 bench tests, CW/CCW port mapping, Full Automated VMX FlexDIO/HiCurrDIO Hardware Test Suite with real <code>/state</code> readback, live 360° LiDAR radar, RGB + 3D Depth + PointCloud + NavX IMU, and 3D REP-103 extrinsics editor.</p>
+          <code>RoboSkills: Configure Robot Hardware...</code>
+        </div>
+        <div class="fn-card">
+          <h3>6. 2D SLAM, Nav2, 3D VSLAM &amp; Python Mission SDK</h3>
+          <p>One-click <code>slam_toolbox</code> mapping, map saver, interactive click-to-goal Nav2 autonomous navigation, offloaded laptop <code>rtabmap_slam</code> 3D VSLAM, live ROS 2 graph diagnostics export, and <code>roboskills_api</code> / <code>rdms_api</code> Python SDK with VS Code snippets (<code>sf-mission</code>, <code>sf-mecanum</code>, <code>sf-lidar</code>, <code>sf-nav-goal</code>).</p>
+          <code>RoboSkills: New Python Mission Script</code>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lb-img" src="" alt="Zoomed tutorial screen">
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <strong>RoboSkills Studio V0.2</strong> — Built for WorldSkills Autonomous Mobile Robotics (Studica Kit 70211) •
+      <a href="https://github.com/momar82/RoboSkillsClub">GitHub Repository</a> •
+      <a href="docs/tutorials/INSTALL_VSCODE_TUTORIAL.md">VS Code Install Guide</a> •
+      <a href="docs/tutorials/USER_GUIDE_TUTORIAL.md">Complete User Guide</a>
+    </div>
+  </footer>
+
+  <script>
+    const ROBOTS = [
+      { name: "WS Base Robot Mecanum", drive: "4WD Mecanum", steps: "12 Steps / 37 Sub", desc: "4× 100mm Slim Mecanum (#76246), 4× Maverick 50.9:1, 36T Bevel Gears, 2× Titan, VMX2, Dual T-Mini LiDARs, Control Panel V2 & LED Tower.", img: "building_instructions/WS_Base_Robot_Mecanum/images/hero_overview.png", html: "building_instructions/WS_Base_Robot_Mecanum/BUILDING_INSTRUCTIONS.html", bom: "building_instructions/WS_Base_Robot_Mecanum/parts_list.md" },
+      { name: "WS Base Diff Drive (All-Terrain)", drive: "4WD All-Terrain", steps: "12 Steps", desc: "4× 125mm Treaded All-Terrain Wheels (#76249), high ground clearance, 4× Maverick 50.9:1, 3-Deck Base Plates & Dual T-Mini LiDARs.", img: "building_instructions/WS_Base_Robot_Diff_Drive_All_Terrain/images/hero_overview.png", html: "building_instructions/WS_Base_Robot_Diff_Drive_All_Terrain/BUILDING_INSTRUCTIONS.html", bom: "building_instructions/WS_Base_Robot_Diff_Drive_All_Terrain/parts_list.md" },
+      { name: "WS Base Diff Drive (Regular Wheel)", drive: "4WD Diff Drive", steps: "12 Steps", desc: "4× 100mm High-Grip 50A Drive Wheels (#76262), 4× Maverick 50.9:1, 3-Deck Base Plates, 2× Titan & Dual T-Mini LiDARs.", img: "building_instructions/WS_Base_Robot_Diff_Drive_Reg_Wheel/images/hero_overview.png", html: "building_instructions/WS_Base_Robot_Diff_Drive_Reg_Wheel/BUILDING_INSTRUCTIONS.html", bom: "building_instructions/WS_Base_Robot_Diff_Drive_Reg_Wheel/parts_list.md" },
+      { name: "WS Base Robot X-Drive", drive: "4WD X-Drive Omni", steps: "12 Steps", desc: "4× 100mm Omni Wheels (#76272) mounted at 45° corners for agile holonomic translation & rotation, full 3-deck WorldSkills stack.", img: "building_instructions/WS_Base_Robot_X_Drive/images/hero_overview.png", html: "building_instructions/WS_Base_Robot_X_Drive/BUILDING_INSTRUCTIONS.html", bom: "building_instructions/WS_Base_Robot_X_Drive/parts_list.md" },
+      { name: "Bordeaux Training Robot", drive: "Competition AMR", steps: "7 Steps • 73 Parts", desc: "Complete WorldSkills Bordeaux training AMR with vertical elevator mast, gripper arm, Cobra Line Follower V3, IR/Ultrasonic & cable chain.", img: "building_instructions/Bordeaux_Training_Robot/images/hero_overview.png", html: "building_instructions/Bordeaux_Training_Robot/BUILDING_INSTRUCTIONS.html", bom: "building_instructions/Bordeaux_Training_Robot/parts_list.md" },
+      { name: "Modular Basic AMR", drive: "Modular AMR", steps: "5 Steps • 49 Parts", desc: "Modular 4-stage Studica AMR featuring U-Channel Drive Base, A-Frame vertical mast, 250mm Linear Slide Elevator (#72064) & Servo OMS.", img: "building_instructions/Building_A_Basic_AMR/images/hero_overview.png", html: "building_instructions/Building_A_Basic_AMR/BUILDING_INSTRUCTIONS.html", bom: "building_instructions/Building_A_Basic_AMR/parts_list.md" },
+      { name: "Drive Train Frame 1", drive: "4WD Rect Frame", steps: "3 Steps • 8 Parts", desc: "Modular rectangular 336×144mm U-Channel chassis with 4× direct-drive Maverick motors and End Piece Plates.", img: "building_instructions/Drive_Train_Frame_1/images/hero_overview.png", html: "building_instructions/Drive_Train_Frame_1/BUILDING_INSTRUCTIONS.html", bom: "building_instructions/Drive_Train_Frame_1/parts_list.md" },
+      { name: "Drive Train Frame 2", drive: "3WD 60° Kiwi", steps: "3 Steps • 7 Parts", desc: "Triangular 3-wheel holonomic Kiwi drive frame using 3× 336mm U-Channels, 6× 60°/120° brackets & 3× Maverick motors.", img: "building_instructions/Drive_Train_Frame_2/images/hero_overview.png", html: "building_instructions/Drive_Train_Frame_2/BUILDING_INSTRUCTIONS.html", bom: "building_instructions/Drive_Train_Frame_2/parts_list.md" },
+      { name: "Drive Train Frame 3", drive: "Right-Angle Bevel", steps: "4 Steps • 16 Parts", desc: "Compact low-profile chassis using 13T/26T Helical Bevel Gears (#77223H) for 2:1 right-angle torque transfer.", img: "building_instructions/Drive_Train_Frame_3/images/hero_overview.png", html: "building_instructions/Drive_Train_Frame_3/BUILDING_INSTRUCTIONS.html", bom: "building_instructions/Drive_Train_Frame_3/parts_list.md" },
+    ];
+
+    document.getElementById("home-robot-grid").innerHTML = ROBOTS.map(r => `
+      <div class="robot-card">
+        <div class="robot-img-wrap">
+          <img src="${r.img}" alt="${r.name}" loading="lazy">
+          <span class="badge-drive">${r.drive}</span>
+          <span class="badge-steps">${r.steps}</span>
+        </div>
+        <div class="robot-body">
+          <h3>${r.name}</h3>
+          <p>${r.desc}</p>
+          <div class="robot-actions">
+            <a class="btn btn-primary btn-sm" href="${r.html}">🧊 Open 3D Manual</a>
+            <a class="btn btn-sm" href="${r.bom}">📦 BOM</a>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    const DECKS = {
+      install: [
+        { img: "docs/tutorials/images/install_screen_01.png", title: "Install Screen 1/6 — Steps 1–2: Open Terminal & Clone Repo", cmd: "git clone https://github.com/momar82/RoboSkillsClub.git ~/RoboSkills" },
+        { img: "docs/tutorials/images/install_screen_02.png", title: "Install Screen 2/6 — Steps 3–4: Run Student Laptop Setup Script", cmd: "cd ~/RoboSkills && bash installers/setup_student_laptop.sh --mode online --workspace-action preserve" },
+        { img: "docs/tutorials/images/install_screen_03.png", title: "Install Screen 3/6 — Steps 5–6: Launch VS Code & Open Extensions", cmd: "code ~/RoboSkills/RoboSkills.code-workspace" },
+        { img: "docs/tutorials/images/install_screen_04.png", title: "Install Screen 4/6 — Steps 7–8: Click '...' Menu -> Install from VSIX", cmd: "Click Extensions (...) -> Install from VSIX..." },
+        { img: "docs/tutorials/images/install_screen_05.png", title: "Install Screen 5/6 — Steps 9–10: Pick roboskills-studio-0.2.0.vsix & Install", cmd: "code --install-extension ~/RoboSkills/release/roboskills-studio-0.2.0.vsix" },
+        { img: "docs/tutorials/images/install_screen_06.png", title: "Install Screen 6/6 — Steps 11–12: Open RoboSkills Activity Bar & Cockpit", cmd: "Click RoboSkills icon -> 1. Select Robot & Kit 70211" },
+      ],
+      usage: [
+        { img: "docs/tutorials/images/usage_screen_01.png", title: "User Guide 1/6 — Steps 1–2: Choose Which of the 9 Robots to Build", cmd: "VS Code Sidebar -> 3D Building Instructions & Kit -> Pick Robot" },
+        { img: "docs/tutorials/images/usage_screen_02.png", title: "User Guide 2/6 — Steps 3–4: Animate 3D Sub-Steps, BOM & Kit 70211", cmd: "Click Play All (Sub-Steps) | Toggle Edges / Multi | Check off BOM" },
+        { img: "docs/tutorials/images/usage_screen_03.png", title: "User Guide 3/6 — Steps 5–6: Select Robot Preset & Customize Kit 70211 / Custom Parts", cmd: "1. Choose Robot -> Pick Preset or Custom -> Save & Activate Robot Config" },
+        { img: "docs/tutorials/images/usage_screen_04.png", title: "User Guide 4/6 — Steps 7–8: Connect Laptop to VMX2 Robot & Push ROS 2 Configs", cmd: "Ethernet IP: 172.22.11.2 | Hotspot IP: 10.12.34.2 | User: vmx" },
+        { img: "docs/tutorials/images/usage_screen_05.png", title: "User Guide 5/6 — Steps 9–10: Wake All Systems, Inspect Digital Twin & Drive Safely", cmd: "Wake Up All Systems -> Turtle Mode (0.18 m/s) -> W/A/S/D | Space/E-STOP" },
+        { img: "docs/tutorials/images/usage_screen_06.png", title: "User Guide 6/6 — Steps 11–12: 2D SLAM, Nav2 Autonomous Goals & Python SDK", cmd: "from roboskills_api import StudicaRobot  # Snippet: sf-mission" },
+      ],
+    };
+
+    let activeDeck = "install";
+    let activeIdx = 0;
+
+    function renderDeck() {
+      const list = DECKS[activeDeck];
+      const item = list[activeIdx];
+      document.getElementById("tut-img").src = item.img;
+      document.getElementById("tut-caption").textContent = item.title;
+      document.getElementById("tut-cmd-text").textContent = item.cmd;
+      document.getElementById("tut-dots").innerHTML = list.map((_, i) =>
+        `<button type="button" class="tut-dot ${i === activeIdx ? "active" : ""}" data-idx="${i}">Screen ${i + 1}</button>`
+      ).join("");
+      document.querySelectorAll(".tut-dot").forEach(b => b.addEventListener("click", () => {
+        activeIdx = Number(b.dataset.idx);
+        renderDeck();
+      }));
+    }
+
+    document.querySelectorAll(".tut-tab").forEach(btn => btn.addEventListener("click", () => {
+      activeDeck = btn.dataset.deck;
+      activeIdx = 0;
+      document.querySelectorAll(".tut-tab").forEach(t => t.classList.toggle("active", t === btn));
+      renderDeck();
+    }));
+    document.getElementById("tut-prev").addEventListener("click", () => {
+      const n = DECKS[activeDeck].length;
+      activeIdx = (activeIdx - 1 + n) % n;
+      renderDeck();
+    });
+    document.getElementById("tut-next").addEventListener("click", () => {
+      const n = DECKS[activeDeck].length;
+      activeIdx = (activeIdx + 1) % n;
+      renderDeck();
+    });
+    document.getElementById("tut-zoom-trigger").addEventListener("click", () => {
+      document.getElementById("lb-img").src = DECKS[activeDeck][activeIdx].img;
+      document.getElementById("lightbox").classList.add("open");
+    });
+    document.getElementById("tut-copy-btn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(DECKS[activeDeck][activeIdx].cmd);
+      const b = document.getElementById("tut-copy-btn");
+      b.textContent = "✓ Copied!";
+      setTimeout(() => b.textContent = "📋 Copy Command", 1400);
+    });
+    renderDeck();
+  </script>
+</body>
+</html>

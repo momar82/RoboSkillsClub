@@ -1,0 +1,41 @@
+# ==============================================================================
+# RDMS RC / Gamepad Controller Profile Schema (Versioned Schema v1.0)
+# Safety Defaults:
+#   - teleop_enabled_on_connect: false (discovery NEVER initiates robot motion)
+#   - require_deadman: true            (must hold dead-man button to drive)
+#   - stop_on_disconnect: true         (immediate zero cmd_vel on unplug/timeout)
+# ==============================================================================
+
+schema_version: "1.0"
+config_type: "controller_profiles"
+active_profile: "default_usb_gamepad"
+
+safety:
+  teleop_enabled_on_connect: false
+  require_deadman: true
+  stop_on_disconnect: true
+  disconnect_timeout_sec: 0.30
+  publish_rate_hz: 30
+
+profiles:
+  default_usb_gamepad:
+    name: "Standard Dual-Stick USB / Wireless Gamepad"
+    deadzone: 0.08
+    speeds:
+      normal_linear_mps: 0.35
+      turbo_linear_mps: 0.55
+      slow_linear_mps: 0.15
+      normal_angular_radps: 1.40
+      turbo_angular_radps: 2.00
+    axes:
+      linear_x:  { index: 1, invert: true,  sensitivity: 1.0 }
+      linear_y:  { index: -1, invert: false, sensitivity: 1.0 }  # Enabled for mecanum/omni
+      angular_z: { index: 0, invert: true,  sensitivity: 1.0 }
+    buttons:
+      deadman: 4         # LB / L1
+      turbo: 5           # RB / R1
+      slow: 0            # A / Cross
+      software_estop: 1  # B / Circle — triggers software stop + Titan disable
+      gripper_toggle: -1
+      elevator_up: -1
+      elevator_down: -1

@@ -1,0 +1,18 @@
+{
+  "robot_id": "ws_base_robot_diff_reg_wheel",
+  "source_step": "WS Base Robot Diff Drive Reg Wheel.STEP",
+  "bbox_min_mm": [
+    -456.5,
+    -97.5,
+    -325.5
+  ],
+  "bbox_max_mm": [
+    0.0,
+    271.1,
+    37.5
+  ],
+  "span_x_mm": 456.5,
+  "span_y_height_mm": 368.6,
+  "span_z_mm": 363.0,
+  "scene_js_mb": 27.5
+}

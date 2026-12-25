@@ -1,0 +1,22 @@
+# ==============================================================================
+# RDMS Student Laptop ROS 2 Humble Packages (Ubuntu 22.04 LTS, x86_64 / amd64)
+# Verified baseline already present on qstss1-Latitude-5530; missing items installed
+# ==============================================================================
+ros-humble-rmw-cyclonedds-cpp
+ros-humble-tf2-ros
+ros-humble-tf2-tools
+ros-humble-robot-state-publisher
+ros-humble-xacro
+ros-humble-joy
+ros-humble-teleop-twist-joy
+ros-humble-teleop-twist-keyboard
+ros-humble-cv-bridge
+ros-humble-image-transport
+ros-humble-compressed-image-transport
+ros-humble-compressed-depth-image-transport
+ros-humble-slam-toolbox
+ros-humble-navigation2
+ros-humble-nav2-bringup
+ros-humble-robot-localization
+ros-humble-rtabmap-ros
+ros-humble-rviz2

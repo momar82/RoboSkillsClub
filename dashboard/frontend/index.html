@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("rdms-theme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+        document.documentElement.dataset.theme = saved;
+      } else {
+        document.querySelector('meta[name="color-scheme"]').content = "dark";
+        document.documentElement.dataset.theme = "dark";
+      }
+      const savedMode = localStorage.getItem("rdms-ui-mode");
+      document.documentElement.dataset.uiMode = (savedMode === "advanced") ? "advanced" : "simple";
+    } catch (_) {
+      document.documentElement.dataset.uiMode = "simple";
+    }
+  </script>
+  <title>RoboSkills Studio V0.2 — Unified WorldSkills AMR Platform (9 Robots + Kit 70211)</title>
+  <link rel="icon" type="image/svg+xml" href="/static/assets/roboskills_icon.svg">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<div style="background:#0f172a;color:#cbd5e1;border-bottom:1px solid #334155;padding:8px 18px;font-size:12px;text-align:center;">
+  <strong style="color:#38bdf8;">Independent Open-Source Educational Project:</strong>
+  RoboSkills Studio is <strong>not</strong> affiliated with, endorsed by, or sponsored by Studica® or WorldSkills®.
+  All 3D views &amp; images are <strong>100% original procedural schematics</strong> (zero third-party CAD meshes redistributed; use <code>tools/import_local_step.py</code> for private local STEP files).
+</div>
+  <!-- PERSISTENT SAFETY & STATUS BAR -->
+  <header class="safety-bar" aria-label="Persistent safety and status bar">
+    <div class="brand-group">
+      <img src="/static/assets/roboskills_icon.svg" alt="RoboSkills Logo">
+      <div>
+        <div class="brand-title">RoboSkills Studio <span class="badge ok" style="font-size:10px; vertical-align:middle; margin-left:4px;">V0.2</span></div>
+        <div class="brand-sub" id="hdr-version">v0.2.0 • 9 Modular AMR Robots • Kit 70211 • Build • Setup • Configure • Control</div>
+      </div>
+    </div>
+
+    <div class="status-pills">
+      <span class="pill ok" id="pill-active-robot" title="Currently selected robot profile"><span class="dot"></span>WS Base Robot Mecanum</span>
+      <span class="pill warn" id="pill-robot"><span class="dot"></span>Robot: Disconnected</span>
+      <span class="pill" id="pill-profile"><span class="dot"></span>Profile: Development</span>
+      <span class="pill" id="pill-motion"><span class="dot"></span>Motion: STOPPED</span>
+      <span class="pill ok" id="pill-estop"><span class="dot"></span>E-Stop (Ch 8 Signal): CLEAR</span>
+      <span class="pill" id="pill-ros2"><span class="dot"></span>ROS 2: Checking...</span>
+      <span class="pill ok" id="pill-errors"><span class="dot"></span>Errors: 0</span>
+    </div>
+
+    <div class="safety-actions">
+      <div class="mode-switch" role="group" aria-label="Switch Beginner Simple Mode and Advanced Pro Mode">
+        <button type="button" class="mode-switch-btn active" id="btn-mode-simple" data-ui-mode="simple" title="Default Student Cockpit">🎓 Beginner</button>
+        <button type="button" class="mode-switch-btn" id="btn-mode-advanced" data-ui-mode="advanced" title="Full 10-Tab WorldSkills Engineering Console">⚙️ Advanced</button>
+      </div>
+      <button type="button" class="btn" id="btn-theme-toggle" title="Switch Dark Industrial / Light Professional theme">Theme: Dark</button>
+      <button type="button" class="btn btn-warn" id="btn-estop-reset" hidden>Reset E-Stop</button>
+      <button type="button" class="btn-estop" id="btn-estop-engage" title="Software-Interlocked E-Stop: Zeroes cmd_vel and calls Titan disable (Ch 8 is signal-only)">
+        E-STOP (SW INTERLOCK)
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== SIMPLE / BEGINNER STUDENT COCKPIT (DEFAULT) ==================== -->
+  <section id="simple-cockpit" class="sc-wrap" aria-label="Beginner Student Cockpit">
+    <div class="sc-banner">
+      <div class="sc-banner-status">
+        <span class="badge ok" id="sc-mode-pill">🎓 Student Mode (Simple)</span>
+        <span id="sc-plain-status">Checking robot connection...</span>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-xs" id="sc-btn-connect-quick">Connect Robot</button>
+        <button type="button" class="btn btn-primary btn-xs" id="sc-btn-wake-all-top">⚡ Wake Up All Systems</button>
+      </div>
+    </div>
+
+    <div class="sc-grid">
+      <!-- LEFT STUDENT RAIL + ROBOT SELECTOR + COACH LOCK -->
+      <aside class="sc-rail" aria-label="Beginner Navigation">
+        <button type="button" class="sc-nav-btn active" data-sc-view="robots" id="sc-nav-robots">
+          <span class="sc-nav-ico">🎯</span>
+          <div>
+            <div class="sc-nav-title">1. Choose Robot</div>
+            <div class="sc-nav-sub">9 Robots &amp; Kit 70211</div>
+          </div>
+        </button>
+
+        <button type="button" class="sc-nav-btn" data-sc-view="build" id="sc-nav-build">
+          <span class="sc-nav-ico">🛠️</span>
+          <div>
+            <div class="sc-nav-title">2. Build Robot</div>
+            <div class="sc-nav-sub">3D Steps &amp; Parts BOM</div>
+          </div>
+        </button>
+
+        <button type="button" class="sc-nav-btn" data-sc-view="home" id="sc-nav-home">
+          <span class="sc-nav-ico">🤖</span>
+          <div>
+            <div class="sc-nav-title">3. My Robot</div>
+            <div class="sc-nav-sub">Tap any part to test</div>
+          </div>
+        </button>
+
+        <button type="button" class="sc-nav-btn" data-sc-view="drive" id="sc-nav-drive">
+          <span class="sc-nav-ico">🎮</span>
+          <div>
+            <div class="sc-nav-title">Drive</div>
+            <div class="sc-nav-sub">Arrows, WASD &amp; Camera</div>
+          </div>
+        </button>
+
+        <button type="button" class="sc-nav-btn" data-sc-view="map" id="sc-nav-map">
+          <span class="sc-nav-ico">🗺️</span>
+          <div>
+            <div class="sc-nav-title">Map &amp; Go</div>
+            <div class="sc-nav-sub">Scan room &amp; tap goal</div>
+          </div>
+        </button>
+
+        <button type="button" class="sc-nav-btn" data-sc-view="missions" id="sc-nav-missions">
+          <span class="sc-nav-ico">🚀</span>
+          <div>
+            <div class="sc-nav-title">Missions</div>
+            <div class="sc-nav-sub">Square, LiDAR &amp; Labs</div>
+          </div>
+        </button>
+
+        <div class="sc-rail-sep"></div>
+
+        <button type="button" class="sc-nav-btn sc-coach-btn" data-sc-view="coach" id="sc-nav-coach">
+          <span class="sc-nav-ico" id="sc-coach-ico">🔒</span>
+          <div>
+            <div class="sc-nav-title">Coach Setup</div>
+            <div class="sc-nav-sub">Build, Wi-Fi &amp; Pro Tools</div>
+          </div>
+        </button>
+      </aside>
+
+      <!-- MAIN STUDENT WORKSPACE -->
+      <div style="min-width:0;">
+
+        <!-- VIEW 0A: CHOOSE ROBOT & KIT 70211 CONFIGURATOR (STEP 1) -->
+        <div id="sc-view-robots">
+          <div class="sc-card" style="margin-bottom:14px;">
+            <div class="sc-card-head">
+              <div>
+                <h2>🎯 Step 1: Select Your Studica Robot or Custom Robot</h2>
+                <div class="sc-muted">Pick any of the 9 imported Studica CAD robots (or Custom Robot). Selecting a robot automatically pre-sets all drivetrain, Kit 70211 hardware, and sensor parameters — then customize any part below!</div>
+              </div>
+              <span class="badge ok" id="sc-drive-badge">WS Base Robot Mecanum</span>
+            </div>
+            <div id="sc-robot-gallery"></div>
+          </div>
+          <div class="sc-card" id="sc-robot-customizer"></div>
+        </div>
+
+        <!-- VIEW 0: BUILD ROBOT (INTERACTIVE 3D BUILDING INSTRUCTIONS + BOM + KIT) -->
+        <div id="sc-view-build" hidden>
+          <div class="sc-card" style="margin-bottom:12px;">
+            <div class="sc-card-head">
+              <div>
+                <h2>🛠️ Interactive 3D Robot Building Instructions (All 9 AMR Assemblies)</h2>
+                <div class="sc-muted" id="sc-build-subtitle">WS Base Robot Mecanum • 12 Main Steps • 37 Animated 3D Sub-Steps</div>
+              </div>
+              <div class="btn-row">
+                <select id="sc-build-robot-select" style="max-width:290px;" aria-label="Select Robot Building Instructions"></select>
+                <button type="button" class="btn btn-primary btn-xs" data-sc-build-sub="manual">🧊 3D Manual</button>
+                <button type="button" class="btn btn-xs" data-sc-build-sub="bom">📦 Robot BOM</button>
+                <button type="button" class="btn btn-xs" data-sc-build-sub="kit">🧰 Kit 70211 (141)</button>
+                <button type="button" class="btn btn-xs" id="sc-build-popout">↗ Pop Out</button>
+              </div>
+            </div>
+            <div class="sf-build-progress-bar">
+              <span id="sc-build-progress-text" style="font-weight:700; font-size:12px;">0/12 Steps Complete (0%)</span>
+              <div class="sf-progress-track"><div class="sf-progress-fill" id="sc-build-progress-fill"></div></div>
+              <button type="button" class="btn btn-xs" id="sc-build-reset-progress">Reset Checklist</button>
+            </div>
+            <div class="sf-step-pills" id="sc-build-step-pills"></div>
+          </div>
+
+          <div id="sc-build-sub-manual" class="sf-build-frame-wrap">
+            <iframe id="sc-build-iframe" class="sf-build-iframe" title="Interactive 3D Building Instructions"></iframe>
+          </div>
+
+          <div id="sc-build-sub-bom" class="sc-card" hidden>
+            <div class="sc-card-head">
+              <h3 id="sc-bom-heading">📦 Robot Bill of Materials</h3>
+              <input type="search" id="sc-bom-search" placeholder="Search part number, name, or level..." style="max-width:280px;" />
+            </div>
+            <div class="table-wrapper" style="max-height:540px;">
+              <table>
+                <thead><tr><th>#</th><th>Part No.</th><th>Part Name</th><th>Build Level</th><th>Qty Robot</th><th>Qty Kit</th></tr></thead>
+                <tbody id="sc-bom-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="sc-build-sub-kit" class="sc-card" hidden>
+            <div class="sc-card-head">
+              <h3>🧰 Studica Kit 70211 — WorldSkills AMR Full Collection (141 Items)</h3>
+              <input type="search" id="sc-kit-search" placeholder="Search kit part number, item, or category..." style="max-width:300px;" />
+            </div>
+            <div class="table-wrapper" style="max-height:540px;">
+              <table>
+                <thead><tr><th>#</th><th>Category</th><th>Part No.</th><th>Item Description</th><th>Total Qty</th><th>CAD</th></tr></thead>
+                <tbody id="sc-kit-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 1: MY ROBOT (CLICKABLE DIGITAL TWIN) -->
+        <div id="sc-view-home" hidden>
+          <div class="sc-home-grid">
+            <div class="sc-card">
+              <div class="sc-card-head">
+                <div>
+                  <h2>Tap Any Part on Your Robot to Inspect or Test</h2>
+                  <div class="sc-muted">Click the LiDAR, 3D Camera, Left/Right Wheel, LEDs/Button, or VMX-pi Brain directly.</div>
+                </div>
+                <span class="badge" id="sc-drive-badge">2WD Studica AMR</span>
+              </div>
+
+              <div class="sc-twin-stage">
+                <svg id="sc-robot-twin" viewBox="0 0 540 345" style="width:100%; max-width:520px; height:auto; display:block;" role="img" aria-label="Interactive Studica Robot Twin">
+                  <g stroke="currentColor" opacity="0.08" stroke-width="1">
+                    <line x1="0" y1="60" x2="540" y2="60"/><line x1="0" y1="120" x2="540" y2="120"/>
+                    <line x1="0" y1="180" x2="540" y2="180"/><line x1="0" y1="240" x2="540" y2="240"/>
+                    <line x1="90" y1="0" x2="90" y2="345"/><line x1="180" y1="0" x2="180" y2="345"/>
+                    <line x1="270" y1="0" x2="270" y2="345"/><line x1="360" y1="0" x2="360" y2="345"/>
+                    <line x1="450" y1="0" x2="450" y2="345"/>
+                  </g>
+
+                  <text x="270" y="22" text-anchor="middle" fill="var(--text-muted)" font-size="12" font-weight="700">▲ FRONT OF ROBOT (+X)</text>
+
+                  <!-- Chassis Frame -->
+                  <rect x="165" y="64" width="210" height="222" rx="22" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5" pointer-events="none"/>
+                  <rect x="180" y="79" width="180" height="192" rx="14" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5" pointer-events="none"/>
+
+                  <!-- Left Wheel (M0) -->
+                  <g class="sc-hotspot" data-sc-part="left_wheel">
+                    <rect class="sc-hit" x="16" y="130" width="146" height="96" rx="10" fill="transparent"/>
+                    <rect x="122" y="132" width="38" height="92" rx="10" fill="#0284c7" stroke="var(--border)" stroke-width="2"/>
+                    <line x1="128" y1="154" x2="154" y2="154" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
+                    <line x1="128" y1="178" x2="154" y2="178" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
+                    <line x1="128" y1="202" x2="154" y2="202" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
+                    <text x="64" y="172" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">Left Wheel</text>
+                    <text id="sc-twin-m0" x="64" y="189" text-anchor="middle" fill="var(--text-muted)" font-size="11.5">Port M0</text>
+                    <line x1="102" y1="176" x2="120" y2="176" stroke="var(--border)" stroke-width="1.5"/>
+                  </g>
+
+                  <!-- Right Wheel (M1) -->
+                  <g class="sc-hotspot" data-sc-part="right_wheel">
+                    <rect class="sc-hit" x="378" y="130" width="146" height="96" rx="10" fill="transparent"/>
+                    <rect x="380" y="132" width="38" height="92" rx="10" fill="#0284c7" stroke="var(--border)" stroke-width="2"/>
+                    <line x1="386" y1="154" x2="412" y2="154" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
+                    <line x1="386" y1="178" x2="412" y2="178" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
+                    <line x1="386" y1="202" x2="412" y2="202" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
+                    <text x="476" y="172" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">Right Wheel</text>
+                    <text id="sc-twin-m1" x="476" y="189" text-anchor="middle" fill="var(--text-muted)" font-size="11.5">Port M1</text>
+                    <line x1="420" y1="176" x2="438" y2="176" stroke="var(--border)" stroke-width="1.5"/>
+                  </g>
+
+                  <!-- Orbbec 3D Depth Camera -->
+                  <g class="sc-hotspot" data-sc-part="camera">
+                    <rect class="sc-hit" x="214" y="42" width="318" height="38" rx="8" fill="transparent"/>
+                    <rect x="218" y="48" width="104" height="26" rx="8" fill="#0f766e" stroke="var(--border)" stroke-width="2"/>
+                    <circle cx="240" cy="61" r="5" fill="#042f2e"/>
+                    <circle cx="270" cy="61" r="4" fill="#042f2e"/>
+                    <circle cx="300" cy="61" r="5" fill="#042f2e"/>
+                    <text x="424" y="56" text-anchor="start" fill="var(--text)" font-size="12" font-weight="700">3D Depth Camera</text>
+                    <text id="sc-twin-cam" x="424" y="72" text-anchor="start" fill="var(--text-muted)" font-size="11.5">Standby</text>
+                    <line x1="324" y1="60" x2="418" y2="60" stroke="var(--border)" stroke-width="1.5"/>
+                  </g>
+
+                  <!-- YDLidar 360 Dome -->
+                  <g class="sc-hotspot selected" data-sc-part="lidar">
+                    <rect class="sc-hit" x="10" y="84" width="296" height="84" rx="10" fill="transparent"/>
+                    <circle id="sc-twin-lidar-ring" cx="270" cy="134" r="34" fill="none" stroke="var(--accent)" stroke-width="2" class="sc-pulse" opacity="0.4"/>
+                    <circle cx="270" cy="134" r="28" fill="#1d4ed8" stroke="var(--border)" stroke-width="2"/>
+                    <circle cx="270" cy="134" r="11" fill="#0f172a"/>
+                    <text x="270" y="138" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">360°</text>
+                    <text x="92" y="100" text-anchor="end" fill="var(--text)" font-size="12" font-weight="700">LiDAR Scanner</text>
+                    <text id="sc-twin-lidar" x="92" y="116" text-anchor="end" fill="var(--text-muted)" font-size="11.5">Standby</text>
+                    <line x1="98" y1="106" x2="240" y2="128" stroke="var(--border)" stroke-width="1.5"/>
+                  </g>
+
+                  <!-- VMX-pi Brain + NavX IMU -->
+                  <g class="sc-hotspot" data-sc-part="brain">
+                    <rect x="210" y="180" width="120" height="50" rx="10" fill="rgba(56, 189, 248, 0.16)" stroke="var(--accent)" stroke-width="2"/>
+                    <text x="270" y="203" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">VMX-pi Brain</text>
+                    <text id="sc-twin-brain" x="270" y="220" text-anchor="middle" fill="var(--text-muted)" font-size="11.5">IMU &amp; Pi 4</text>
+                  </g>
+
+                  <!-- LEDs & Buttons GPIO Panel -->
+                  <g class="sc-hotspot" data-sc-part="gpio">
+                    <rect class="sc-hit" x="160" y="242" width="220" height="90" rx="10" fill="transparent"/>
+                    <rect x="200" y="244" width="140" height="32" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+                    <circle id="sc-twin-green-led" cx="226" cy="260" r="8" fill="#22c55e" opacity="0.35"/>
+                    <circle id="sc-twin-red-led" cx="256" cy="260" r="8" fill="#ef4444" opacity="0.35"/>
+                    <rect x="282" y="252" width="44" height="16" rx="4" fill="#f59e0b"/>
+                    <text x="304" y="264" text-anchor="middle" fill="#000000" font-size="11" font-weight="800">BTN</text>
+                    <text x="270" y="308" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">Lights &amp; Buttons (GPIO Panel)</text>
+                    <text id="sc-twin-gpio" x="270" y="325" text-anchor="middle" fill="var(--text-muted)" font-size="11.5">Tap to blink LEDs or run Full GPIO Test</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN: 3-STEP READY CHECKLIST + DYNAMIC PART INSPECTOR -->
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="sc-card">
+                <div class="sc-card-head">
+                  <h3>3-Step Ready Checklist</h3>
+                  <button type="button" class="btn btn-primary btn-xs" id="sc-btn-wake-all">⚡ Wake Up All</button>
+                </div>
+                <div class="sc-check-list">
+                  <div class="sc-check-item">
+                    <span><strong id="sc-chk-1-ico">⏳</strong> 1. Robot Connected</span>
+                    <span class="sc-muted" id="sc-chk-1-txt">Checking...</span>
+                  </div>
+                  <div class="sc-check-item">
+                    <span><strong id="sc-chk-2-ico">⏳</strong> 2. Safety Stop Released</span>
+                    <span class="sc-muted" id="sc-chk-2-txt">Checking...</span>
+                  </div>
+                  <div class="sc-check-item">
+                    <span><strong id="sc-chk-3-ico">⏳</strong> 3. LiDAR &amp; 3D Camera Awake</span>
+                    <span class="sc-muted" id="sc-chk-3-txt">Checking...</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sc-card" id="sc-part-inspector">
+                <div class="sc-card-head">
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <span id="sc-pi-icon" style="font-size:22px;">📡</span>
+                    <div>
+                      <h3 id="sc-pi-title">LiDAR 360° Scanner</h3>
+                      <div class="sc-muted" id="sc-pi-sub">YDLidar X2 • Mounted on top</div>
+                    </div>
+                  </div>
+                  <span class="badge warn" id="sc-pi-badge">Standby</span>
+                </div>
+                <p id="sc-pi-desc" class="sc-muted" style="margin:0 0 12px 0; line-height:1.55;">
+                  Click any part on the robot diagram to inspect live telemetry or run a quick test.
+                </p>
+                <div id="sc-pi-actions" class="btn-row"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 2: DRIVE COCKPIT -->
+        <div id="sc-view-drive" hidden>
+          <div class="grid-2">
+            <div class="sc-card">
+              <div class="sc-card-head">
+                <div>
+                  <h2>Drive Your Robot</h2>
+                  <div class="sc-muted">Hold an arrow button, press <strong>W A S D</strong> keys, or plug in a USB Gamepad.</div>
+                </div>
+                <span class="badge" id="sc-gamepad-badge">🎮 Gamepad: Checking</span>
+              </div>
+
+              <div class="field" style="margin-bottom:12px;">
+                <label>Choose Speed Mode</label>
+                <div class="sc-speed-pills">
+                  <button type="button" class="sc-pill-btn active" data-sc-speed="turtle">🐢 Turtle<small>Slow &amp; Safe</small></button>
+                  <button type="button" class="sc-pill-btn" data-sc-speed="normal">🚶 Normal<small>Classroom</small></button>
+                  <button type="button" class="sc-pill-btn" data-sc-speed="fast">🐇 Fast<small>Arena</small></button>
+                </div>
+              </div>
+
+              <div class="sc-dpad">
+                <button type="button" class="sc-dpad-btn" data-sc-dir="fwd">▲<small>W / Forward</small></button>
+                <div class="sc-dpad-row">
+                  <button type="button" class="sc-dpad-btn" data-sc-dir="left">◀<small>A / Left</small></button>
+                  <button type="button" class="sc-dpad-btn sc-dpad-stop" data-sc-dir="stop">STOP<small>Space</small></button>
+                  <button type="button" class="sc-dpad-btn" data-sc-dir="right">▶<small>D / Right</small></button>
+                </div>
+                <button type="button" class="sc-dpad-btn" data-sc-dir="rev">▼<small>S / Back</small></button>
+              </div>
+
+              <div class="btn-row" style="justify-content:center; margin-top:8px;">
+                <label style="font-size:12.5px; display:flex; align-items:center; gap:6px; cursor:pointer;">
+                  <input type="checkbox" id="sc-chk-kbd-enable" checked /> Enable W A S D Keyboard Driving on this screen
+                </label>
+                <button type="button" class="btn btn-xs" id="sc-btn-gamepad-toggle">Enable Gamepad</button>
+              </div>
+
+              <div id="sc-drive-readout" class="alert info" style="margin-top:10px; text-align:center; font-family:var(--font-mono); font-size:12px;">
+                Standing still • Speed cap: Turtle (0.18 m/s)
+              </div>
+            </div>
+
+            <div class="sc-card">
+              <div class="sc-card-head">
+                <h2>Robot's Eyes (Live Camera + Obstacle Shield)</h2>
+                <span class="badge warn" id="sc-cam-live-badge">Camera: Standby</span>
+              </div>
+              <div style="background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; min-height:240px; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative;">
+                <img id="sc-drive-cam-img" alt="Live Orbbec RGB camera feed" style="width:100%; max-height:260px; object-fit:contain; display:none;" />
+                <div id="sc-drive-cam-placeholder" class="sc-muted" style="text-align:center; padding:24px;">
+                  <div style="font-size:28px; margin-bottom:6px;">📷</div>
+                  <div>Camera stream will appear automatically when the robot &amp; camera are awake.</div>
+                  <button type="button" class="btn btn-xs" style="margin-top:10px;" data-robot-ctl="start-camera">Start Camera</button>
+                </div>
+              </div>
+              <div class="sc-sector-grid">
+                <div class="sc-sector">
+                  <div class="sc-sector-lbl">Left Clear</div>
+                  <div class="sc-sector-val" id="sc-dist-left">—</div>
+                </div>
+                <div class="sc-sector">
+                  <div class="sc-sector-lbl">Front Clear</div>
+                  <div class="sc-sector-val" id="sc-dist-front">—</div>
+                </div>
+                <div class="sc-sector">
+                  <div class="sc-sector-lbl">Right Clear</div>
+                  <div class="sc-sector-val" id="sc-dist-right">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 3: MAP & GO (UNIFIED SLAM + NAV + 3D VISION) -->
+        <div id="sc-view-map" hidden>
+          <div class="sc-card">
+            <div class="sc-card-head">
+              <div>
+                <h2>Map &amp; Go Studio</h2>
+                <div class="sc-muted">Scan your classroom, save the map, then click anywhere on the floor to send your robot there.</div>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-xs" data-sc-mapmode="scan">1. Draw Map</button>
+                <button type="button" class="btn btn-xs" data-sc-mapmode="go">2. Tap to Go</button>
+                <button type="button" class="btn btn-xs" data-sc-mapmode="3d">3. 3D Vision (VSLAM)</button>
+              </div>
+            </div>
+
+            <div class="grid-2" style="grid-template-columns:1.5fr 1fr;">
+              <div>
+                <div class="canvas-box" style="min-height:310px;">
+                  <canvas id="sc-canvas-map" width="560" height="310" style="cursor:crosshair;"></canvas>
+                </div>
+                <div class="sc-muted" id="sc-map-hint" style="margin-top:8px;">
+                  Click anywhere on the map above to place your Goal Pin.
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div class="alert info" id="sc-map-step-box" style="margin:0;">
+                  <strong>Step 1 — Draw Map:</strong> Start SLAM Mapping, then drive slowly around your room using the Drive screen or a Gamepad.
+                </div>
+                <div class="btn-row" id="sc-map-actions-scan">
+                  <button type="button" class="btn btn-ok" data-robot-ctl="start-slam">▶ Start Mapping (SLAM)</button>
+                  <button type="button" class="btn" data-robot-ctl="stop-slam">Stop SLAM</button>
+                </div>
+                <div class="field">
+                  <label for="sc-inp-map-name">Map Name</label>
+                  <div style="display:flex; gap:6px;">
+                    <input type="text" id="sc-inp-map-name" value="classroom_map" />
+                    <button type="button" class="btn btn-primary" id="sc-btn-save-map">💾 Save Map</button>
+                  </div>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-ok" data-robot-ctl="start-nav2">Start Auto-Drive (Nav2)</button>
+                  <button type="button" class="btn btn-primary" id="sc-btn-send-goal">▶ Send Robot to Pin</button>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn" id="sc-btn-vslam-start">Start 3D Vision (VSLAM)</button>
+                  <button type="button" class="btn" id="sc-btn-vslam-stop">Stop 3D Vision</button>
+                </div>
+                <div class="sc-muted" id="sc-saved-maps-line">Saved maps: loading...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 4: MISSIONS & GUIDED LABS -->
+        <div id="sc-view-missions" hidden>
+          <div class="sc-card">
+            <div class="sc-card-head">
+              <div>
+                <h2>Student Missions &amp; Guided Labs</h2>
+                <div class="sc-muted">Hands-on WorldSkills practice missions for Grade 10 &amp; 11 learners. Opens directly in VS Code when installed (v1.7) or displays copyable code &amp; run guide (v1.1).</div>
+              </div>
+              <span class="badge" id="sc-vscode-badge">Checking VS Code...</span>
+            </div>
+            <div class="sc-missions-grid" id="sc-missions-grid"></div>
+          </div>
+        </div>
+
+        <!-- VIEW 5: COACH SETUP (PASSWORD PROTECTED) -->
+        <div id="sc-view-coach" hidden>
+          <div id="sc-coach-locked" class="sc-card" style="max-width:480px; margin:16px auto; text-align:center;">
+            <div style="font-size:36px; margin-bottom:8px;">🔒</div>
+            <h2 style="margin:0 0 8px 0;">Coach &amp; Advanced Setup</h2>
+            <p class="sc-muted" style="margin:0 0 14px 0; line-height:1.5;">
+              Robot setup, wheel/gear calibration, sensor positioning, Wi-Fi switching, and Raspberry Pi power controls are kept safely here so students never overwrite calibration by accident.
+            </p>
+            <button type="button" class="btn btn-primary" id="sc-btn-coach-unlock">🔓 Unlock Coach Setup (Password)</button>
+          </div>
+
+          <div id="sc-coach-unlocked" class="sc-card" hidden>
+            <div class="sc-card-head">
+              <div>
+                <h2>🔓 Coach Setup &amp; Hardware Tools</h2>
+                <div class="sc-muted">Choose a visual setup tool below, or switch into the full 9-Tab Advanced Pro Console anytime.</div>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-xs" id="sc-btn-go-advanced">⚙️ Open Full 9-Tab Pro Console</button>
+                <button type="button" class="btn btn-xs" id="sc-btn-coach-lock">🔒 Lock</button>
+              </div>
+            </div>
+            <div class="sc-coach-grid">
+              <div class="sc-coach-card">
+                <div>
+                  <h3 style="margin:0 0 6px 0;">1. Wheels, Motors &amp; Gears</h3>
+                  <div class="sc-muted">Pick Studica wheels &amp; gearboxes with real part photos, map M0–M3 direction, and run bench motor tests.</div>
+                </div>
+                <button type="button" class="btn btn-primary btn-xs" data-coach-jump="motor">Open Mechanical Setup →</button>
+              </div>
+
+              <div class="sc-coach-card">
+                <div>
+                  <h3 style="margin:0 0 6px 0;">2. Sensors &amp; VMX GPIO Pins</h3>
+                  <div class="sc-muted">Set LiDAR/Camera 3D offsets, configure VMX DIO pins, or launch the Full VMX GPIO Hardware Test Suite.</div>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-xs" data-coach-jump="sensors">Sensors →</button>
+                  <button type="button" class="btn btn-xs" data-coach-jump="gpio">GPIO →</button>
+                  <button type="button" class="btn btn-primary btn-xs" id="sc-coach-gpio-test">Full GPIO Test</button>
+                </div>
+              </div>
+
+              <div class="sc-coach-card">
+                <div>
+                  <h3 style="margin:0 0 6px 0;">3. Robot Install, Wi-Fi &amp; Pi Power</h3>
+                  <div class="sc-muted">Run Clean/Fresh Robot Setup, switch Development ↔ Competition Wi-Fi, or safely Reboot / Shutdown the Pi.</div>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-danger btn-xs" id="sc-coach-fresh-wiz">Robot Fresh Setup</button>
+                  <button type="button" class="btn btn-xs" data-coach-jump="setup">Network / Setup →</button>
+                  <button type="button" class="btn btn-xs" data-coach-jump="status">Reboot / Pi →</button>
+                </div>
+              </div>
+
+              <div class="sc-coach-card">
+                <div>
+                  <h3 style="margin:0 0 6px 0;">4. Pro ROS 2 Diagnostics</h3>
+                  <div class="sc-muted">Inspect live ROS 2 Nodes, Topics, Services, TF Tree, live logs, and export a full diagnostics report.</div>
+                </div>
+                <button type="button" class="btn btn-xs" data-coach-jump="diagnostics">Open ROS 2 Monitor →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 11-TAB NAVIGATION BAR -->
+  <nav class="tab-bar" role="tablist" aria-label="RoboSkills Studio Tabs">
+    <button type="button" role="tab" class="tab-btn" id="tab-btn-robots" data-tab="robots" aria-selected="true">0. Select Robot &amp; Kit 70211</button>
+    <button type="button" role="tab" class="tab-btn" id="tab-btn-build" data-tab="build" aria-selected="false">0b. 3D Build Guide (9)</button>
+    <button type="button" role="tab" class="tab-btn" id="tab-btn-setup" data-tab="setup" aria-selected="false">1. Setup</button>
+    <button type="button" role="tab" class="tab-btn" id="tab-btn-status" data-tab="status" aria-selected="false">2. Robot Status</button>
+    <button type="button" role="tab" class="tab-btn" id="tab-btn-motor" data-tab="motor" aria-selected="false">3. Motor &amp; Mechanical</button>
+    <button type="button" role="tab" class="tab-btn" id="tab-btn-controller" data-tab="controller" aria-selected="false">4. RC Controller</button>
+    <button type="button" role="tab" class="tab-btn" id="tab-btn-gpio" data-tab="gpio" aria-selected="false">5. GPIO &amp; Actuators</button>
+    <button type="button" role="tab" class="tab-btn" id="tab-btn-sensors" data-tab="sensors" aria-selected="false">6. Sensors &amp; Positioning</button>
+    <button type="button" role="tab" class="tab-btn" id="tab-btn-slam" data-tab="slam" aria-selected="false">7. SLAM &amp; Navigation</button>
+    <button type="button" role="tab" class="tab-btn" id="tab-btn-vslam" data-tab="vslam" aria-selected="false">8. VSLAM</button>
+    <button type="button" role="tab" class="tab-btn" id="tab-btn-diagnostics" data-tab="diagnostics" aria-selected="false">9. Diagnostics &amp; ROS 2</button>
+  </nav>
+
+  <main class="main-wrap">
+    <!-- ==================== TAB 0A: SELECT ROBOT & KIT 70211 CONFIGURATOR ==================== -->
+    <section role="tabpanel" id="panel-robots" aria-labelledby="tab-btn-robots">
+      <div class="panel-inner">
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-header">
+            <div>
+              <h2>🎯 Select Robot Preset (9 Imported Studica CAD Assemblies + Custom Robot)</h2>
+              <div class="muted">Active Robot: <strong id="adv-active-robot-label">WS Base Robot Mecanum</strong> — selecting a robot auto-populates mechanical geometry, Kit 70211 hardware, Titan CAN IDs, LiDARs, Camera &amp; GPIO.</div>
+            </div>
+          </div>
+          <div id="adv-robot-gallery"></div>
+        </div>
+        <div class="card" id="adv-robot-customizer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 0B: INTERACTIVE 3D BUILDING INSTRUCTIONS ==================== -->
+    <section role="tabpanel" id="panel-build" aria-labelledby="tab-btn-build" hidden>
+      <div class="panel-inner">
+        <div class="card" style="margin-bottom:12px;">
+          <div class="card-header">
+            <div>
+              <h2>🛠️ Interactive 3D Building Instructions &amp; Kit 70211 Explorer</h2>
+              <div class="muted" id="adv-build-subtitle">WS Base Robot Mecanum • 12 Main Steps • 37 Animated 3D Sub-Steps</div>
+            </div>
+            <div class="btn-row">
+              <select id="adv-build-robot-select" style="max-width:300px;" aria-label="Select Robot Building Instructions"></select>
+              <button type="button" class="btn btn-primary btn-xs" data-adv-build-sub="manual">🧊 3D Manual</button>
+              <button type="button" class="btn btn-xs" data-adv-build-sub="bom">📦 Robot BOM</button>
+              <button type="button" class="btn btn-xs" data-adv-build-sub="kit">🧰 Kit 70211 (141)</button>
+              <button type="button" class="btn btn-xs" id="adv-build-popout">↗ Open Full Window</button>
+            </div>
+          </div>
+          <div class="sf-build-progress-bar">
+            <span id="adv-build-progress-text" style="font-weight:700; font-size:12px;">0/12 Steps Complete (0%)</span>
+            <div class="sf-progress-track"><div class="sf-progress-fill" id="adv-build-progress-fill"></div></div>
+            <button type="button" class="btn btn-xs" id="adv-build-reset-progress">Reset Checklist</button>
+          </div>
+          <div class="sf-step-pills" id="adv-build-step-pills"></div>
+        </div>
+
+        <div id="adv-build-sub-manual" class="sf-build-frame-wrap">
+          <iframe id="adv-build-iframe" class="sf-build-iframe" title="Interactive 3D Building Instructions"></iframe>
+        </div>
+
+        <div id="adv-build-sub-bom" class="card" hidden>
+          <div class="card-header">
+            <h3 id="adv-bom-heading">📦 Robot Bill of Materials</h3>
+            <input type="search" id="adv-bom-search" placeholder="Filter by part #, name, or build level..." style="max-width:300px;" />
+          </div>
+          <div class="table-wrapper" style="max-height:560px;">
+            <table>
+              <thead><tr><th>#</th><th>Part No.</th><th>Part Name</th><th>Build Level</th><th>Qty Robot</th><th>Qty Kit 70211</th></tr></thead>
+              <tbody id="adv-bom-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="adv-build-sub-kit" class="card" hidden>
+          <div class="card-header">
+            <h3>🧰 Studica Kit 70211 — WorldSkills AMR Full Collection (141 Items)</h3>
+            <input type="search" id="adv-kit-search" placeholder="Filter by part #, item, or category..." style="max-width:300px;" />
+          </div>
+          <div class="table-wrapper" style="max-height:560px;">
+            <table>
+              <thead><tr><th>#</th><th>Category</th><th>Part No.</th><th>Item Description</th><th>Total Qty</th><th>CAD Status</th></tr></thead>
+              <tbody id="adv-kit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: SETUP ==================== -->
+    <section role="tabpanel" id="panel-setup" aria-labelledby="tab-btn-setup" hidden>
+      <div class="panel-inner">
+        <div class="grid-2">
+          <!-- Laptop Configuration -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Student Laptop Configuration</h2>
+              <button type="button" class="btn" id="btn-refresh-laptop">Refresh</button>
+            </div>
+            <div class="grid-2" id="laptop-kpis">
+              <div class="kpi"><div class="kpi-label">OS / Arch</div><div class="kpi-value" style="font-size:14px" id="lap-os">—</div></div>
+              <div class="kpi"><div class="kpi-label">ROS 2 / RMW</div><div class="kpi-value" style="font-size:14px" id="lap-ros">—</div></div>
+              <div class="kpi"><div class="kpi-label">Wi-Fi / Ethernet</div><div class="kpi-value" style="font-size:13px" id="lap-net">—</div></div>
+              <div class="kpi"><div class="kpi-label">Storage / Input Group</div><div class="kpi-value" style="font-size:13px" id="lap-disk">—</div></div>
+            </div>
+            <div class="table-wrapper" style="margin-top:10px; max-height:140px;">
+              <table>
+                <thead><tr><th>Interface</th><th>State</th><th>IPv4</th></tr></thead>
+                <tbody id="lap-ifaces-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Robot Connection & Secure Credentials -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Robot SSH Connection &amp; Discovery</h2>
+              <span class="badge pending" id="badge-ssh-state">Not Tested</span>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label for="inp-robot-ip">Robot IP</label><input type="text" id="inp-robot-ip" value="172.22.11.2"></div>
+              <div class="field"><label for="inp-robot-user">SSH Username</label><input type="text" id="inp-robot-user" value="vmx"></div>
+              <div class="field"><label for="inp-robot-pass">SSH Password (optional if key works)</label><input type="password" id="inp-robot-pass" placeholder="Never saved in plaintext" autocomplete="off"></div>
+            </div>
+            <div style="margin-top:8px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <label style="font-size:12px;"><input type="checkbox" id="chk-save-keyring"> Save password in OS Keyring</label>
+              <span class="muted" id="keyring-hint">SSH keys checked automatically</span>
+            </div>
+            <div class="btn-row" style="margin-top:10px;">
+              <button type="button" class="btn btn-primary" id="btn-test-ssh">Test &amp; Connect SSH</button>
+              <button type="button" class="btn" id="btn-auto-discover">Auto-Detect Robot</button>
+              <button type="button" class="btn" id="btn-inspect-robot">Inspect Robot</button>
+              <button type="button" class="btn btn-danger" id="btn-forget-creds">Forget Credentials</button>
+            </div>
+            <div id="discover-results" class="muted" style="margin-top:10px;"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Robot Inspection & Clock Sync -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Robot Inspection &amp; Clock Sync</h2>
+              <button type="button" class="btn btn-warn" id="btn-sync-clock">Sync Robot Clock (UTC)</button>
+            </div>
+            <div id="robot-inspect-grid" class="grid-2">
+              <div class="kpi"><div class="kpi-label">Hardware Model</div><div class="kpi-value" style="font-size:13px" id="rob-model">Click Inspect Robot</div></div>
+              <div class="kpi"><div class="kpi-label">OS / Arch / Python</div><div class="kpi-value" style="font-size:13px" id="rob-os">—</div></div>
+              <div class="kpi"><div class="kpi-label">VMX HAL &amp; Studica WS</div><div class="kpi-value" style="font-size:13px" id="rob-hal">—</div></div>
+              <div class="kpi"><div class="kpi-label">Storage / Clock Drift</div><div class="kpi-value" style="font-size:13px" id="rob-disk">—</div></div>
+            </div>
+            <div id="rob-usb-list" class="muted" style="margin-top:10px;"></div>
+          </div>
+
+          <!-- Network Profiles & Git Sync -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Network Profile &amp; MacBook Git Sync</h2>
+              <span class="badge ok" id="badge-active-profile">development</span>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="sel-net-profile">Active Network Profile (CycloneDDS)</label>
+                <select id="sel-net-profile">
+                  <option value="development">Development Mode (Ethernet 172.22.11.2 + Wi-Fi MacBook)</option>
+                  <option value="competition">Competition Mode (Robot Hotspot vmx-1234 / 10.12.34.2)</option>
+                </select>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:10px;">
+              <button type="button" class="btn btn-primary" id="btn-preview-profile">Preview &amp; Switch Profile</button>
+              <button type="button" class="btn" id="btn-ping-robot">Ping Robot</button>
+              <button type="button" class="btn" id="btn-git-status">Check Git Sync</button>
+              <button type="button" class="btn btn-ok" id="btn-git-pull">Safe Pull from MacBook</button>
+            </div>
+            <div id="git-sync-info" class="alert info" style="margin-top:10px;">Git sync ready. Works offline when switched to robot hotspot.</div>
+          </div>
+        </div>
+
+        <!-- Installation Controls & Live Progress -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Deployment &amp; Installation Controls (Online / Offline)</h2>
+            <span class="muted" id="install-task-label">Idle</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="sel-install-mode">Installer Mode</label>
+              <select id="sel-install-mode">
+                <option value="offline">Offline (Bundled Wheels — Zero Robot Internet)</option>
+                <option value="online">Online (Download Missing Deps on Laptop)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sel-install-target">Deployment Target</label>
+              <select id="sel-install-target">
+                <option value="robot">Robot Only (Transfer via SSH)</option>
+                <option value="laptop">Student Laptop Only</option>
+                <option value="both">Both Laptop &amp; Robot</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sel-ws-action">Workspace Guard Policy</label>
+              <select id="sel-ws-action">
+                <option value="preserve">Option B — Preserve Workspace (Recommended)</option>
+                <option value="clean">Option A — Clean Installation (Backup + Confirm)</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:10px;">
+            <button type="button" class="btn btn-primary" id="btn-run-install">Run Deployment</button>
+            <button type="button" class="btn btn-warn" id="btn-open-robot-wizard">Robot Clean &amp; Fresh Setup Wizard...</button>
+            <button type="button" class="btn" id="btn-verify-install">Verify Installation</button>
+            <button type="button" class="btn btn-ok" id="btn-gen-push-configs">Generate &amp; Push ROS 2 Configs</button>
+          </div>
+          <div style="margin-top:12px;">
+            <div class="progress-track"><div class="progress-fill" id="install-progress-fill"></div></div>
+          </div>
+          <div class="console" id="install-console" style="margin-top:10px;">[SYSTEM] Ready. Logs tag [LAPTOP] and [ROBOT] separately.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ROBOT STATUS ==================== -->
+    <section role="tabpanel" id="panel-status" aria-labelledby="tab-btn-status" hidden>
+      <div class="panel-inner">
+        <div id="status-error-banner" class="alert danger" hidden></div>
+        <div class="grid-4">
+          <div class="kpi"><div class="kpi-label">Robot CPU Load</div><div class="kpi-value" id="st-cpu">—</div></div>
+          <div class="kpi"><div class="kpi-label">Robot RAM Usage</div><div class="kpi-value" id="st-ram">—</div></div>
+          <div class="kpi"><div class="kpi-label">SoC Temperature</div><div class="kpi-value" id="st-temp">—</div></div>
+          <div class="kpi"><div class="kpi-label">Battery (VMX 12V NiMH)</div><div class="kpi-value" id="st-batt">—</div></div>
+        </div>
+        <div class="grid-4">
+          <div class="kpi"><div class="kpi-label">Storage Free</div><div class="kpi-value" id="st-disk">—</div></div>
+          <div class="kpi"><div class="kpi-label">Odometry Pose (X, Y)</div><div class="kpi-value" id="st-odom" style="font-size:15px">—</div></div>
+          <div class="kpi"><div class="kpi-label">NavX IMU Yaw</div><div class="kpi-value" id="st-imu">—</div></div>
+          <div class="kpi"><div class="kpi-label">LiDAR Min Obstacle</div><div class="kpi-value" id="st-lidar">—</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Robot Core Stack &amp; ROS 2 Status Controls</h2>
+            <div class="btn-row">
+              <button type="button" class="btn btn-ok" data-robot-ctl="start-core">Start Studica Core</button>
+              <button type="button" class="btn btn-danger" data-robot-ctl="stop-all">Stop All Robot Nodes</button>
+              <button type="button" class="btn btn-warn" id="btn-robot-reboot">Reboot Raspberry Pi</button>
+              <button type="button" class="btn btn-danger" id="btn-robot-shutdown">Shutdown Raspberry Pi</button>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-st-refresh">Refresh Status</button>
+            <button type="button" class="btn" id="btn-st-nodes">Show Running ROS 2 Nodes</button>
+            <button type="button" class="btn" id="btn-st-ros">Read ROS 2 Status</button>
+            <button type="button" class="btn" id="btn-st-topics">Show ROS 2 Topics</button>
+            <button type="button" class="btn" id="btn-st-services">Show ROS 2 Services</button>
+            <button type="button" class="btn" id="btn-st-logs">View Logs</button>
+          </div>
+          <div class="console" id="status-output" style="margin-top:12px;">Click any inspection button above to query live robot &amp; ROS 2 status.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MOTOR & MECHANICAL ==================== -->
+    <section role="tabpanel" id="panel-motor" aria-labelledby="tab-btn-motor" hidden>
+      <div class="panel-inner">
+        <div class="grid-2">
+          <!-- Group A: Motor Control -->
+          <div class="card">
+            <div class="card-header">
+              <h2>A. Studica Titan Motor Control (CAN ID 42)</h2>
+              <div class="btn-row">
+                <span class="badge warn" id="badge-titan-status">Titan: Checking...</span>
+                <button type="button" class="btn btn-ok" data-robot-ctl="start-core" id="btn-motor-start-core">Start Robot Core</button>
+                <button type="button" class="btn" id="btn-motor-reset-enc">Reset Encoders</button>
+                <button type="button" class="btn btn-danger" id="btn-motor-stop-all">STOP ALL</button>
+              </div>
+            </div>
+            <div class="alert warn" style="margin-bottom:10px;">
+              <strong>Safety Notice:</strong> Elevate robot chassis (wheels off ground) before running any motor test. Tests are bounded to &le; 3.0s and &le; 60% duty. Ensure <strong>Titan: Connected</strong> (click <em>Start Robot Core</em> if stopped).
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="sel-motor-ch">Select Titan Port (M0–M3)</label>
+                <select id="sel-motor-ch">
+                  <option value="0">M0 — Left Drive Motor</option>
+                  <option value="1">M1 — Right Drive Motor</option>
+                  <option value="2">M2 — Auxiliary</option>
+                  <option value="3">M3 — Auxiliary</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rng-motor-speed">Test Duty Speed: <span id="lbl-motor-speed">0.25</span></label>
+                <input type="range" id="rng-motor-speed" min="0.10" max="0.60" step="0.05" value="0.25">
+              </div>
+              <div class="field">
+                <label for="inp-motor-dur">Pulse Duration (s, max 3.0)</label>
+                <input type="number" id="inp-motor-dur" min="0.2" max="3.0" step="0.2" value="0.8">
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:10px;">
+              <button type="button" class="btn btn-primary" id="btn-motor-fwd">Test Forward (+)</button>
+              <button type="button" class="btn" id="btn-motor-rev">Test Reverse (&minus;)</button>
+              <button type="button" class="btn btn-danger" id="btn-motor-stop">Stop</button>
+            </div>
+            <div class="table-wrapper" style="margin-top:12px;">
+              <table>
+                <thead><tr><th>Port</th><th>Assigned Side</th><th>Direction</th><th>Encoder (m)</th><th>RPM</th><th>Status</th></tr></thead>
+                <tbody id="motor-telemetry-body"></tbody>
+              </table>
+            </div>
+            <div style="margin-top:12px;" class="alert info">
+              <strong>Servos / Elevator / Gripper:</strong> Interface supported in <code>studica_control</code>, currently marked <span class="badge pending">Pending Hardware Integration</span> (not physically wired).
+            </div>
+          </div>
+
+          <!-- Group B: Mechanical Configuration -->
+          <div class="card">
+            <div class="card-header">
+              <h2>B. Mechanical Geometry &amp; Motor Port Mapping</h2>
+              <div class="btn-row">
+                <select id="sel-mech-unit" style="width:auto;">
+                  <option value="mm">Units: mm</option>
+                  <option value="cm">Units: cm</option>
+                  <option value="m">Units: m</option>
+                </select>
+                <button type="button" class="btn" id="btn-save-mech">Save YAML</button>
+                <button type="button" class="btn btn-primary" id="btn-apply-mech">Save, Apply to Robot &amp; Restart Core</button>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="sel-drive-type">Robot Drive Configuration <button type="button" class="help-icon-btn" data-help="drive_type" title="Show diagram">?</button></label>
+                <select id="sel-drive-type">
+                  <option value="2wd_diff">Two-Wheel Differential Drive (2WD)</option>
+                  <option value="4wd_diff">Four-Wheel Differential Drive (4WD)</option>
+                  <option value="4wd_mecanum">Four-Wheel Mecanum Drive</option>
+                  <option value="4wd_xdrive">Four-Wheel X-Drive (45° Omni Holonomic)</option>
+                  <option value="3wd_omni">Three-Wheel Omnidirectional (Kiwi)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sel-wheel-preset">Studica Standard Wheel <button type="button" class="help-icon-btn" data-help="wheel_preset" title="Show Studica wheel catalog diagram">?</button></label>
+                <select id="sel-wheel-preset">
+                  <option value="studica_100mm_traction">Studica 100mm Drive Wheel (Standard • 100×30mm)</option>
+                  <option value="studica_100mm_omni">Studica 100mm Omni Wheel (SKU 76272 • 100×33mm)</option>
+                  <option value="studica_100mm_mecanum">Studica 100mm Slim Mecanum (SKU 76246 • 100×38mm)</option>
+                  <option value="studica_75mm_drive">Studica 75mm Drive Wheel (SKU 76271 • 75×12.5mm)</option>
+                  <option value="studica_125mm_allterrain">Studica 125mm All-Terrain (SKU 76249 • 125×48mm)</option>
+                  <option value="studica_38mm_omni">Studica 38mm Omni Wheel (SKU 76259 • 38×16mm)</option>
+                  <option value="custom">Custom Wheel (Manual Entry)</option>
+                </select>
+              </div>
+              <div class="field"><label for="inp-wheel-dia">Wheel Diameter (<span class="u-lbl">mm</span>) <button type="button" class="help-icon-btn" data-help="wheel_diameter" title="Show diagram">?</button></label><input type="number" step="any" id="inp-wheel-dia"></div>
+              <div class="field"><label for="inp-wheel-width">Wheel Width (<span class="u-lbl">mm</span>) <button type="button" class="help-icon-btn" data-help="wheel_width" title="Show diagram">?</button></label><input type="number" step="any" id="inp-wheel-width"></div>
+              <div class="field" id="fld-track"><label for="inp-track-w">Track Width (<span class="u-lbl">mm</span>) <button type="button" class="help-icon-btn" data-help="track_width" title="Show diagram">?</button></label><input type="number" step="any" id="inp-track-w"></div>
+              <div class="field" id="fld-wheelbase"><label for="inp-wheelbase">Wheelbase (<span class="u-lbl">mm</span>) <button type="button" class="help-icon-btn" data-help="wheelbase" title="Show diagram">?</button></label><input type="number" step="any" id="inp-wheelbase"></div>
+              <div class="field" id="fld-omni-r" hidden><label for="inp-omni-r">Center-to-Wheel Radius (<span class="u-lbl">mm</span>) <button type="button" class="help-icon-btn" data-help="omni_radius" title="Show diagram">?</button></label><input type="number" step="any" id="inp-omni-r"></div>
+              <div class="field"><label for="inp-chassis-l">Chassis Length (<span class="u-lbl">mm</span>) <button type="button" class="help-icon-btn" data-help="chassis_length" title="Show diagram">?</button></label><input type="number" step="any" id="inp-chassis-l"></div>
+              <div class="field"><label for="inp-chassis-w">Chassis Width (<span class="u-lbl">mm</span>) <button type="button" class="help-icon-btn" data-help="chassis_width" title="Show diagram">?</button></label><input type="number" step="any" id="inp-chassis-w"></div>
+              <div class="field"><label for="inp-chassis-h">Chassis Height (<span class="u-lbl">mm</span>) <button type="button" class="help-icon-btn" data-help="chassis_height" title="Show diagram">?</button></label><input type="number" step="any" id="inp-chassis-h"></div>
+              <div class="field">
+                <label for="sel-motor-gearbox">Studica Motor / Gearbox <button type="button" class="help-icon-btn" data-help="gear_ratio" title="Show gear diagram">?</button></label>
+                <select id="sel-motor-gearbox">
+                  <option value="75001-509">Kit 70211: Maverick 50.9:1 Planetary (#75001-509 • WS Base Standard)</option>
+                  <option value="75001-192">Kit 70211: Maverick 19.2:1 Planetary (#75001-192 • High Speed)</option>
+                  <option value="75001-269">Kit 70211: Maverick 26.9:1 Planetary (#75001-269 • Balanced)</option>
+                  <option value="75001-712">Kit 70211: Maverick 71.2:1 Planetary (#75001-712 • High Torque)</option>
+                  <option value="75001-995">Kit 70211: Maverick 99.5:1 Planetary (#75001-995 • Max Torque)</option>
+                  <option value="maverick_60_1_titan">Maverick 12V 60:1 (Legacy Titan Calibration)</option>
+                  <option value="neverest_60_1">NeveRest 60:1 (1680 CPR)</option>
+                  <option value="neverest_40_1">NeveRest 40:1 (1120 CPR)</option>
+                  <option value="custom">Custom DC Motor / Gearbox (Manual)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sel-ext-gear">Studica External Gear / Pulley / Chain <button type="button" class="help-icon-btn" data-help="gear_ratio" title="Show gear diagram">?</button></label>
+                <select id="sel-ext-gear">
+                  <option value="77224H">Kit 70211: 36T Helical Bevel Gear 1:1 (#77224H • WS Base Standard)</option>
+                  <option value="77223H">Kit 70211: 13T &rarr; 26T Helical Bevel Gear 2:1 (#77223H)</option>
+                  <option value="direct_1_1">Direct Drive (1:1 — No External Gears)</option>
+                  <option value="76220_76221">Kit 70211: Spur Gears 32T &rarr; 64T (#76220/#76221 • 2:1)</option>
+                  <option value="76226_76227">Kit 70211: #25 Chain 24T &rarr; 32T (#76226/#76227 • 1.33:1)</option>
+                  <option value="76450_76452">Kit 70211: GT2 Pulleys 20T &rarr; 40T (#76450H/#76452H • 2:1)</option>
+                  <option value="76234_76236">Kit 70211: Round Belt 10mm &rarr; 30mm (#76234H/#76236H • 3:1)</option>
+                  <option value="gt2_30_60">GT2 Pulleys 30T &rarr; 60T (#76451/#76453 • 2:1)</option>
+                  <option value="gt2_40_60">GT2 Pulleys 40T &rarr; 60T (#76452/#76453 • 1.5:1)</option>
+                  <option value="gt2_40_80">GT2 Pulleys 40T &rarr; 80T (#76452/#76454 • 2:1)</option>
+                  <option value="gt2_30_80">GT2 Pulleys 30T &rarr; 80T (#76451/#76454 • 2.67:1)</option>
+                  <option value="gt2_60_30">GT2 Pulleys 60T &rarr; 30T (#76453/#76451 • 1:2)</option>
+                  <option value="chain_24_48">#25 Chain 24T &rarr; 48T (#76226/#76229 • 2:1)</option>
+                  <option value="chain_24_40">#25 Chain 24T &rarr; 40T (#76226/#76228 • 1.67:1)</option>
+                  <option value="chain_24_32">#25 Chain 24T &rarr; 32T (#76226/#76227 • 1.33:1)</option>
+                  <option value="chain_32_48">#25 Chain 32T &rarr; 48T (#76227/#76229 • 1.5:1)</option>
+                  <option value="custom">Custom Teeth (Manual)</option>
+                </select>
+              </div>
+              <div class="field"><label for="inp-motor-teeth">Motor Gear Teeth <button type="button" class="help-icon-btn" data-help="gear_ratio" title="Show gear diagram">?</button></label><input type="number" min="1" step="1" id="inp-motor-teeth" value="1"></div>
+              <div class="field"><label for="inp-wheel-teeth">Wheel Gear Teeth <button type="button" class="help-icon-btn" data-help="gear_ratio" title="Show gear diagram">?</button></label><input type="number" min="1" step="1" id="inp-wheel-teeth" value="1"></div>
+              <div class="field"><label for="inp-gear-ratio">Internal Gearbox (:1) <button type="button" class="help-icon-btn" data-help="gear_ratio" title="Show diagram">?</button></label><input type="number" step="any" id="inp-gear-ratio"></div>
+              <div class="field"><label for="inp-dist-tick">Encoder Dist/Tick (m) <button type="button" class="help-icon-btn" data-help="dist_per_tick" title="Show diagram">?</button></label><input type="number" step="any" id="inp-dist-tick"></div>
+              <div class="field"><label for="inp-chain-l">Chain/Belt/Rack Length (<span class="u-lbl">mm</span>) <button type="button" class="help-icon-btn" data-help="chain_length" title="Show diagram">?</button></label><input type="number" step="any" id="inp-chain-l"></div>
+            </div>
+            <div id="wheel-preset-note" class="muted" style="margin-top:6px;"></div>
+            <div id="gear-preset-note" class="muted" style="margin-top:2px;"></div>
+
+            <div style="margin-top:12px;">
+              <h3 style="margin-bottom:6px; font-size:13px;">Motor Port Assignment (M0–M3) &amp; Rotation Direction (CW / CCW) <button type="button" class="help-icon-btn" data-help="motor_port_dir" title="Show diagram">?</button></h3>
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Wheel Side</th>
+                      <th>Titan Port</th>
+                      <th>Forward Rotation Direction</th>
+                      <th>Invert Enc</th>
+                      <th>Invert RPM</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wheel-mapping-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;">
+              <canvas id="canvas-mech-2d" class="viz-canvas" width="560" height="240"></canvas>
+              <div class="muted" style="margin-top:4px;">Top-view kinematic geometry (+X forward, +Y left). Click <em>Save, Apply to Robot &amp; Restart Core</em> to activate new ports/directions on the Titan driver.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: RC CONTROLLER ==================== -->
+    <section role="tabpanel" id="panel-controller" aria-labelledby="tab-btn-controller" hidden>
+      <div class="panel-inner">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Detected USB / Wireless Controller</h2>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="btn-open-kbd-teleop">&#x2328; Open Keyboard Teleop</button>
+                <button type="button" class="btn" id="btn-scan-ctrl">Rescan Linux Input</button>
+                <button type="button" class="btn btn-warn" id="btn-toggle-teleop">Enable Teleoperation</button>
+              </div>
+            </div>
+            <div id="ctrl-status-alert" class="alert info">Scanning /dev/input/event* and /dev/input/js*...</div>
+            <div id="ctrl-svg-wrap" style="margin-top:12px;"></div>
+            <div class="grid-3" style="margin-top:10px;">
+              <div class="kpi"><div class="kpi-label">Cmd Linear X</div><div class="kpi-value" id="ctrl-vx">0.00 m/s</div></div>
+              <div class="kpi"><div class="kpi-label">Cmd Linear Y</div><div class="kpi-value" id="ctrl-vy">0.00 m/s</div></div>
+              <div class="kpi"><div class="kpi-label">Cmd Angular Z</div><div class="kpi-value" id="ctrl-wz">0.00 r/s</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Axis &amp; Button Mapping Profile</h2>
+              <button type="button" class="btn btn-primary" id="btn-save-ctrl">Save Profile</button>
+            </div>
+            <div class="alert warn" style="margin-bottom:10px;">
+              <strong>Safety Rule:</strong> Auto-discovery never starts robot motion. Dead-man button must be held and controller disconnect triggers an immediate safe stop.
+            </div>
+            <div class="form-grid">
+              <div class="field"><label for="inp-ctrl-dz">Deadzone (0.0–0.4)</label><input type="number" step="0.01" id="inp-ctrl-dz" value="0.08"></div>
+              <div class="field"><label for="inp-ctrl-vnorm">Normal Linear (m/s)</label><input type="number" step="0.05" id="inp-ctrl-vnorm" value="0.35"></div>
+              <div class="field"><label for="inp-ctrl-vturb">Turbo Linear (m/s)</label><input type="number" step="0.05" id="inp-ctrl-vturb" value="0.55"></div>
+              <div class="field"><label for="inp-ctrl-wnorm">Normal Angular (rad/s)</label><input type="number" step="0.1" id="inp-ctrl-wnorm" value="1.4"></div>
+              <div class="field"><label for="inp-ax-x">Linear X Axis Index</label><input type="number" id="inp-ax-x" value="1"></div>
+              <div class="field"><label for="inp-ax-z">Angular Z Axis Index</label><input type="number" id="inp-ax-z" value="0"></div>
+              <div class="field"><label for="inp-btn-dm">Dead-Man Button Index</label><input type="number" id="inp-btn-dm" value="4"></div>
+              <div class="field"><label for="inp-btn-es">E-Stop Button Index</label><input type="number" id="inp-btn-es" value="1"></div>
+            </div>
+            <div id="ctrl-live-raw" class="console" style="height:120px; margin-top:12px;">Waiting for controller events...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: GPIO & ACTUATORS ==================== -->
+    <section role="tabpanel" id="panel-gpio" aria-labelledby="tab-btn-gpio" hidden>
+      <div class="panel-inner">
+        <div class="card">
+          <div class="card-header">
+            <h2>VMX-pi GPIO Manager, Tester &amp; Live Monitor</h2>
+            <div class="btn-row">
+              <span class="badge warn" id="badge-gpio-driver">Studica DIO: Checking...</span>
+              <button type="button" class="btn btn-primary" id="btn-open-gpio-tester">Full GPIO Test Suite</button>
+              <button type="button" class="btn btn-ok" data-robot-ctl="start-core" id="btn-gpio-start-core">Start Robot Core</button>
+              <button type="button" class="btn" id="btn-gpio-refresh">Refresh Monitor</button>
+              <button type="button" class="btn btn-primary" id="btn-gpio-apply">Save &amp; Apply GPIO to Robot</button>
+            </div>
+          </div>
+          <div class="alert warn" style="margin-bottom:10px;">
+            <strong>VMX Hardware Pinout:</strong> FlexDIO = Channels <code>0–11</code> (input/output), HiCurrDIO = Channels <code>12–21</code> (input/output). Channel 8 E-Stop is <strong>signal-only</strong> (triggers software interlock &rarr; Titan disable). Click <em>Save &amp; Apply GPIO to Robot</em> after changing channels or adding new pins.
+          </div>
+          <div class="form-grid" style="align-items:end;">
+            <div class="field"><label for="inp-new-gpio-name">New Pin Name (lowercase, e.g. <code>aux_led</code>)</label><input type="text" id="inp-new-gpio-name" placeholder="aux_led"></div>
+            <div class="field"><label for="inp-new-gpio-ch">VMX Channel (0–21)</label><input type="number" id="inp-new-gpio-ch" min="0" max="21" value="19"></div>
+            <div class="field">
+              <label for="sel-new-gpio-type">Pin Direction</label>
+              <select id="sel-new-gpio-type">
+                <option value="output">Digital Output (LED / Relay / Buzzer)</option>
+                <option value="input">Digital Input (Switch / Limit / Sensor)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label><input type="checkbox" id="chk-new-gpio-actlow"> Active-Low Input</label>
+              <button type="button" class="btn btn-primary" id="btn-add-gpio-pin">+ Add / Assign VMX Pin</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h2>Digital Outputs (Set, Toggle &amp; Pulse 1s)</h2></div>
+            <div class="table-wrapper">
+              <table>
+                <thead><tr><th>Output Name</th><th>VMX Ch</th><th>Enabled</th><th>Live State</th><th>Test Controls</th></tr></thead>
+                <tbody id="gpio-outputs-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2>Digital Inputs (Live 10 Hz Monitor)</h2></div>
+            <div class="table-wrapper">
+              <table>
+                <thead><tr><th>Input Name</th><th>VMX Ch</th><th>Enabled</th><th>Live Pin State</th><th>Reading</th></tr></thead>
+                <tbody id="gpio-inputs-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>Actuators &amp; Bus Interfaces</h2></div>
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Actuator</th><th>Interface</th><th>Availability</th></tr></thead>
+              <tbody id="gpio-actuators-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: SENSORS & SENSOR POSITIONING ==================== -->
+    <section role="tabpanel" id="panel-sensors" aria-labelledby="tab-btn-sensors" hidden>
+      <div class="panel-inner">
+        <!-- LIVE MULTI-SENSOR MONITOR -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Live Multi-Sensor Monitor (YDLidar • Orbbec RGB • 3D Depth • NavX IMU)</h2>
+            <div class="btn-row">
+              <button type="button" class="btn btn-ok" data-robot-ctl="start-lidar">Start LiDAR</button>
+              <button type="button" class="btn btn-danger" data-robot-ctl="stop-lidar">Stop LiDAR</button>
+              <button type="button" class="btn btn-primary" data-robot-ctl="start-camera">Start 3D Camera (Orbbec)</button>
+              <button type="button" class="btn btn-danger" data-robot-ctl="stop-camera">Stop 3D Camera</button>
+              <button type="button" class="btn" id="btn-refresh-sensors">Refresh</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- 1. LIVE LIDAR RADAR -->
+            <div class="card" style="padding:12px;">
+              <div class="card-header" style="margin-bottom:8px;">
+                <h3>1. YDLidar 360&deg; Live Radar (<code>/scan</code>)</h3>
+                <span class="badge warn" id="badge-live-lidar">Standby</span>
+              </div>
+              <canvas id="canvas-live-lidar" class="viz-canvas" width="520" height="270"></canvas>
+              <div class="grid-4" style="margin-top:8px;">
+                <div class="kpi"><div class="kpi-label">Front</div><div class="kpi-value" style="font-size:15px;" id="mon-lid-f">—</div></div>
+                <div class="kpi"><div class="kpi-label">Left</div><div class="kpi-value" style="font-size:15px;" id="mon-lid-l">—</div></div>
+                <div class="kpi"><div class="kpi-label">Right</div><div class="kpi-value" style="font-size:15px;" id="mon-lid-r">—</div></div>
+                <div class="kpi"><div class="kpi-label">Rate / Pts</div><div class="kpi-value" style="font-size:15px;" id="mon-lid-hz">—</div></div>
+              </div>
+            </div>
+
+            <!-- 2. LIVE RGB CAMERA -->
+            <div class="card" style="padding:12px;">
+              <div class="card-header" style="margin-bottom:8px;">
+                <h3>2. Orbbec Gemini E — Live RGB Camera (<code>/camera/color/image_raw</code>)</h3>
+                <span class="badge warn" id="badge-live-rgb">Standby</span>
+              </div>
+              <div style="background:#080f1a; border:1px solid var(--border); border-radius:8px; overflow:hidden; text-align:center;">
+                <img id="img-live-rgb" alt="Orbbec RGB Live Feed" style="width:100%; height:270px; object-fit:contain; display:block;" />
+              </div>
+              <div class="grid-3" style="margin-top:8px;">
+                <div class="kpi"><div class="kpi-label">Resolution</div><div class="kpi-value" style="font-size:15px;" id="mon-rgb-res">—</div></div>
+                <div class="kpi"><div class="kpi-label">Stream FPS</div><div class="kpi-value" style="font-size:15px;" id="mon-rgb-fps">—</div></div>
+                <div class="kpi"><div class="kpi-label">Encoding</div><div class="kpi-value" style="font-size:15px;" id="mon-rgb-enc">—</div></div>
+              </div>
+            </div>
+
+            <!-- 3. LIVE 3D DEPTH CAMERA -->
+            <div class="card" style="padding:12px;">
+              <div class="card-header" style="margin-bottom:8px;">
+                <h3>3. Orbbec Gemini E — Live 3D Depth Map (<code>/camera/depth/image_raw</code>)</h3>
+                <span class="badge warn" id="badge-live-depth">Standby</span>
+              </div>
+              <div style="background:#080f1a; border:1px solid var(--border); border-radius:8px; overflow:hidden; text-align:center;">
+                <img id="img-live-depth" alt="Orbbec 3D Depth Heatmap" style="width:100%; height:270px; object-fit:contain; display:block;" />
+              </div>
+              <div class="grid-3" style="margin-top:8px;">
+                <div class="kpi"><div class="kpi-label">Center Depth</div><div class="kpi-value" style="font-size:15px;" id="mon-dep-center">—</div></div>
+                <div class="kpi"><div class="kpi-label">Min / Max</div><div class="kpi-value" style="font-size:15px;" id="mon-dep-range">—</div></div>
+                <div class="kpi"><div class="kpi-label">Depth FPS</div><div class="kpi-value" style="font-size:15px;" id="mon-dep-fps">—</div></div>
+              </div>
+            </div>
+
+            <!-- 4. LIVE 3D DEPTH POINT CLOUD & NAVX IMU -->
+            <div class="card" style="padding:12px;">
+              <div class="card-header" style="margin-bottom:8px;">
+                <h3>4. Live 3D PointCloud (<code>/camera/depth/points</code>) &amp; NavX IMU</h3>
+                <span class="badge warn" id="badge-live-pc">Standby</span>
+              </div>
+              <canvas id="canvas-live-pointcloud" class="viz-canvas" width="520" height="270"></canvas>
+              <div class="grid-4" style="margin-top:8px;">
+                <div class="kpi"><div class="kpi-label">IMU Roll</div><div class="kpi-value" style="font-size:15px;" id="mon-imu-r">—</div></div>
+                <div class="kpi"><div class="kpi-label">IMU Pitch</div><div class="kpi-value" style="font-size:15px;" id="mon-imu-p">—</div></div>
+                <div class="kpi"><div class="kpi-label">IMU Yaw</div><div class="kpi-value" style="font-size:15px;" id="mon-imu-y">—</div></div>
+                <div class="kpi"><div class="kpi-label">3D Points</div><div class="kpi-value" style="font-size:15px;" id="mon-pc-pts">—</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Detected Hardware Sensors &amp; ROS 2 Topics</h2>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Sensor</th><th>Driver / Node</th><th>TF Frame</th><th>Topics</th><th>Status</th></tr></thead>
+              <tbody id="sensors-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Sensor Mounting Extrinsics (REP-103 TF)</h2>
+              <button type="button" class="btn btn-primary" id="btn-save-sensors">Save &amp; Update TF</button>
+            </div>
+            <div class="alert info" style="margin-bottom:10px;">
+              Mounting position relative to <code>base_link</code> (+X forward, +Y left, +Z up). Distinct from intrinsic sensor calibration.
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="sel-sensor-key">Select Sensor to Position</label>
+              <select id="sel-sensor-key">
+                <option value="lidar_main">Studica 360 LiDAR (laser_frame)</option>
+                <option value="depth_camera_front">Orbbec Gemini E 3D Camera (camera_link)</option>
+                <option value="imu_onboard">VMX NavX 9-Axis IMU (imu_link)</option>
+              </select>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label for="inp-s-x">X (m) <button type="button" class="help-icon-btn" data-help="sensor_xyz" title="Show REP-103 X/Y/Z diagram">?</button></label><input type="number" step="0.005" id="inp-s-x"></div>
+              <div class="field"><label for="inp-s-y">Y (m) <button type="button" class="help-icon-btn" data-help="sensor_xyz" title="Show REP-103 X/Y/Z diagram">?</button></label><input type="number" step="0.005" id="inp-s-y"></div>
+              <div class="field"><label for="inp-s-z">Z (m) <button type="button" class="help-icon-btn" data-help="sensor_xyz" title="Show REP-103 X/Y/Z diagram">?</button></label><input type="number" step="0.005" id="inp-s-z"></div>
+              <div class="field"><label for="inp-s-r">Roll (deg) <button type="button" class="help-icon-btn" data-help="sensor_rpy" title="Show Roll/Pitch/Yaw diagram">?</button></label><input type="number" step="1" id="inp-s-r"></div>
+              <div class="field"><label for="inp-s-p">Pitch (deg) <button type="button" class="help-icon-btn" data-help="sensor_rpy" title="Show Roll/Pitch/Yaw diagram">?</button></label><input type="number" step="1" id="inp-s-p"></div>
+              <div class="field"><label for="inp-s-yaw">Yaw (deg) <button type="button" class="help-icon-btn" data-help="sensor_rpy" title="Show Roll/Pitch/Yaw diagram">?</button></label><input type="number" step="1" id="inp-s-yaw"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>3D Robot &amp; Sensor Extrinsics View</h2>
+              <span class="muted">Drag to orbit 3D view</span>
+            </div>
+            <canvas id="canvas-sensor-3d" class="viz-canvas" width="560" height="310"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: SLAM, MAPPING & NAVIGATION ==================== -->
+    <section role="tabpanel" id="panel-slam" aria-labelledby="tab-btn-slam" hidden>
+      <div class="panel-inner">
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-header"><h2>A. SLAM Readiness</h2></div>
+            <div id="slam-readiness" class="muted">Loading ROS 2 SLAM packages...</div>
+            <div class="btn-row" style="margin-top:12px;">
+              <button type="button" class="btn btn-ok" data-robot-ctl="start-lidar">Start LiDAR</button>
+              <button type="button" class="btn btn-primary" data-robot-ctl="start-slam">Start 2D SLAM</button>
+              <button type="button" class="btn btn-danger" data-robot-ctl="stop-slam">Stop SLAM</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2>C &amp; D. Localization &amp; Navigation</h2></div>
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div class="kpi"><div class="kpi-label">Robot Pose X / Y</div><div class="kpi-value" style="font-size:14px" id="nav-pose-xy">0.00, 0.00 m</div></div>
+              <div class="kpi"><div class="kpi-label">Heading Yaw</div><div class="kpi-value" style="font-size:14px" id="nav-pose-yaw">0.0&deg;</div></div>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label for="inp-goal-x">Goal X (m)</label><input type="number" step="0.1" id="inp-goal-x" value="1.0"></div>
+              <div class="field"><label for="inp-goal-y">Goal Y (m)</label><input type="number" step="0.1" id="inp-goal-y" value="0.0"></div>
+              <div class="field"><label for="inp-goal-yaw">Yaw (deg)</label><input type="number" step="5" id="inp-goal-yaw" value="0"></div>
+            </div>
+            <div class="btn-row" style="margin-top:10px;">
+              <button type="button" class="btn btn-ok" data-robot-ctl="start-nav2">Start Nav2</button>
+              <button type="button" class="btn btn-primary" id="btn-send-goal">Send Goal (Confirm)</button>
+              <button type="button" class="btn btn-danger" data-robot-ctl="stop-nav2">Cancel / Stop Nav2</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2>E. Motion Planner &amp; Saved Maps</h2></div>
+            <div class="muted" style="margin-bottom:8px;">Global: <code>NavfnPlanner (A*)</code> • Local: <code>DWBLocalPlanner</code> (derived from <code>mechanical.yaml</code>).</div>
+            <div class="btn-row" style="margin-bottom:10px;">
+              <input type="text" id="inp-map-name" placeholder="worldskills_arena_01" style="flex:1;">
+              <button type="button" class="btn btn-primary" id="btn-save-map">Save Map</button>
+            </div>
+            <div class="table-wrapper" style="max-height:130px;">
+              <table>
+                <thead><tr><th>Map Name</th><th>Size</th><th>Modified</th></tr></thead>
+                <tbody id="saved-maps-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>B. Live 2D Occupancy Grid &amp; LiDAR Scan</h2>
+            <span class="muted">Click map canvas to populate navigation goal coordinates</span>
+          </div>
+          <canvas id="canvas-slam-map" class="viz-canvas" width="1180" height="360"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 8: VSLAM ==================== -->
+    <section role="tabpanel" id="panel-vslam" aria-labelledby="tab-btn-vslam" hidden>
+      <div class="panel-inner">
+        <div class="alert info" id="vslam-arch-banner">
+          <strong>Distributed Compute Architecture:</strong> VMX Raspberry Pi 4 (3.7 GiB RAM) streams Orbbec Gemini E RGB-D frames while the Student Laptop (Intel i7-1265U, 15 GiB RAM) executes <code>rtabmap_slam</code> / <code>rtabmap_odom</code>. Mutually exclusive with 2D LiDAR SLAM.
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Orbbec Gemini E 3D Camera &amp; VSLAM Control</h2>
+              <span class="badge pending" id="badge-vslam-cam">Checking Camera</span>
+            </div>
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div class="kpi"><div class="kpi-label">Camera Model</div><div class="kpi-value" style="font-size:13px" id="vslam-cam-model">Orbbec Gemini E</div></div>
+              <div class="kpi"><div class="kpi-label">Camera TF Frame</div><div class="kpi-value" style="font-size:13px" id="vslam-cam-frame">camera_link</div></div>
+              <div class="kpi"><div class="kpi-label">Laptop RTAB-Map</div><div class="kpi-value" style="font-size:13px" id="vslam-rtab-pkgs">—</div></div>
+              <div class="kpi"><div class="kpi-label">VSLAM Tracking</div><div class="kpi-value" style="font-size:13px" id="vslam-tracking">STOPPED</div></div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-ok" data-robot-ctl="start-camera">1. Start Orbbec Camera (Robot)</button>
+              <button type="button" class="btn btn-primary" id="btn-vslam-start">2. Start RTAB-Map (Laptop)</button>
+              <button type="button" class="btn btn-danger" id="btn-vslam-stop">Stop VSLAM</button>
+              <button type="button" class="btn" data-robot-ctl="stop-camera">Stop Camera</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2>VSLAM Camera Topics &amp; Extrinsics Verification</h2></div>
+            <div class="table-wrapper">
+              <table>
+                <thead><tr><th>Stream</th><th>ROS 2 Topic</th><th>Purpose</th></tr></thead>
+                <tbody>
+                  <tr><td>RGB Image</td><td><code>/camera/color/image_raw</code></td><td>Visual feature extraction &amp; loop closure</td></tr>
+                  <tr><td>Depth Map</td><td><code>/camera/depth/image_raw</code></td><td>Metric 3D depth estimation (Orbbec IR)</td></tr>
+                  <tr><td>Camera Info</td><td><code>/camera/color/camera_info</code></td><td>Intrinsic calibration matrix</td></tr>
+                  <tr><td>Point Cloud</td><td><code>/camera/depth/points</code></td><td>3D map reconstruction (offloaded)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 9: DIAGNOSTICS & ROS 2 MONITOR ==================== -->
+    <section role="tabpanel" id="panel-diagnostics" aria-labelledby="tab-btn-diagnostics" hidden>
+      <div class="panel-inner">
+        <div class="card">
+          <div class="card-header">
+            <h2>Diagnostics &amp; ROS 2 Graph Inspector</h2>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="btn-diag-refresh">Refresh ROS 2 Graph</button>
+              <a class="btn btn-ok" href="/api/v1/diagnostics/export" download="rdms_diagnostics_report.json">Export Complete Diagnostics Report</a>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div>
+              <h3>Running Nodes (<span id="cnt-nodes">0</span>)</h3>
+              <div class="console" id="diag-nodes" style="height:180px;">—</div>
+            </div>
+            <div>
+              <h3>Topics &amp; Types (<span id="cnt-topics">0</span>)</h3>
+              <div class="console" id="diag-topics" style="height:180px;">—</div>
+            </div>
+            <div>
+              <h3>Services &amp; Actions (<span id="cnt-services">0</span>)</h3>
+              <div class="console" id="diag-services" style="height:180px;">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>RDMS System &amp; Robot Audit Logs</h2>
+            <button type="button" class="btn" id="btn-diag-logs">Reload Logs</button>
+          </div>
+          <div class="console" id="diag-logs" style="height:220px;">Loading logs...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FULL GPIO DIAGNOSTIC & TEST SUITE MODAL (Tab 5) -->
+  <dialog id="gpio-test-dialog" aria-labelledby="gpio-test-title" style="max-width:980px; width:95vw;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+      <h1 id="gpio-test-title" style="margin:0;">Full VMX GPIO Hardware Test Suite</h1>
+      <span class="badge warn" id="badge-gpio-test-drv">Studica DIO: Checking...</span>
+    </div>
+    <div class="alert info" style="margin-bottom:10px;">
+      <strong>Live Readback Verification:</strong> Automated output tests drive each enabled VMX Digital Output <code>HIGH (1)</code> then <code>LOW (0)</code> and verify real <code>/&lt;pin&gt;/state</code> hardware readback before restoring original states. Physically press inputs (Ch 11 Push Button, Ch 8 E-Stop, switches) to verify live edge transitions.
+    </div>
+    <div class="btn-row" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-primary" id="btn-gt-run-all">&#x25B6; Run Full Auto Test (All Outputs)</button>
+      <button type="button" class="btn btn-ok" id="btn-gt-all-on">All Outputs ON</button>
+      <button type="button" class="btn" id="btn-gt-all-off">All Outputs OFF</button>
+      <button type="button" class="btn" id="btn-gt-reset-in">Reset Input Counters</button>
+      <button type="button" class="btn btn-ok" data-robot-ctl="start-core">Start Robot Core</button>
+      <button type="button" class="btn" id="btn-gt-export">Export Report</button>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3 style="margin:0 0 6px 0; font-size:13px;">A. Digital Outputs (Automated HIGH/LOW Verification)</h3>
+        <div class="table-wrapper" style="max-height:210px;">
+          <table>
+            <thead><tr><th>Output</th><th>Ch</th><th>Live</th><th>Test Result</th></tr></thead>
+            <tbody id="gt-outputs-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 6px 0; font-size:13px;">B. Digital Inputs (Live Interactive Trigger Test)</h3>
+        <div class="table-wrapper" style="max-height:210px;">
+          <table>
+            <thead><tr><th>Input</th><th>Ch</th><th>Live</th><th>Transitions / Status</th></tr></thead>
+            <tbody id="gt-inputs-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="gt-log" class="console" style="height:130px; margin-top:10px;">[GPIO-TEST] Ready. Click 'Run Full Auto Test (All Outputs)' or press physical robot inputs.</div>
+
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="btn-gt-close">Close Test Window</button>
+    </div>
+  </dialog>
+
+  <!-- KEYBOARD TELEOPERATION MODAL (Tab 4) -->
+  <dialog id="kbd-teleop-dialog" aria-labelledby="kbd-teleop-title">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+      <h1 id="kbd-teleop-title" style="margin:0;">Keyboard Teleoperation Console</h1>
+      <span class="badge warn" id="badge-kbd-bridge">Drive Bridge: Checking...</span>
+    </div>
+    <div class="alert warn" style="margin-bottom:10px;">
+      <strong>Safe Hold-to-Drive:</strong> Robot moves <strong>only while a movement key is held</strong>. Releasing the key, pressing <code>SPACE</code>, or closing this window sends an immediate <code>0.0</code> stop.
+    </div>
+    <div class="btn-row" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-warn" id="btn-kbd-enable">Enable Keyboard Drive</button>
+      <button type="button" class="btn btn-ok" data-robot-ctl="start-core" id="btn-kbd-start-core">Start Robot Core</button>
+      <button type="button" class="btn btn-danger" id="btn-kbd-stop">STOP (Space)</button>
+      <button type="button" class="btn btn-danger" id="btn-kbd-estop">E-STOP</button>
+    </div>
+    <div class="form-grid" style="margin-bottom:12px;">
+      <div class="field">
+        <label for="rng-kbd-lin">Linear Speed: <span id="lbl-kbd-lin">0.25</span> m/s</label>
+        <input type="range" id="rng-kbd-lin" min="0.10" max="0.55" step="0.05" value="0.25">
+      </div>
+      <div class="field">
+        <label for="rng-kbd-ang">Angular Speed: <span id="lbl-kbd-ang">0.80</span> rad/s</label>
+        <input type="range" id="rng-kbd-ang" min="0.20" max="2.00" step="0.10" value="0.80">
+      </div>
+    </div>
+    <div class="kbd-grid" id="kbd-pad">
+      <button type="button" class="kbd-key" data-k="q">Q<small>Strafe L</small></button>
+      <button type="button" class="kbd-key" data-k="w">W / &uarr;<small>Forward</small></button>
+      <button type="button" class="kbd-key" data-k="e">E<small>Strafe R</small></button>
+      <button type="button" class="kbd-key" data-k="a">A / &larr;<small>Turn Left</small></button>
+      <button type="button" class="kbd-key" data-k="s">S / &darr;<small>Reverse</small></button>
+      <button type="button" class="kbd-key" data-k="d">D / &rarr;<small>Turn Right</small></button>
+    </div>
+    <div class="grid-3" style="margin-top:10px;">
+      <div class="kpi"><div class="kpi-label">Active vx</div><div class="kpi-value" id="kbd-vx">0.00 m/s</div></div>
+      <div class="kpi"><div class="kpi-label">Active vy</div><div class="kpi-value" id="kbd-vy">0.00 m/s</div></div>
+      <div class="kpi"><div class="kpi-label">Active wz</div><div class="kpi-value" id="kbd-wz">0.00 r/s</div></div>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="btn-kbd-close">Stop &amp; Close</button>
+    </div>
+  </dialog>
+
+  <!-- ROBOT CLEAN & FRESH INSTALLATION WIZARD MODAL (Tab 1) -->
+  <dialog id="robot-fresh-dialog" aria-labelledby="robot-fresh-title">
+    <h1 id="robot-fresh-title">Robot Clean &amp; Fresh Installation Wizard</h1>
+    <div class="alert warn" style="margin-bottom:12px;">
+      <strong>Safe Overlay Policy:</strong> Creates a timestamped backup of <code>/home/vmx/RDMS_Workspace</code> in <code>/home/vmx/RDMS_Backups/</code> before wiping and reinstalling fresh. Official VMX OS, VMX HAL (<code>/usr/local/lib/vmxpi</code>), and <code>~/studica_ws</code> are <strong>never modified</strong>.
+    </div>
+    <div class="form-grid" style="margin-bottom:10px;">
+      <div class="field"><label for="wiz-robot-ip">Robot IP Address</label><input type="text" id="wiz-robot-ip" value="172.22.11.2"></div>
+      <div class="field"><label for="wiz-robot-user">Robot SSH Username</label><input type="text" id="wiz-robot-user" value="vmx"></div>
+      <div class="field">
+        <label for="wiz-mode">Package Source Mode</label>
+        <select id="wiz-mode">
+          <option value="offline">Offline ARM64 Bundle (Zero Robot Internet)</option>
+          <option value="online">Online (Laptop Downloads ARM64 Wheels &amp; Transfers)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="wiz-action">Robot Workspace Action</label>
+        <select id="wiz-action">
+          <option value="clean">Option A — Clear &amp; Fresh Install (Backup First)</option>
+          <option value="preserve">Option B — Preserve Student Configs &amp; Update</option>
+        </select>
+      </div>
+    </div>
+    <div id="wiz-robot-status" class="alert info" style="margin-bottom:10px;">
+      Target path: <code>/home/vmx/RDMS_Workspace</code> • Backup destination: <code>/home/vmx/RDMS_Backups/rdms_backup_*.tar.gz</code>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:6px; font-size:12.5px;">
+      <label><input type="checkbox" id="wiz-chk-confirm"> <strong>I confirm</strong> backing up and replacing <code>/home/vmx/RDMS_Workspace</code> on the robot (no motors will spin).</label>
+      <label><input type="checkbox" id="wiz-chk-clock" checked> Automatically synchronize robot UTC clock from laptop after install (fixes TF2 drift).</label>
+      <label><input type="checkbox" id="wiz-chk-configs" checked> Automatically generate and push validated ROS 2 configs (<code>studica_params.yaml</code>, <code>ydlidar_params.yaml</code>, <code>robot.urdf</code>).</label>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="wiz-btn-cancel" autofocus>Cancel</button>
+      <button type="button" class="btn btn-danger" id="wiz-btn-start">Start Robot Setup</button>
+    </div>
+  </dialog>
+
+  <!-- SUPERVISOR PASSWORD MODAL (Robot Setup & Configuration Overwrites) -->
+  <dialog id="admin-password-dialog" aria-labelledby="admin-pw-title" style="max-width:440px; width:92vw;">
+    <h1 id="admin-pw-title" style="margin-bottom:8px;">&#x1F512; Supervisor Password Required</h1>
+    <div id="admin-pw-action" class="alert warn" style="margin-bottom:10px; font-size:12.5px;"></div>
+    <form id="admin-pw-form" autocomplete="off">
+      <div class="field" style="margin-bottom:8px;">
+        <label for="inp-admin-password">Enter Supervisor Password to authorize this change</label>
+        <input type="password" id="inp-admin-password" autocomplete="new-password" placeholder="Enter password..." required />
+      </div>
+      <div id="admin-pw-error" class="alert danger" hidden style="margin-bottom:10px; font-size:12.5px;"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="btn-admin-pw-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="btn-admin-pw-submit">Authorize &amp; Proceed</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- NATIVE MODAL CONFIRMATION DIALOG (Modern Web Guidance) -->
+  <dialog id="confirm-dialog" aria-labelledby="confirm-dialog-title">
+    <h1 id="confirm-dialog-title">Confirm Action</h1>
+    <div id="confirm-dialog-body"></div>
+    <pre id="confirm-dialog-pre" hidden></pre>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="cancel" class="btn" autofocus>Cancel</button>
+      <button type="submit" value="confirm" class="btn btn-primary" id="confirm-dialog-ok">Confirm</button>
+    </form>
+  </dialog>
+
+  <!-- PARAMETER VISUAL HELP DIAGRAM MODAL -->
+  <dialog id="param-help-dialog" aria-labelledby="param-help-title" style="max-width:740px; width:94vw;">
+    <h1 id="param-help-title" style="margin-bottom:10px;">Parameter Guide</h1>
+    <div id="param-help-photos" style="margin-bottom:12px;"></div>
+    <div id="param-help-svg" style="margin-bottom:12px;"></div>
+    <div id="param-help-body" style="font-size:13px; line-height:1.55;"></div>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" class="btn btn-primary" autofocus>Got It</button>
+    </form>
+  </dialog>
+
+  <!-- MISSION CODE & RUN GUIDE MODAL (Beginner Cockpit) -->
+  <dialog id="mission-code-dialog" aria-labelledby="mission-code-title" style="max-width:740px; width:94vw;">
+    <h1 id="mission-code-title" style="margin-bottom:8px;">Mission Guide</h1>
+    <div id="mission-code-status" class="alert info" style="margin-bottom:10px; font-size:12.5px;"></div>
+    <div class="field" style="margin-bottom:10px;">
+      <label>Run Command (Laptop Terminal)</label>
+      <input type="text" id="mission-code-cmd" readonly style="font-family:var(--font-mono); font-size:12px;" />
+    </div>
+    <pre id="mission-code-pre" style="max-height:280px; overflow:auto; font-size:11.5px;"></pre>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" class="btn btn-primary" autofocus>Close</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/js/visualizers.js"></script>
+  <script src="/static/js/param_help.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/robot_selector.js"></script>
+  <script src="/static/js/build_guide.js"></script>
+  <script src="/static/js/simple_cockpit.js"></script>
+</body>
+</html>

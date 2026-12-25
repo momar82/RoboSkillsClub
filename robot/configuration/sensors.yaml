@@ -1,0 +1,106 @@
+# ==============================================================================
+# RDMS Sensor Positioning & Extrinsics Configuration (Versioned Schema v1.0)
+# Strictly separated from mechanical geometry (see robot/configuration/mechanical.yaml).
+#
+# Coordinate Convention (REP-103 Right-Handed ROS Standard):
+#   Parent frame: base_link (origin at robot kinematic center)
+#   +X = Forward, +Y = Left, +Z = Up
+#   Roll (around X), Pitch (around Y), Yaw (around Z) in degrees (converted to rad for TF2)
+#
+# Note: These values represent physical sensor MOUNTING extrinsics (TF transforms),
+# NOT intrinsic sensor calibration (camera matrix / IMU bias / LiDAR range offset).
+# ==============================================================================
+
+schema_version: "1.0"
+config_type: "sensor_extrinsics"
+coordinate_convention: "REP-103"
+parent_frame: "base_link"
+display_unit: "mm"
+
+sensors:
+  lidar_main:
+    name: "Studica 360 LiDAR (YDLidar)"
+    category: "lidar_2d"
+    installed: true
+    enabled: true
+    driver_package: "ydlidar_ros2_driver"
+    ros_node: "ydlidar_ros2_driver_node"
+    topics:
+      scan: "/scan"
+    usb_match:
+      vendor_id: "10c4"
+      product_id: "ea60"
+      device_symlink: "/dev/ydlidar"
+    driver_params:
+      port: "/dev/ydlidar"
+      baudrate: 115200
+      lidar_type: 1
+      device_type: 0
+      isSingleChannel: true
+      intensity: false
+      intensity_bit: 0
+      sample_rate: 3
+      support_motor_dtr: true
+      frequency: 10.0
+      range_min: 0.10
+      range_max: 12.0
+      angle_min: -180.0
+      angle_max: 180.0
+      reversion: false
+      inverted: false
+    frame_id: "laser_frame"
+    extrinsics:
+      x_m: 0.120
+      y_m: 0.000
+      z_m: 0.120
+      roll_deg: 0.0
+      pitch_deg: 0.0
+      yaw_deg: 0.0
+
+  depth_camera_front:
+    name: "Orbbec Gemini E 3D Depth Camera"
+    category: "depth_camera"
+    installed: true
+    enabled: true
+    driver_package: "orbbec_camera"
+    launch_file: "gemini_e.launch.py"
+    ros_node: "camera/camera"
+    topics:
+      rgb: "/camera/color/image_raw"
+      rgb_info: "/camera/color/camera_info"
+      depth: "/camera/depth/image_raw"
+      depth_info: "/camera/depth/camera_info"
+      points: "/camera/depth/points"
+    usb_match:
+      vendor_id: "2bc5"
+      product_ids: ["055c", "065c"]
+    frame_id: "camera_link"
+    extrinsics:
+      # Discovery Note: reconcile 0.12m (robot_config.json) vs 0.16m (bringup_robot.sh)
+      # during Tab 6 physical measurement verification.
+      x_m: 0.205
+      y_m: 0.000
+      z_m: 0.160
+      roll_deg: 0.0
+      pitch_deg: 0.0
+      yaw_deg: 0.0
+
+  imu_onboard:
+    name: "VMX-pi Onboard NavX 9-Axis IMU"
+    category: "imu"
+    installed: true
+    enabled: true
+    driver_package: "studica_control"
+    ros_node: "control_server"
+    topics:
+      imu: "/imu"
+    services:
+      control: "/imu/get_imu_data"
+    frame_id: "imu_link"
+    extrinsics:
+      x_m: 0.000
+      y_m: 0.000
+      z_m: 0.060
+      roll_deg: 0.0
+      pitch_deg: 0.0
+      yaw_deg: 0.0

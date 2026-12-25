@@ -1,0 +1,34 @@
+# ==============================================================================
+# RDMS Student Laptop Python Dependencies (Ubuntu 22.04 LTS, x86_64, Python 3.10)
+# Installed inside ~/RDMS_Workspace/.venv (--system-site-packages for ROS 2 rclpy)
+# Keep numpy < 2.0 to maintain ABI compatibility with ROS 2 Humble cv_bridge.
+# ==============================================================================
+
+# Web Dashboard Backend & Realtime Streaming
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+websockets==14.1
+pydantic==2.10.4
+python-multipart==0.0.20
+jinja2==3.1.5
+
+# SSH, SFTP & Remote Robot Management
+paramiko==3.5.0
+
+# Network & Robot Auto-Discovery (mDNS + Interfaces)
+zeroconf==0.136.2
+psutil==6.1.1
+
+# Linux RC / Gamepad Controller Input (evdev)
+evdev==1.7.1
+
+# Secure OS Credential Storage (GNOME Keyring / SecretStorage)
+keyring==25.5.0
+
+# Configuration, Serialization & Packaging
+PyYAML==6.0.2
+packaging==24.2
+
+# Testing (Development & Verification)
+pytest==8.3.4
+httpx==0.28.1

@@ -1,0 +1,126 @@
+# ==============================================================================
+# RDMS Hardware I/O & Actuators Configuration (Versioned Schema v1.0)
+# Drives generation of ~/RDMS_Workspace/config/generated/studica_params.yaml
+# passed to the official Studica `studica_control` driver (`studica_launch.py`).
+#
+# Only components with `installed: true` are verified wired on the current robot.
+# Components with `installed: false` represent supported `studica_control`
+# interfaces pending physical hardware integration.
+# ==============================================================================
+
+schema_version: "1.0"
+config_type: "hardware_io"
+studica_driver_policy: "preserve_installed_be11123"
+
+power:
+  installed: true
+  always_enabled: true
+  battery_count: 1          # 1 x 3.0 Ah 10-cell NiMH 12V pack
+  topic: "/battery_state"
+  low_voltage_warn_v: 11.4
+  low_voltage_critical_v: 10.8
+
+titan_controllers:
+  titan0:
+    installed: true
+    enabled: true
+    can_id: 42
+    motor_freq: 15600
+    encoder_rate_hz: 20
+    motor_update_rate_hz: 50
+    limit_switches: false
+    enable_freshness: false
+    service: "/titan0/titan_cmd"
+    channels:
+      m_0: { role: "drive_left",  installed: true,  encoder_mode: "quadrature" }
+      m_1: { role: "drive_right", installed: true,  encoder_mode: "quadrature" }
+      m_2: { role: "unassigned",  installed: false, encoder_mode: "quadrature" }
+      m_3: { role: "unassigned",  installed: false, encoder_mode: "quadrature" }
+
+digital_outputs:
+  red_led:
+    installed: true
+    enabled: true
+    vmx_channel: 21
+    bank: "HiCurrDIO"
+    active_high: true
+    topic_cmd: "/red_led/cmd"
+    topic_state: "/red_led/state"
+    service: "/red_led/dio_cmd"
+  green_led:
+    installed: true
+    enabled: true
+    vmx_channel: 20
+    bank: "HiCurrDIO"
+    active_high: true
+    topic_cmd: "/green_led/cmd"
+    topic_state: "/green_led/state"
+    service: "/green_led/dio_cmd"
+  buzzer:
+    installed: false
+    enabled: false
+    vmx_channel: null
+    status_note: "Pending physical hardware integration"
+
+digital_inputs:
+  push_button:
+    installed: true
+    enabled: true
+    vmx_channel: 11
+    bank: "FlexDIO"
+    active_low: true        # False = Pressed, True = Released
+    interrupt_edge: "both"
+    debounce_ms: 50
+    topic_state: "/push_button/state"
+  estop:
+    installed: true
+    enabled: true
+    vmx_channel: 8
+    bank: "FlexDIO"
+    active_low: true        # False = E-Stop Active/Pressed, True = Normal
+    interrupt_edge: "both"
+    debounce_ms: 50
+    topic_state: "/estop/state"
+    # CRITICAL SAFETY METADATA (Confirmed by user in Phase 1):
+    # Channel 8 is a signal-only input into VMX; it does NOT physically cut
+    # 12V battery power to the Titan controller.
+    hardware_power_cutoff: false
+    safety_classification: "software_interlocked_estop_signal"
+    interlock_action: "titan_disable_and_zero_cmd_vel"
+  ultrasonic_front:
+    installed: false
+    enabled: false
+    ping_channel: null
+    echo_channel: null
+    status_note: "Pending physical hardware integration"
+  limit_switch_aux:
+    installed: false
+    enabled: false
+    vmx_channel: null
+    status_note: "Pending physical hardware integration"
+  cobra_line_sensor:
+    installed: false
+    enabled: false
+    bus: "I2C"
+    vref: 5.0
+    status_note: "Pending physical hardware integration"
+  sharp_ir_sensor:
+    installed: false
+    enabled: false
+    vmx_analog_channel: null
+    status_note: "Pending physical hardware integration"
+
+actuators:
+  servos: []                # Add entries with name, vmx_channel (PWM), type (standard|continuous|linear)
+  elevator:
+    installed: false
+    mechanism_type: "titan_motor"
+    status_note: "Pending physical hardware integration"
+  gripper:
+    installed: false
+    mechanism_type: "servo"
+    status_note: "Pending physical hardware integration"
+  light_tower:
+    installed: false
+    enabled: false
+    status_note: "Supported by installed studica_control (be11123); pending physical wiring"

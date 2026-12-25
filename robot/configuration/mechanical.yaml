@@ -1,0 +1,107 @@
+# ==============================================================================
+# RDMS Mechanical Geometry Configuration (Versioned Schema v1.0)
+# Strictly separated from sensor positioning (see robot/configuration/sensors.yaml).
+# All internal calculations use SI units (metres, radians, m/s); display_unit
+# controls dashboard input/display conversion ("mm", "cm", or "m").
+# ==============================================================================
+
+schema_version: "1.0"
+config_type: "mechanical_geometry"
+profile_name: "studica_ws_amr_2wd_default"
+display_unit: "mm"  # "mm" | "cm" | "m"
+
+# Supported drive_type values:
+#   - "2wd_diff"     : Two-wheel differential drive
+#   - "4wd_diff"     : Four-wheel skid/differential drive
+#   - "4wd_mecanum"  : Four-wheel Mecanum holonomic drive
+#   - "3wd_omni"     : Three-wheel omnidirectional (Kiwi) drive
+drive_type: "2wd_diff"
+
+chassis:
+  length_m: 0.360         # X dimension (front-to-back)
+  width_m: 0.280          # Y dimension (left-to-right)
+  height_m: 0.240         # Z dimension (ground-to-top)
+  ground_clearance_m: 0.030
+  base_footprint_z_offset_m: -0.050  # base_link -> base_footprint (-wheel_radius)
+  mass_kg: 4.5
+
+drivetrain:
+  wheel_type: "studica_100mm_traction"
+  wheel_diameter_m: 0.100
+  wheel_radius_m: 0.050
+  wheel_width_m: 0.030
+  motor_gear_teeth: 1     # External transmission teeth (1:1 direct drive on 60:1 Maverick)
+  wheel_gear_teeth: 1
+  internal_gearbox_ratio: 60.0
+  external_gear_ratio: 1.0
+  chain_length_m: 0.0
+  belt_length_m: 0.0
+  rack_length_m: 0.0
+
+  # Verified Studica Maverick 12V 60:1 quadrature encoder calibration:
+  # circumference = pi * 0.100m = 0.314159m; dist_per_tick = 0.0006830601 m/tick (~460 ticks/rev)
+  encoder:
+    mode: "quadrature"    # "quadrature" | "absolute"
+    ticks_per_wheel_rev: 460
+    dist_per_tick_m: 0.0006830601
+
+  limits:
+    max_linear_speed_mps: 0.55
+    max_angular_speed_radps: 2.00
+    min_start_duty: 0.16
+    accel_duty_per_sec: 2.50
+    decel_duty_per_sec: 3.50
+    cmd_vel_timeout_sec: 0.50
+
+# Drive-specific geometry parameters
+drive_geometry:
+  2wd_diff:
+    wheel_count: 2
+    track_width_m: 0.235  # Center-to-center distance between left & right drive wheels
+    axle_x_offset_m: 0.0  # Drive axle X position relative to base_link
+    wheels:
+      left:
+        titan_sensor: "titan0"
+        motor_channel: 0  # Titan M0 (verified)
+        x_m: 0.0
+        y_m: 0.1175
+        invert_motor: false
+        invert_encoder: false
+        invert_rpm: false
+      right:
+        titan_sensor: "titan0"
+        motor_channel: 1  # Titan M1 (verified)
+        x_m: 0.0
+        y_m: -0.1175
+        invert_motor: true
+        invert_encoder: true
+        invert_rpm: true
+
+  4wd_diff:
+    wheel_count: 4
+    track_width_m: 0.235
+    wheelbase_m: 0.240
+    wheels:
+      front_left:  { titan_sensor: "titan0", motor_channel: 0, x_m:  0.120, y_m:  0.1175, invert_motor: false, invert_encoder: false, invert_rpm: false }
+      rear_left:   { titan_sensor: "titan0", motor_channel: 2, x_m: -0.120, y_m:  0.1175, invert_motor: false, invert_encoder: false, invert_rpm: false }
+      front_right: { titan_sensor: "titan0", motor_channel: 1, x_m:  0.120, y_m: -0.1175, invert_motor: true,  invert_encoder: true,  invert_rpm: true  }
+      rear_right:  { titan_sensor: "titan0", motor_channel: 3, x_m: -0.120, y_m: -0.1175, invert_motor: true,  invert_encoder: true,  invert_rpm: true  }
+
+  4wd_mecanum:
+    wheel_count: 4
+    track_width_m: 0.260
+    wheelbase_m: 0.260
+    roller_orientation: "X_pattern"  # "X_pattern" (standard) | "O_pattern"
+    wheels:
+      front_left:  { titan_sensor: "titan0", motor_channel: 0, x_m:  0.130, y_m:  0.130, invert_motor: false, invert_encoder: false, invert_rpm: false }
+      front_right: { titan_sensor: "titan0", motor_channel: 1, x_m:  0.130, y_m: -0.130, invert_motor: true,  invert_encoder: true,  invert_rpm: true  }
+      rear_left:   { titan_sensor: "titan0", motor_channel: 2, x_m: -0.130, y_m:  0.130, invert_motor: false, invert_encoder: false, invert_rpm: false }
+      rear_right:  { titan_sensor: "titan0", motor_channel: 3, x_m: -0.130, y_m: -0.130, invert_motor: true,  invert_encoder: true,  invert_rpm: true  }
+
+  3wd_omni:
+    wheel_count: 3
+    wheel_radius_from_center_m: 0.160
+    wheels:
+      wheel_0: { titan_sensor: "titan0", motor_channel: 0, angle_deg: 60.0,  invert_motor: false, invert_encoder: false, invert_rpm: false }
+      wheel_1: { titan_sensor: "titan0", motor_channel: 1, angle_deg: 180.0, invert_motor: false, invert_encoder: false, invert_rpm: false }
+      wheel_2: { titan_sensor: "titan0", motor_channel: 2, angle_deg: 300.0, invert_motor: false, invert_encoder: false, invert_rpm: false }

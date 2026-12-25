@@ -1,0 +1,8 @@
+no,build_level,kit_part_number,part_name,qty_in_robot,qty_in_kit_70211
+1,Step 01,76080-2,120 Degree Bracket,6,6
+2,Step 01,76012,336mm U-Channel,3,2
+3,Step 01,STD-CAD,48,3,
+4,Step 01,STD-CAD,Offset Mount,3,
+5,Step 01,76272,100mm Omni Wheel,3,4
+6,Step 02,STD-CAD,M6 x 16mm,3,
+7,Step 03,75001-509,Maverick Planetary Gearbox Motor w/Encoder,3,4

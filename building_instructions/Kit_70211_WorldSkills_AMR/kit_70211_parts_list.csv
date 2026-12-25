@@ -1,0 +1,142 @@
+item_no,category,item,part_number,pack_contents,in_kit,total_qty,cad_status,cad_files,notes
+1,ELECTRONICS,IR Range Sensor (10 cm to 80 cm),40117,1,2,2,exact,stp_files/40117_-_IR_Ranger_Sensor.stp,
+2,ELECTRONICS,IR Range Sensor Bracket,40118,1,2,2,exact,stp_files/40118_-_IR_Range_Sensor_Bracket.stp,
+3,ELECTRONICS,Ultrasonic Distance Sensor Bracket,40238,1,2,2,exact,stp_files/70754_-_Ultrasonic_Distanvce_Sensor_Bracket.stp,
+4,ELECTRONICS,"Zip Ties, Blue, 150mm (100 pack)",70010,100,1,100,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+5,ELECTRONICS,"12V 3,000 mAh NiMH Battery Pack, PP45",70018,1,2,2,exact,stp_files/70018_-_12V_battery.stp,
+6,ELECTRONICS,"NiMH Battery Pack Charger, PP45",70019,1,1,1,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+7,ELECTRONICS,High-Current Power Distribution Board,70028,1,1,1,exact,stp_files/70028-HCPDB.STP,
+8,ELECTRONICS,Robotics Toolbox,70056,1,2,2,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+9,ELECTRONICS,Remote Control Device - USB & Bluetooth,70112,1,1,1,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+10,ELECTRONICS,LED Light Tower,70113,1,1,1,exact,stp_files/70113-LED-Light-Tower.STEP,
+11,ELECTRONICS,Light Tower PCB Mount,70113PCBM,1,1,1,exact,stp_files/70113BM-Light_Tower_PCB_Mount.STEP,
+12,ELECTRONICS,Fuse Pack for HCPDB,70128,1,1,1,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+13,ELECTRONICS,"Combination Wrench, 8mm",70139,1,1,1,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+14,ELECTRONICS,2.5mm Hex Ball End Screwdriver,70142,1,1,1,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+15,ELECTRONICS,"Hex Key Metric 7 Piece Set (1.5, 2, 2.5, 3, 4, 5, 6)",70144-7,1,1,1,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+16,ELECTRONICS,"Combination Wrench, 5.5mm",70145,1,1,1,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+17,ELECTRONICS,Parsec Distance Sensor,70149,1,2,2,exact,stp_files/70149-Parsec-Case-Aug14-25.STEP,
+18,ELECTRONICS,Cobra Line Follower Sensor V3,70150,1,1,1,exact,stp_files/70151_-_Cobra_Line_Follower_Sensor.stp,
+19,ELECTRONICS,Titan Quad Motor Controller,70152,1,2,2,exact,stp_files/70152_-_Titan_Quad.stp,
+20,ELECTRONICS,Power Control Panel V2,70171,1,1,1,exact,stp_files/7071_-_Control_Panel_V2.STEP,
+21,ELECTRONICS,Control Panel Mount,70171CPM,1,1,1,exact,stp_files/70171CPM_-_Control_Panel_Mount.STEP,
+22,ELECTRONICS,VMX2 Robotics Controller,70174,1,1,1,close_equivalent,stp_files_close_equivalents/VMXv2_case.stp,Studica CAD page lists VMX2 case under SKU 70176 (VMXv2_case.stp); same physical controller enclosure
+23,ELECTRONICS,T-Mini Lidar,70499,1,2,2,exact,stp_files/70499-T-mini-Lidar-Kit-Copy-1.STEP,
+24,ELECTRONICS,Ultrasonic Distance Sensor,70753,1,2,2,exact,stp_files/70753_-_Ultrasonic_Distance_Sensor.stp,
+25,ELECTRONICS,3D Depth Camera,71044,1,1,1,exact,stp_files/71044-3D-Depth-Camera.stp,
+26,ELECTRONICS,Short Lever Limit Switch (4 pack),72060,1,1,1,multi_file,stp_files/72060_Short_Lever_Limit_Switch_Step_File.stp; stp_files/72060_-_Limit_Switch_mount.stp,Includes both switch and limit switch mount STEP files listed under 72060
+27,ELECTRONICS,Maverick Hex Planetary Gearbox Motor w/Encoder (19.2:1 Ratio Gearbox),75001-192,1,4,4,exact,stp_files/74082-37-3.7_assembly_Hex-Copy-1.STEP,
+28,ELECTRONICS,"Maverick Motor with Planetary Gearbox 26.9:1, Encoder, & 6mm Hex-Shaft",75001-269,1,2,2,exact,stp_files/74082-37-3.7_assembly_Hex-Copy-1.STEP,Studica uses the shared Maverick Hex Planetary Gearbox STEP model for all 75001-* gear ratios
+29,ELECTRONICS,Maverick Hex Planetary Gearbox Motor w/Encoder (50.9:1 Ratio gearbox),75001-509,1,4,4,exact,stp_files/74082-37-3.7_assembly_Hex-Copy-1.STEP,
+30,ELECTRONICS,"Maverick Motor with Planetary Gearbox 71.2:1, Encoder, & 6mm Hex-Shaft",75001-712,1,1,1,exact,stp_files/74082-37-3.7_assembly_Hex-Copy-1.STEP,
+31,ELECTRONICS,"Maverick Motor with Planetary Gearbox 99.5:1, Encoder, & 6mm Hex-Shaft",75001-995,1,1,1,exact,stp_files/74082-37-3.7_assembly_Hex-Copy-1.STEP,
+32,ELECTRONICS,Multi-Mode Smart Servo,75002,1,2,2,exact,stp_files/75002_-_Multi-Mode_Smart_Servo.stp,
+33,ELECTRONICS,Servo Manager,75016,1,1,1,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+34,ELECTRONICS,"6V DC AA Battery Holder w/TJC8 Female, 22AWG",75004,1,1,1,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+35,ELECTRONICS,Servo Power Block,75006,1,1,1,exact,stp_files/75006-Servo-Power-Block.stp,
+36,ELECTRONICS,Cypher MAX Through Bore Encoder,75051,1,4,4,multi_file,stp_files/75051-Cypher-Max-with-3-8-inch-Hex-Shaft.stp; stp_files/75051-Cypher-Max-with-5mm-Hex-Shaft.stp; stp_files/75051-Cypher-Max-with-6mm-D-Shaft.stp; stp_files/75051-Cypher-Max-with-7mm-Hex-Shaft.stp,All 4 shaft-variant STEP files listed under 75051
+37,ELECTRONICS,Multi-Mode Smart Servo 200,75007,1,2,2,exact,stp_files/75002_-_Multi-Mode_Smart_Servo.stp,
+38,ELECTRONICS,Battery Mount & Strap,76090,1,2,2,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+39,ELECTRONICS,4 in 1 WS500 Screwdriver,90202,1,1,1,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+40,U-Channel & Extrusion,432mm U-Channel,76010,1,2,2,exact,stp_files/76010-432mm-u-channel.stp,
+41,U-Channel & Extrusion,336mm U-Channel,76012,1,2,2,exact,stp_files/76012-336mm-u-channel.stp,
+42,U-Channel & Extrusion,288mm U-Channel (2 pack),76013-2,2,2,4,exact,stp_files/76013-288mm-u-channel.stp,Matched via base SKU 76013 (pack suffix -2)
+43,U-Channel & Extrusion,144mm U-Channel (2 pack),76016-2,2,1,2,exact,stp_files/76016-144mm-u-channel.stp,Matched via base SKU 76016 (pack suffix -2)
+44,U-Channel & Extrusion,96mm U-Channel (2 pack),76017-2,2,1,2,exact,stp_files/76017-96mm-u-channel.stp,Matched via base SKU 76017 (pack suffix -2)
+45,U-Channel & Extrusion,48mm U-Channel (2 pack),76018-2,2,4,8,exact,stp_files/76018-48mm-u-channel.stp,Matched via base SKU 76018 (pack suffix -2)
+46,U-Channel & Extrusion,288mm Low U-Channel (2 pack),76028-2,2,1,2,exact,stp_files/76028-288mm-low-channel.stp,Matched via base SKU 76028 (pack suffix -2)
+47,U-Channel & Extrusion,192mm T-Slot Extrusion,76125,1,2,2,exact,stp_files/76125_192mm_T-Slot_Extrusion.stp,
+48,U-Channel & Extrusion,64mm T-Slot Extrusion,76129,1,8,8,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+49,U-Channel & Extrusion,Rubber Grommet (10 pack),76504-10,10,2,20,exact,stp_files/76504_-Studica_Wire-Grommet.stp,Matched via base SKU 76504 (pack suffix -10)
+50,U-Channel & Extrusion,U-Channel Bumper (4 pack),76505-4,4,1,4,exact,stp_files/76505_-_U-Channel_Bumper.stp,Matched via base SKU 76505 (pack suffix -4)
+51,U-Channel & Extrusion,Rubber Foot (4 pack),76506-4,4,1,4,exact,stp_files/76506_-_Rubber_Foot.stp,Matched via base SKU 76506 (pack suffix -4)
+52,Flat Beams,288mm Flat Beam (2 pack),76043-2,2,2,4,exact,stp_files/76043_-_288mm_Flat_Beam.stp,Matched via base SKU 76043 (pack suffix -2)
+53,Flat Beams,96mm Flat Beam (2 pack),76047-2,2,2,4,exact,stp_files/76047_-_96mm_Flat_Beam.stp,Matched via base SKU 76047 (pack suffix -2)
+54,Flat Brackets,288mm x 40mm Flat Bracket (2 pack),76061-2,2,1,2,exact,stp_files/76061_-_288mm_x_40mm_Flat_Bracket.stp,Matched via base SKU 76061 (pack suffix -2)
+55,Flat Brackets,192mm x 40mm Flat Bracket (2 pack),76063-2,2,1,2,exact,stp_files/76063_-_192mm_x_40mm_Flat_Bracket.stp,Matched via base SKU 76063 (pack suffix -2)
+56,Flat Brackets,144mm x 40mm Flat Bracket (2 pack),76064-2,2,2,4,exact,stp_files/76064_-_144mm_x_40mm_Flat_Bracket.stp,Matched via base SKU 76064 (pack suffix -2)
+57,Flat Brackets,96mm x 40mm Flat Bracket (2 pack),76065-2,2,3,6,exact,stp_files/76065_-_96mm_x_40mm_Flat_Bracket.stp,Matched via base SKU 76065 (pack suffix -2)
+58,Flat Brackets,192mm x 96mm Flat Bracket (2 pack),76066-2,2,1,2,exact,stp_files/76066_-_192mm_x_96mm_Flat_Bracket.stp,Matched via base SKU 76066 (pack suffix -2)
+59,Irregular Brackets,120 Degree Bracket (2 pack),76080-2,2,3,6,exact,stp_files/76080_-_120_Degree_Bracket.stp,Matched via base SKU 76080 (pack suffix -2)
+60,Irregular Brackets,90 Degree Bracket (2 pack),76081-2,2,3,6,exact,stp_files/76081_-_90_Degree_Bracket.stp,Matched via base SKU 76081 (pack suffix -2)
+61,Irregular Brackets,135 Degree Bracket (2 pack),76082-2,2,2,4,exact,stp_files/76082_-_135_Degree_Bracket.stp,Matched via base SKU 76082 (pack suffix -2)
+62,Irregular Brackets,96mm Adjustable Flat Bracket (2 pack),76083-2,2,2,4,exact,stp_files/76083_-_96_Adjustable_Bracket.stp,Matched via base SKU 76083 (pack suffix -2)
+63,Irregular Brackets,T Bracket (2 pack),76084-2,2,1,2,exact,stp_files/76084_-_T_Bracket.stp,Matched via base SKU 76084 (pack suffix -2)
+64,Irregular Brackets,X Bracket (2 pack),76085-2,2,1,2,exact,stp_files/76085_-_X_Bracket.stp,Matched via base SKU 76085 (pack suffix -2)
+65,Irregular Brackets,Inside U Bracket (2 pack),76086-2,2,2,4,exact,stp_files/76086_-_Inside_U_Bracket.stp,Matched via base SKU 76086 (pack suffix -2)
+66,Irregular Brackets,L Bracket (2 pack),76087-2,2,4,8,exact,stp_files/76087_-_L_Bracket.stp,Matched via base SKU 76087 (pack suffix -2)
+67,Irregular Brackets,Battery Clip (2 pack),76088-2,2,1,2,exact,stp_files/76088_-_Battery_Clip.stp,Matched via base SKU 76088 (pack suffix -2)
+68,Irregular Brackets,Inside L Bracket (2 pack),76089-2,2,4,8,exact,stp_files/76089_-_Inside_L_Bracket.stp,Matched via base SKU 76089 (pack suffix -2)
+69,Mounting Plates,Robot Base Plate B(432mm x 336mm x 3mm),73998,1,2,2,exact,stp_files/73998_-_Robot_Base_Plate_B_432mm_x_336mm_x_3mm_.STEP,
+70,Mounting Plates,Robot Base Plate T(432mm x 336mm x 3mm),73999,1,1,1,exact,stp_files/Robot_Base_Plate_T_432mm_x_336mm_x_3mm_.STEP,
+71,Mounting Plates,Clover Motor Mount,76137,1,6,6,exact,stp_files/76137-Clover-_Motor-Mount.STEP,
+72,Mounting Plates,Motor Mount Clamp Kit,76141,1,2,2,multi_file,stp_files/76141B_-_Motor_Mount_Clamp_Bottom.stp; stp_files/76141T_-_Motor_Mount_Clamp_Top.stp,Kit consists of Bottom (76141B) and Top (76141T) clamp halves
+73,Mounting Plates,End Piece Plate (2 pack),76143-2,2,4,8,exact,stp_files/76143_-_End_Piece_Plate.stp,Matched via base SKU 76143 (pack suffix -2)
+74,Mounting Plates,Servo Standard Front Mount,76144,1,3,3,exact,stp_files/76144_-_Servo_Standard_Front_Mount.stp,
+75,Mounting Plates,Servo Mount Flat Plate,76145,1,3,3,exact,stp_files/76145_-_Servo_Flat_Plate.stp,
+76,Mounting Plates,Servo Mount Offset Plate,76146,1,3,3,exact,stp_files/76146_-_Servo_Flat_Offset_Plate.stp,
+77,Mounting Plates,Servo Horn 25T,76148,1,2,2,exact,stp_files/76148_-_Servo_Horn_25T.stp,
+78,Mounting Plates,6mm Hex Shaft Servo Hub,76149H,1,2,2,exact,stp_files/76149H_-_6mm_Hex_Servo_Hub_25T.STEP,
+79,Mounting Plates,Servo Arm Extended,76150,1,2,2,exact,stp_files/76150_-_Servo_Arm_Extended.stp,
+80,Mounting Plates,Servo Arm,76151,1,2,2,exact,stp_files/76151_-_Servo_Arm.stp,
+81,Mounting Plates,Servo Hub Pro,76152,1,2,2,exact,stp_files/76152_-_Servo_Hub_Pro.stp,
+82,"Axles, Slides, Rack & Pinion",250mm Linear Slide Kit,72064,1,1,1,exact,stp_files/72064_-_250mm_Linear_Slide_Kit_Slide_and_Block.stp,
+83,"Axles, Slides, Rack & Pinion","Slide Rail, 288mm Length, 180mm Stroke",72066,1,2,2,exact,stp_files/72066-288mm-Slide-Rail-Assembly.stp,
+84,"Axles, Slides, Rack & Pinion","Slide Rail, 384mm Length, 240mm Stroke",72067,1,2,2,exact,stp_files/72067-Slide-Rail-384mm-280mm-Stroke-Assembly.stp,
+85,"Axles, Slides, Rack & Pinion",6mm x 35mm Hex-Shaft (6 pack),76159H-6,6,1,6,exact,stp_files/76159H-6_-_6mm_x_35mm_Hex_Shaft.STEP,Matched via base SKU 76159H (pack suffix -6)
+86,"Axles, Slides, Rack & Pinion",6mm x 70mm Hex-Shaft (6 pack),76160H-6,6,1,6,exact,stp_files/76160H-6_-_6mm_x_70mm_Hex_Shaft.STEP,Matched via base SKU 76160H (pack suffix -6)
+87,"Axles, Slides, Rack & Pinion",6mm x 96mm Hex-Shaft (6 pack),76161H-6,6,1,6,exact,stp_files/76161H-6_-_6mm_x_96mm_Hex_Shaft.STEP,Matched via base SKU 76161H (pack suffix -6)
+88,"Axles, Slides, Rack & Pinion",6mm x 432mm Hex-Shaft (2 pack),76162H-2,2,1,2,exact,stp_files/76162H-2_-_6mm_x_432mm_Hex_Shaft.STEP,Matched via base SKU 76162H (pack suffix -2)
+89,"Axles, Slides, Rack & Pinion",Rack & Pinion 6mm Hex Shaft Set (2 pack),76170H,2,1,2,multi_file,stp_files/76170-G_-_Rack_and_Pinion_Glide.stp; stp_files/76170-R_-_Rack_and_Pinion_Rack.stp; stp_files/76170H_-_6mm_Hex_Pinion_for_Rack_and_Pinion.STEP,"Set consists of Glide (76170G), Rack (76170R), and 6mm Hex Pinion (76170PH)"
+90,Standoffs,42mm Standoff (12 pack),76180-12,12,1,12,exact,stp_files/76180_-_42mm_Standoff.stp,Matched via base SKU 76180 (pack suffix -12)
+91,Standoffs,48mm Standoff (12 pack),76181-12,12,1,12,exact,stp_files/76181_-_48mm_Standoff.stp,Matched via base SKU 76181 (pack suffix -12)
+92,Standoffs,25mm Standoff (12 pack),76182-12,12,1,12,exact,stp_files/76182_-_25mm_Standoff.stp,Matched via base SKU 76182 (pack suffix -12)
+93,Screws & Nuts,Removable Thread Locker,70011,1,1,1,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+94,Screws & Nuts,M3 x 8mm Socket Head Cap Screw (pack of 100),76200-100,100,2,200,exact,stp_files/76200_-_M3_x_8mm_Socket_Head_Cap_Screw.stp,Matched via base SKU 76200 (pack suffix -100)
+95,Screws & Nuts,M3 x 10mm Socket Head Cap Screw (pack of 100),76201-100,100,2,200,exact,stp_files/76201_-_M3_x_10mm_Socket_Head_Cap_Screw.stp,Matched via base SKU 76201 (pack suffix -100)
+96,Screws & Nuts,M3 x 12mm Socket Head Cap Screw (pack of 100),76202-100,100,2,200,exact,stp_files/76202_-_M3_x_12mm_Socket_Head_Cap_Screw.stp,Matched via base SKU 76202 (pack suffix -100)
+97,Screws & Nuts,M3 x 10mm Button Head Cap Screw (pack of 50),76203-50,50,2,100,exact,stp_files/76203_-_M3x10mm_Button_Head_Cap_Screw.stp,Matched via base SKU 76203 (pack suffix -50)
+98,Screws & Nuts,M3 Kep Nut (pack of 100),76204-100,100,2,200,exact,stp_files/76204_-_M3_Kep_Nut.stp,Matched via base SKU 76204 (pack suffix -100)
+99,Screws & Nuts,M3 Nyloc Nut (pack of 100),76205-100,100,1,100,exact,stp_files/76205_-_M3_Nyloc_Nut.stp,Matched via base SKU 76205 (pack suffix -100)
+100,Screws & Nuts,M3 x 30mm Socket Head Cap Screw (pack of 50),76206-50,50,1,50,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+101,Screws & Nuts,M3 x 20mm Socket Head Cap Screw (pack of 50),76209-50,50,1,50,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+102,Screws & Nuts,M3 x 25mm Socket Head Cap Screw (pack of 50),76214-50,50,1,50,exact,stp_files/76214-M3x25mm-Socket-Head.stp,Matched via base SKU 76214 (pack suffix -50)
+103,Screws & Nuts,M3 Stainless Steel Flat Washer (10 pack),76217,10,5,50,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+104,Screws & Nuts,M3 x 10mm Thread Locking Button Head Hex Drive Screw (10 pack),76218,10,10,100,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+105,"Gears, Sprockets, Pulleys, Belts",32 Tooth Gear (2 pack),76220-2,2,2,4,exact,stp_files/76220_-_32_Tooth_Gear.stp,Matched via base SKU 76220 (pack suffix -2)
+106,"Gears, Sprockets, Pulleys, Belts",64 Tooth Gear (2 pack),76221-2,2,2,4,exact,stp_files/76221_-_64_Tooth_Gear.stp,Matched via base SKU 76221 (pack suffix -2)
+107,"Gears, Sprockets, Pulleys, Belts",24 Tooth - Sprocket (2 pack),76226-2,2,1,2,exact,stp_files/76226_-_24_Tooth_Sprocket.stp,Matched via base SKU 76226 (pack suffix -2)
+108,"Gears, Sprockets, Pulleys, Belts",32 Tooth Sprocket (2 pack),76227-2,2,1,2,exact,stp_files/76227_-_32_Tooth_Sprocket.stp,Matched via base SKU 76227 (pack suffix -2)
+109,"Gears, Sprockets, Pulleys, Belts","#25 Chain with Master Links, 5 feet(152cm)",76230,1,1,1,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+110,"Gears, Sprockets, Pulleys, Belts",10mm OD Round Groove Hex-Shaft Pulley,76234H,1,2,2,exact,stp_files/76234H_-_10mm_OD_Round_Groove_Pulley_-_6mm_Hex.STEP,
+111,"Gears, Sprockets, Pulleys, Belts",30mm OD Round Groove Hex-Shaft Pulley,76236H,1,2,2,exact,stp_files/76236H_-_30mm_OD_Round_Groove_Pulley_-_6mm_Hex.STEP,
+112,"Gears, Sprockets, Pulleys, Belts",5mm Urethane Round Belt x 3M long x 10% stretch,76400,1,1,1,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+113,"Gears, Sprockets, Pulleys, Belts",20 Tooth GT2-6mm Timing Belt Hex-Shaft Pulley,76450H,1,2,2,exact,stp_files/76450H_-_20_Tooth_GT2-6mm_Timing_Belt_Pulley_-_6mm_Hex.STEP,
+114,"Gears, Sprockets, Pulleys, Belts",40 Tooth GT2-6mm Timing Belt Hex-Shaft Pulley,76452H,1,2,2,exact,stp_files/76452H_-_40_Tooth_GT2-6mm_Timing_Belt_Pulley_-_6mm_Hex.STEP,
+115,"Gears, Sprockets, Pulleys, Belts","GT2-6mm Smooth D-Shaft Idler Pulley, H Type, w/3mm Inner Bore Bearing",76455,1,2,2,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+116,"Gears, Sprockets, Pulleys, Belts",GT2-6mm Timing Belt Clamp w/Set Screw,76456,1,4,4,exact,stp_files/76456-GT2-6mm_Timing_Belt_Clamp.stp,
+117,"Gears, Sprockets, Pulleys, Belts","GT2 Timing Belt, 2mm Pitch, 6mm width, 1000mm Open, (2 pack)",76464-2,2,1,2,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+118,"Gears, Sprockets, Pulleys, Belts",13 and 26 Tooth Hex-Shaft Helical Bevel Gear Set,77223H,2,2,4,exact,stp_files/77223H-13and26-Tooth-Hex-Shaft-Helical-Bevel-Gear-Set.stp,
+119,"Gears, Sprockets, Pulleys, Belts",36 Tooth Hex-Shaft Helical Bevel Gear 1 to 1 Set,77224H,2,4,8,exact,stp_files/77224H-36-Tooth-6mm-Hex-Shaft-Helical-Bevel-Gear-1to1-Set.stp,
+120,Wheels,"100mm Slim Mecanum Wheel Set (Bearing Rollers, 2 left, 2 right)",76246,4,1,4,multi_file,stp_files/76246-100mm-Slim-Mecanum-Wheel-Bearing-Rollers_-_Left.stp; stp_files/76246-100mm-Slim-Mecanum-Wheel-Bearing-Rollers_-_Right.stp,Set consists of Left and Right 100mm Slim Mecanum Wheels
+121,Wheels,125mm All-Terrain Wheel Set,76249,4,1,4,multi_file,stp_files/76249-All-Terrain-Left-Wheel.stp; stp_files/76249-All-Terrain-Right-Wheel.stp,Set consists of Left (76249L) and Right (76249R) 125mm All-Terrain Wheels
+122,Wheels,38mm Omni Wheel - With 6mm HEX Insert,76259,1,4,4,exact,stp_files/76259-38mm-Omni-Wheel.stp,"Main 38mm Omni Wheel STEP (note: Studica CAD page lists 5mm/7mm Hex and 6mm D-Shaft inserts, not a separate 6mm Hex insert STEP)"
+123,Wheels,100mm Omni Wheel,76272,1,4,4,exact,stp_files/76260_-_Omni_Wheel_with_Hub.stp,
+124,Wheels,"100mm Drive Wheel - 50A - 25mm wide - 1/2"" Inner Hex - Blue",76262,1,4,4,exact,stp_files/76262-100-mm-drive-wheel-25mm-thick.stp,
+125,"Bushings, Bearings, Coupling, Collars and Spacers",6mm Hex Shaft Hub (4 pack),76284H-4,4,2,8,exact,stp_files/76284-4H_-_6mm_Hex_Shaft_Hub.STEP,
+126,"Bushings, Bearings, Coupling, Collars and Spacers",Enhanced Wheel Hub Kit,76291H,1,4,4,exact,stp_files/76291H_-_6mm_Hex_Enhanced_Wheel_Hub.STEP,
+127,"Bushings, Bearings, Coupling, Collars and Spacers",6mm Hex Shaft Collar Clamp 2 Piece,76293H,1,4,4,close_equivalent,stp_files_close_equivalents/76293_-_6mm_D-Shaft_Collar_Clamp_2pc.stp,"Studica CAD page has 6mm D-Shaft version (76293), not 6mm Hex bore (76293H); same outer dimensions"
+128,"Bushings, Bearings, Coupling, Collars and Spacers",3mm Pattern Spacer (10 pack),76294-10,10,2,20,exact,stp_files/76294_-_3mm_Pattern_Spacer.stp,Matched via base SKU 76294 (pack suffix -10)
+129,"Bushings, Bearings, Coupling, Collars and Spacers",Clamping 6mm Hex Shaft Hub - V2,76295H,1,10,10,close_equivalent,stp_files_close_equivalents/76281H_-_6mm_Hex_Clamping_Shaft_Hub.STEP; stp_files_close_equivalents/76280_-_Clamping_Shaft_Hub_V2.stp,Studica CAD page does not list 76295H directly; includes 76281H (6mm Hex Clamping Hub) and 76280 (Clamping Hub V2)
+130,"Bushings, Bearings, Coupling, Collars and Spacers",6mm Low Profile Hex-Shaft Clamping Hub,76296H,1,8,8,close_equivalent,stp_files_close_equivalents/76292H_-_6mm_Hex_Low_Profile_Clamping_Hub.STEP,Studica CAD page lists 6mm Hex-Shaft Low Profile Clamping Hub under SKU 76292H
+131,"Bushings, Bearings, Coupling, Collars and Spacers",6mm Hex Shaft Face Bearing Block,76299H,1,8,8,exact,stp_files/76299H_-_Face_Bearing_Block_V2_-_6mm_Hex_1.STEP,
+132,"Bushings, Bearings, Coupling, Collars and Spacers",6mm Hex-Shaft Flanged Bearing (12 pack),76302H-12,12,2,24,exact,stp_files/6mm_Hex_Flanged_Bearing.stp,Matched via base SKU 76302H (pack suffix -12)
+133,"Bushings, Bearings, Coupling, Collars and Spacers",6mm Hex Shaft Collar 12mm OD (6 pack),76304H-6,6,2,12,exact,stp_files/76304H-6_-_Collar_6mm_Hex_ID_x_12mm_OD.STEP,Matched via base SKU 76304H (pack suffix -6)
+134,"Bushings, Bearings, Coupling, Collars and Spacers",6mm Hex Shaft Nylon Spacer 1mm (24 pack),76305H-24,24,2,48,exact,stp_files/76305H-24_-_6mm_Hex_Shaft_Spacer_1mm.STEP,Matched via base SKU 76305H (pack suffix -24)
+135,"Bushings, Bearings, Coupling, Collars and Spacers",6mm Hex Shaft Nylon Spacer 2mm (24 pack),76306H-24,24,2,48,exact,stp_files/76306H-24_-_6mm_Hex_Shaft_Spacer_2mm.STEP,Matched via base SKU 76306H (pack suffix -24)
+136,"Bushings, Bearings, Coupling, Collars and Spacers",6mm Hex Shaft Nylon Spacer 5mm (12 pack),76307H-12,12,2,24,exact,stp_files/76307H-12_-_6mm_Hex_Shaft_Spacer_5mm.STEP,Matched via base SKU 76307H (pack suffix -12)
+137,"Bushings, Bearings, Coupling, Collars and Spacers",6mm Hex Shaft Nylon Spacer 20mm (6 pack),76308H-6,6,2,12,exact,stp_files/76308H-6_-_6mm_Hex_Shaft_Spacer_20mm.STEP,Matched via base SKU 76308H (pack suffix -6)
+138,"Bushings, Bearings, Coupling, Collars and Spacers",1mm Thick M3 Screw Spacer (25 pack),76309-25,25,2,50,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+139,"Bushings, Bearings, Coupling, Collars and Spacers",2mm Thick M3 Screw Spacer (25 pack),76310-25,25,2,50,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+140,"Bushings, Bearings, Coupling, Collars and Spacers",5mm Thick M3 Screw Spacer (10 pack),76311-10,10,2,20,no_cad_available,,No STEP file published on studica.co/3d-cad-files
+141,"Bushings, Bearings, Coupling, Collars and Spacers",6mm Hex Shaft Collar Clamp,76320H,1,4,4,exact,stp_files/76320H_-_6mm_Hex_Collar_Clamp.STEP,

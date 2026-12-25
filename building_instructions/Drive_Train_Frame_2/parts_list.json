@@ -1,0 +1,71 @@
+{
+  "robot_name": "Drive Train Frame 2 (3WD 60\u00b0 Kiwi Omni)",
+  "source_step": "Drive_Train_Frame_2.stp",
+  "unique_part_types": 7,
+  "total_part_instances": 24,
+  "parts": [
+    {
+      "no": 1,
+      "build_level": "Step 01",
+      "kit_part_number": "76080-2",
+      "part_name": "120 Degree Bracket",
+      "proto_name": "60 Degree",
+      "qty_in_robot": 6,
+      "qty_in_kit_70211": 6
+    },
+    {
+      "no": 2,
+      "build_level": "Step 01",
+      "kit_part_number": "76012",
+      "part_name": "336mm U-Channel",
+      "proto_name": "336",
+      "qty_in_robot": 3,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 3,
+      "build_level": "Step 01",
+      "kit_part_number": "STD-CAD",
+      "part_name": "48",
+      "proto_name": "48",
+      "qty_in_robot": 3,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 4,
+      "build_level": "Step 01",
+      "kit_part_number": "STD-CAD",
+      "part_name": "Offset Mount",
+      "proto_name": "Offset Mount",
+      "qty_in_robot": 3,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 5,
+      "build_level": "Step 01",
+      "kit_part_number": "76272",
+      "part_name": "100mm Omni Wheel",
+      "proto_name": "Omni Wheel Assembly",
+      "qty_in_robot": 3,
+      "qty_in_kit_70211": 4
+    },
+    {
+      "no": 6,
+      "build_level": "Step 02",
+      "kit_part_number": "STD-CAD",
+      "part_name": "M6 x 16mm",
+      "proto_name": "M6 x 16mm",
+      "qty_in_robot": 3,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 7,
+      "build_level": "Step 03",
+      "kit_part_number": "75001-509",
+      "part_name": "Maverick Planetary Gearbox Motor w/Encoder",
+      "proto_name": "Maverick",
+      "qty_in_robot": 3,
+      "qty_in_kit_70211": 4
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+{
+  "robot_name": "Modular Basic AMR (Drive Base + Elevator + OMS)",
+  "source_step": "Building-a-basic-AMR.stp",
+  "unique_part_types": 49,
+  "total_part_instances": 265,
+  "parts": [
+    {
+      "no": 1,
+      "build_level": "Step 01",
+      "kit_part_number": "76205-100",
+      "part_name": "M3 Nyloc Nut",
+      "proto_name": "M3 Nyloc",
+      "qty_in_robot": 51,
+      "qty_in_kit_70211": 100
+    },
+    {
+      "no": 2,
+      "build_level": "Step 01",
+      "kit_part_number": "76306H-24",
+      "part_name": "6mm Hex Shaft Nylon Spacer 2mm",
+      "proto_name": "M3 x 12mm Socket Head M3x12mm",
+      "qty_in_robot": 51,
+      "qty_in_kit_70211": 48
+    },
+    {
+      "no": 3,
+      "build_level": "Step 01",
+      "kit_part_number": "76203-50",
+      "part_name": "M3 \u00d7 10mm Button Head Cap Screw",
+      "proto_name": "M3 x 10mm Button Head M3x10mm Button Head",
+      "qty_in_robot": 30,
+      "qty_in_kit_70211": 100
+    },
+    {
+      "no": 4,
+      "build_level": "Step 01",
+      "kit_part_number": "76018-2",
+      "part_name": "48mm U-Channel",
+      "proto_name": "48-U-Channel",
+      "qty_in_robot": 7,
+      "qty_in_kit_70211": 8
+    },
+    {
+      "no": 5,
+      "build_level": "Step 01",
+      "kit_part_number": "76080-2",
+      "part_name": "120 Degree Bracket",
+      "proto_name": "76080-120-degree-bracket",
+      "qty_in_robot": 6,
+      "qty_in_kit_70211": 6
+    },
+    {
+      "no": 6,
+      "build_level": "Step 01",
+      "kit_part_number": "76013-2",
+      "part_name": "288mm U-Channel",
+      "proto_name": "76013-288mm-u-channel",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 4
+    },
+    {
+      "no": 7,
+      "build_level": "Step 02",
+      "kit_part_number": "75001-509",
+      "part_name": "Maverick Planetary Gearbox Motor w/Encoder",
+      "proto_name": "75001-maverick-motor",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 4
+    },
+    {
+      "no": 8,
+      "build_level": "Step 02",
+      "kit_part_number": "STD-CAD",
+      "part_name": "76140-motor-mount.plate",
+      "proto_name": "76140-motor-mount.plate",
+      "qty_in_robot": 3,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 9,
+      "build_level": "Step 02",
+      "kit_part_number": "76272",
+      "part_name": "100mm Omni Wheel",
+      "proto_name": "76260-omni-wheel-with-hub",
+      "qty_in_robot": 3,
+      "qty_in_kit_70211": 4
+    },
+    {
+      "no": 10,
+      "build_level": "Step 03",
+      "kit_part_number": "76083-2",
+      "part_name": "96mm Adjustable Flat Bracket",
+      "proto_name": "76083-96mm-adjustable-bracket",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 4
+    },
+    {
+      "no": 11,
+      "build_level": "Step 03",
+      "kit_part_number": "76143-2",
+      "part_name": "End Piece Plate",
+      "proto_name": "76143-end-piece-plate",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 8
+    },
+    {
+      "no": 12,
+      "build_level": "Step 03",
+      "kit_part_number": "76295H",
+      "part_name": "Clamping 6mm Hex Shaft Hub",
+      "proto_name": "76284-6mm-shaft-hub",
+      "qty_in_robot": 3,
+      "qty_in_kit_70211": 10
+    },
+    {
+      "no": 13,
+      "build_level": "Step 03",
+      "kit_part_number": "76016-2",
+      "part_name": "144mm U-Channel",
+      "proto_name": "76016-144mm-u-channel",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 14,
+      "build_level": "Step 03",
+      "kit_part_number": "STD-CAD",
+      "part_name": "76086-inside-u-bracket",
+      "proto_name": "76086-inside-u-bracket",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 15,
+      "build_level": "Step 03",
+      "kit_part_number": "STD-CAD",
+      "part_name": "76221-64-tooth-gear",
+      "proto_name": "76221-64-tooth-gear",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 16,
+      "build_level": "Step 03",
+      "kit_part_number": "70174",
+      "part_name": "VMX2 Robotics Controller",
+      "proto_name": "70176-vmx-robotics-controller",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": 1
+    },
+    {
+      "no": 17,
+      "build_level": "Step 03",
+      "kit_part_number": "STD-CAD",
+      "part_name": "76141b-motor-mount-clamp-bottom",
+      "proto_name": "76141b-motor-mount-clamp-bottom",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 18,
+      "build_level": "Step 03",
+      "kit_part_number": "STD-CAD",
+      "part_name": "76141t-motor-mount-clamp-kit-top",
+      "proto_name": "76141t-motor-mount-clamp-kit-top",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 19,
+      "build_level": "Step 04",
+      "kit_part_number": "76307H-12",
+      "part_name": "6mm Hex Shaft Nylon Spacer 5mm",
+      "proto_name": "76307-5mm-spacer",
+      "qty_in_robot": 8,
+      "qty_in_kit_70211": 24
+    },
+    {
+      "no": 20,
+      "build_level": "Step 04",
+      "kit_part_number": "76302H-12",
+      "part_name": "6mm Hex-Shaft Flanged Bearing",
+      "proto_name": "76302-6mm-flanged-bearing",
+      "qty_in_robot": 6,
+      "qty_in_kit_70211": 24
+    },
+    {
+      "no": 21,
+      "build_level": "Step 04",
+      "kit_part_number": "STD-CAD",
+      "part_name": "76170-r-rack-and-pinion-rack",
+      "proto_name": "76170-r-rack-and-pinion-rack",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 22,
+      "build_level": "Step 04",
+      "kit_part_number": "76306H-24",
+      "part_name": "6mm Hex Shaft Nylon Spacer 2mm",
+      "proto_name": "76304-d-shaft-collar-6mm-id-12mm-od",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 48
+    },
+    {
+      "no": 23,
+      "build_level": "Step 04",
+      "kit_part_number": "76305H-24",
+      "part_name": "6mm Hex Shaft Nylon Spacer 1mm",
+      "proto_name": "76305-1mm-spacer",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 48
+    },
+    {
+      "no": 24,
+      "build_level": "Step 04",
+      "kit_part_number": "76161H-6",
+      "part_name": "6mm \u00d7 96mm Hex-Shaft",
+      "proto_name": "76161-96mm-d-shaft",
+      "qty_in_robot": 3,
+      "qty_in_kit_70211": 6
+    },
+    {
+      "no": 25,
+      "build_level": "Step 04",
+      "kit_part_number": "76012",
+      "part_name": "336mm U-Channel",
+      "proto_name": "336-U-Channel",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 26,
+      "build_level": "Step 04",
+      "kit_part_number": "STD-CAD",
+      "part_name": "76232-10-tooth-belt-pulley",
+      "proto_name": "76232-10-tooth-belt-pulley",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 27,
+      "build_level": "Step 04",
+      "kit_part_number": "STD-CAD",
+      "part_name": "76220-32-tooth-gear",
+      "proto_name": "76220-32-tooth-gear",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 28,
+      "build_level": "Step 05",
+      "kit_part_number": "STD-CAD",
+      "part_name": "76170-g-rack-and-pinion-glide",
+      "proto_name": "76170-g-rack-and-pinion-glide",
+      "qty_in_robot": 8,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 29,
+      "build_level": "Step 05",
+      "kit_part_number": "76306H-24",
+      "part_name": "6mm Hex Shaft Nylon Spacer 2mm",
+      "proto_name": "76306-2mm-spacer",
+      "qty_in_robot": 8,
+      "qty_in_kit_70211": 48
+    },
+    {
+      "no": 30,
+      "build_level": "Step 05",
+      "kit_part_number": "76307H-12",
+      "part_name": "6mm Hex Shaft Nylon Spacer 5mm",
+      "proto_name": "76182-25mm-standoff",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 24
+    },
+    {
+      "no": 31,
+      "build_level": "Step 05",
+      "kit_part_number": "STD-CAD",
+      "part_name": "Line Slide Carriage",
+      "proto_name": "Line Slide Carriage",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 32,
+      "build_level": "Step 05",
+      "kit_part_number": "STD-CAD",
+      "part_name": "Slide Endstop",
+      "proto_name": "Slide Endstop",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 33,
+      "build_level": "Step 05",
+      "kit_part_number": "72064",
+      "part_name": "250mm Linear Slide Kit",
+      "proto_name": "250mm Linear Slide",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 1
+    },
+    {
+      "no": 34,
+      "build_level": "Step 05",
+      "kit_part_number": "76084-2",
+      "part_name": "T Bracket",
+      "proto_name": "76061-288mmx40mm-flat-bracket",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 35,
+      "build_level": "Step 05",
+      "kit_part_number": "76016-2",
+      "part_name": "144mm U-Channel",
+      "proto_name": "76064-144mmx40mm-flat-bracket",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 36,
+      "build_level": "Step 05",
+      "kit_part_number": "76081-2",
+      "part_name": "90 Degree Bracket",
+      "proto_name": "76081-90-degree-bracket",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 6
+    },
+    {
+      "no": 37,
+      "build_level": "Step 05",
+      "kit_part_number": "76084-2",
+      "part_name": "T Bracket",
+      "proto_name": "76084-t-bracket",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 38,
+      "build_level": "Step 05",
+      "kit_part_number": "76087-2",
+      "part_name": "L Bracket",
+      "proto_name": "76087-L-bracket",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 8
+    },
+    {
+      "no": 39,
+      "build_level": "Step 05",
+      "kit_part_number": "76087-2",
+      "part_name": "L Bracket",
+      "proto_name": "76089-inside-l-bracket",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 8
+    },
+    {
+      "no": 40,
+      "build_level": "Step 05",
+      "kit_part_number": "76028-2",
+      "part_name": "288mm Low U-Channel",
+      "proto_name": "72028-288mm-low-profile",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 41,
+      "build_level": "Step 05",
+      "kit_part_number": "75002",
+      "part_name": "Multi-Mode Smart Servo",
+      "proto_name": "75002-multi-mode-servo",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 42,
+      "build_level": "Step 05",
+      "kit_part_number": "76084-2",
+      "part_name": "T Bracket",
+      "proto_name": "76066-192mmx96mm-flat-bracket",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 43,
+      "build_level": "Step 05",
+      "kit_part_number": "75002",
+      "part_name": "Multi-Mode Smart Servo",
+      "proto_name": "76145-servo-flate-plate",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 44,
+      "build_level": "Step 05",
+      "kit_part_number": "75002",
+      "part_name": "Multi-Mode Smart Servo",
+      "proto_name": "76149-6mm-servo-hub-25t",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 45,
+      "build_level": "Step 05",
+      "kit_part_number": "76160H-6",
+      "part_name": "6mm \u00d7 70mm Hex-Shaft",
+      "proto_name": "76160-70mm-d-shaft",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": 6
+    },
+    {
+      "no": 46,
+      "build_level": "Step 05",
+      "kit_part_number": "STD-CAD",
+      "part_name": "76170-p-rack-and-pinion-pinion",
+      "proto_name": "76170-p-rack-and-pinion-pinion",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 47,
+      "build_level": "Step 05",
+      "kit_part_number": "76306H-24",
+      "part_name": "6mm Hex Shaft Nylon Spacer 2mm",
+      "proto_name": "76180-42mm-standoff",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": 48
+    },
+    {
+      "no": 48,
+      "build_level": "Step 05",
+      "kit_part_number": "STD-CAD",
+      "part_name": "76300-bronze-bushing-6mm-id-x-8mm-od",
+      "proto_name": "76300-bronze-bushing-6mm-id-x-8mm-od",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 49,
+      "build_level": "Step 05",
+      "kit_part_number": "STD-CAD",
+      "part_name": "76301-bronze-bushing-6mm-id-x-14mm-od",
+      "proto_name": "76301-bronze-bushing-6mm-id-x-14mm-od",
+      "qty_in_robot": 1,
+      "qty_in_kit_70211": null
+    }
+  ]
+}

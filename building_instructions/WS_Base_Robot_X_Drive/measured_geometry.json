@@ -1,0 +1,18 @@
+{
+  "robot_id": "ws_base_robot_xdrive",
+  "source_step": "WS Base Robot X-Drive.STEP",
+  "bbox_min_mm": [
+    -483.0,
+    -81.9,
+    -339.0
+  ],
+  "bbox_max_mm": [
+    51.0,
+    216.2,
+    51.0
+  ],
+  "span_x_mm": 534.0,
+  "span_y_height_mm": 298.1,
+  "span_z_mm": 390.0,
+  "scene_js_mb": 33.76
+}

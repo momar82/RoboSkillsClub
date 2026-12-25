@@ -1,0 +1,13 @@
+# ==============================================================================
+# RDMS Robot Ubuntu APT Dependencies (Ubuntu 22.04 LTS, aarch64 / ARM64)
+# Minimal footprint for Raspberry Pi 4 (3.7 GiB RAM).
+# Do NOT upgrade kernel (5.15.92-rt57-rt+) or overwrite /usr/local/lib/vmxpi/.
+# ==============================================================================
+python3-venv
+rsync
+avahi-daemon
+avahi-utils
+iproute2
+iputils-ping
+v4l-utils
+jq

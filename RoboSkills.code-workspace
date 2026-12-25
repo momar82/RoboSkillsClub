@@ -1,0 +1,25 @@
+{
+  "folders": [
+    {
+      "name": "RoboSkills Studio V0.2",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "roboskills.backendUrl": "http://127.0.0.1:8765",
+    "roboskills.workspacePath": "~/RoboSkills_Workspace",
+    "roboskills.appPath": "${workspaceFolder}",
+    "roboskills.autoStartBackend": true,
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python"
+  },
+  "extensions": {
+    "recommendations": [
+      "qstss-robotics.roboskills-studio",
+      "ms-python.python",
+      "ms-iot.vscode-ros",
+      "ms-vscode.cpptools",
+      "github.copilot",
+      "github.copilot-chat"
+    ]
+  }
+}

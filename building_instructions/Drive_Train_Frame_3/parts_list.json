@@ -1,0 +1,152 @@
+{
+  "robot_name": "Drive Train Frame 3 (Right-Angle Bevel Gear)",
+  "source_step": "Drive_Train_Frame_3.stp",
+  "unique_part_types": 16,
+  "total_part_instances": 62,
+  "parts": [
+    {
+      "no": 1,
+      "build_level": "Step 01",
+      "kit_part_number": "STD-CAD",
+      "part_name": "Offset Mount",
+      "proto_name": "Offset Mount",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 2,
+      "build_level": "Step 01",
+      "kit_part_number": "76272",
+      "part_name": "100mm Omni Wheel",
+      "proto_name": "Omni Wheel Assembly",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 4
+    },
+    {
+      "no": 3,
+      "build_level": "Step 01",
+      "kit_part_number": "76016-2",
+      "part_name": "144mm U-Channel",
+      "proto_name": "144",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 4,
+      "build_level": "Step 01",
+      "kit_part_number": "76012",
+      "part_name": "336mm U-Channel",
+      "proto_name": "336",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 2
+    },
+    {
+      "no": 5,
+      "build_level": "Step 02",
+      "kit_part_number": "STD-CAD",
+      "part_name": "M6 x 16mm",
+      "proto_name": "M6 x 16mm",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 6,
+      "build_level": "Step 02",
+      "kit_part_number": "76065-2",
+      "part_name": "96mm \u00d7 40mm Flat Bracket",
+      "proto_name": "96-Flat",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 6
+    },
+    {
+      "no": 7,
+      "build_level": "Step 02",
+      "kit_part_number": "76143-2",
+      "part_name": "End Piece Plate",
+      "proto_name": "End Peice",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 8
+    },
+    {
+      "no": 8,
+      "build_level": "Step 02",
+      "kit_part_number": "76087-2",
+      "part_name": "L Bracket",
+      "proto_name": "LBracket",
+      "qty_in_robot": 2,
+      "qty_in_kit_70211": 8
+    },
+    {
+      "no": 9,
+      "build_level": "Step 03",
+      "kit_part_number": "75001-509",
+      "part_name": "Maverick Planetary Gearbox Motor w/Encoder",
+      "proto_name": "Maverick",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 4
+    },
+    {
+      "no": 10,
+      "build_level": "Step 04",
+      "kit_part_number": "STD-CAD",
+      "part_name": "14OD6ID",
+      "proto_name": "14OD6ID",
+      "qty_in_robot": 8,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 11,
+      "build_level": "Step 04",
+      "kit_part_number": "76305H-24",
+      "part_name": "6mm Hex Shaft Nylon Spacer 1mm",
+      "proto_name": "1mm Shaft spacer",
+      "qty_in_robot": 8,
+      "qty_in_kit_70211": 48
+    },
+    {
+      "no": 12,
+      "build_level": "Step 04",
+      "kit_part_number": "77223H",
+      "part_name": "13T & 26T Hex-Shaft Helical Bevel Gear Set",
+      "proto_name": "13 Tooth Bevel (1.5 Mod)",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 4
+    },
+    {
+      "no": 13,
+      "build_level": "Step 04",
+      "kit_part_number": "77223H",
+      "part_name": "13T & 26T Hex-Shaft Helical Bevel Gear Set",
+      "proto_name": "26 Tooth Bevel (1.5 Mod)",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 4
+    },
+    {
+      "no": 14,
+      "build_level": "Step 04",
+      "kit_part_number": "76160H-6",
+      "part_name": "6mm \u00d7 70mm Hex-Shaft",
+      "proto_name": "70-6MM-D-shaft",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": 6
+    },
+    {
+      "no": 15,
+      "build_level": "Step 04",
+      "kit_part_number": "STD-CAD",
+      "part_name": "Collar",
+      "proto_name": "Collar",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": null
+    },
+    {
+      "no": 16,
+      "build_level": "Step 04",
+      "kit_part_number": "STD-CAD",
+      "part_name": "Shaft Hub",
+      "proto_name": "Shaft Hub",
+      "qty_in_robot": 4,
+      "qty_in_kit_70211": null
+    }
+  ]
+}

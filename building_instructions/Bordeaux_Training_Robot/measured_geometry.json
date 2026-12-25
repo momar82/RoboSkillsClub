@@ -1,0 +1,18 @@
+{
+  "robot_id": "bordeaux_training_robot",
+  "source_step": "Bordeaux_Training_Robot.stp",
+  "bbox_min_mm": [
+    -252.2,
+    -86.8,
+    -309.7
+  ],
+  "bbox_max_mm": [
+    117.5,
+    566.7,
+    258.0
+  ],
+  "span_x_mm": 369.7,
+  "span_y_height_mm": 653.5,
+  "span_z_mm": 567.7,
+  "scene_js_mb": 28.77
+}

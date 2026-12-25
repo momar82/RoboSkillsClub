@@ -1,0 +1,23 @@
+# ==============================================================================
+# RDMS Student Laptop Ubuntu APT Dependencies (Ubuntu 22.04 LTS, x86_64 / amd64)
+# Non-ROS system packages required for dashboard, SSH transfer, discovery, & input
+# ==============================================================================
+python3-venv
+python3-pip
+python3-dev
+build-essential
+git
+rsync
+openssh-client
+avahi-utils
+iproute2
+iputils-ping
+net-tools
+libsecret-1-0
+gnome-keyring
+joystick
+evtest
+curl
+unzip
+zip
+jq

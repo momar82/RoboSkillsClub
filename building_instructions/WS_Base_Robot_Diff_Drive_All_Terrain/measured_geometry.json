@@ -1,0 +1,18 @@
+{
+  "robot_id": "ws_base_robot_diff_all_terrain",
+  "source_step": "WS Base Robot Diff Drive All Terrain.STEP",
+  "bbox_min_mm": [
+    -476.7,
+    -181.2,
+    -340.5
+  ],
+  "bbox_max_mm": [
+    44.7,
+    283.7,
+    52.5
+  ],
+  "span_x_mm": 521.5,
+  "span_y_height_mm": 464.9,
+  "span_z_mm": 393.0,
+  "scene_js_mb": 30.01
+}

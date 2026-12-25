@@ -1,0 +1,13 @@
+# ==============================================================================
+# RDMS Robot Python Dependencies (Ubuntu 22.04 LTS, aarch64 / ARM64, Python 3.10)
+# Installed inside ~/RDMS_Workspace/.venv (--system-site-packages for ROS 2 rclpy)
+#
+# CRITICAL ABI RULE (Discovery Finding #4):
+#   ROS 2 Humble cv_bridge (3.2.1) is compiled against NumPy 1.x.
+#   Pin numpy < 2.0 inside the RDMS robot venv so RDMS vision/bridge nodes do not
+#   crash with NumPy 2.x ABI errors. Do NOT modify system VMX HAL packages.
+# ==============================================================================
+numpy>=1.21.5,<2.0.0
+PyYAML==6.0.2
+psutil==6.1.1
+packaging==24.2

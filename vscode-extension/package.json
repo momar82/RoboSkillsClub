@@ -1,0 +1,244 @@
+{
+  "name": "roboskills-studio",
+  "displayName": "RoboSkills Studio V0.2 — Open-Source AMR Studio (9 Presets + Kit 70211 Compatible)",
+  "description": "All-in-one VS Code Robotics Studio for AMR Platform (Kit 70211 Compatible): 9 Interactive 3D Procedural Robot Building Manuals + Kit 70211 Standard/Custom Hardware Configurator, Robot-First Selector, Student Laptop Setup, Zero-Internet Robot Deployment, Beginner Digital Twin Cockpit, 11-Tab Pro Console, Live ROS 2 Telemetry, E-Stop, and Python Mission SDK.",
+  "version": "0.2.0",
+  "publisher": "qstss-robotics",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization",
+    "Education",
+    "Snippets"
+  ],
+  "keywords": [
+    "robotics",
+    "ros2",
+    "studica",
+    "worldskills",
+    "amr",
+    "mecanum",
+    "building-instructions",
+    "3d",
+    "slam",
+    "vslam"
+  ],
+  "icon": "media/rdms-icon.png",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "roboskills",
+          "title": "RoboSkills Studio",
+          "icon": "media/roboskills-activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "roboskills": [
+        {
+          "id": "roboskills.statusView",
+          "name": "Robot & Live Telemetry"
+        },
+        {
+          "id": "roboskills.actionsView",
+          "name": "Quick Command Center"
+        },
+        {
+          "id": "roboskills.buildView",
+          "name": "3D Building Instructions & Kit"
+        },
+        {
+          "id": "roboskills.configsView",
+          "name": "Robot Configurations (YAML)"
+        },
+        {
+          "id": "roboskills.mapsView",
+          "name": "Missions, Maps & Python SDK"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "roboskills.selectRobot",
+        "title": "RoboSkills: Select Robot Preset or Custom Robot (Kit 70211)...",
+        "icon": "$(circuit-board)"
+      },
+      {
+        "command": "roboskills.openStudio",
+        "title": "RoboSkills: Open Robotics Studio Cockpit",
+        "icon": "$(dashboard)"
+      },
+      {
+        "command": "roboskills.openBuildGuide",
+        "title": "RoboSkills: Open 3D Robot Building Instructions",
+        "icon": "$(book)"
+      },
+      {
+        "command": "roboskills.openBuildStep",
+        "title": "RoboSkills: Jump to Assembly Step...",
+        "icon": "$(list-ordered)"
+      },
+      {
+        "command": "roboskills.openBuildBom",
+        "title": "RoboSkills: Open Robot BOM & Kit 70211 Catalog",
+        "icon": "$(package)"
+      },
+      {
+        "command": "roboskills.setupStudentLaptop",
+        "title": "RoboSkills: Setup Student Laptop (ROS 2 + VS Code + SDK)",
+        "icon": "$(desktop-download)"
+      },
+      {
+        "command": "roboskills.openFreshWizard",
+        "title": "RoboSkills: Robot Clean & Fresh Setup Wizard",
+        "icon": "$(wrench)"
+      },
+      {
+        "command": "roboskills.connectRobot",
+        "title": "RoboSkills: Connect to Studica Robot (SSH)",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "roboskills.discoverRobot",
+        "title": "RoboSkills: Auto-Discover Studica Robots (mDNS / ARP)",
+        "icon": "$(search)"
+      },
+      {
+        "command": "roboskills.openConfigTab",
+        "title": "RoboSkills: Configure Robot Hardware (Drive / Sensors / GPIO)...",
+        "icon": "$(sliders)"
+      },
+      {
+        "command": "roboskills.generateConfigs",
+        "title": "RoboSkills: Validate & Generate ROS 2 Configs",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "roboskills.wakeAllSystems",
+        "title": "RoboSkills: Wake Up All Robot Systems (Safe Standby)",
+        "icon": "$(zap)"
+      },
+      {
+        "command": "roboskills.robotAction",
+        "title": "RoboSkills: Control Robot ROS 2 Stack...",
+        "icon": "$(play-circle)"
+      },
+      {
+        "command": "roboskills.estop",
+        "title": "RoboSkills: EMERGENCY STOP (Software-Interlocked)",
+        "icon": "$(stop-circle)"
+      },
+      {
+        "command": "roboskills.resetEstop",
+        "title": "RoboSkills: Reset E-Stop Latch",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "roboskills.newMissionScript",
+        "title": "RoboSkills: New Python Mission Script",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "roboskills.runCurrentScript",
+        "title": "RoboSkills: Run Active Python Mission Script",
+        "icon": "$(play)"
+      },
+      {
+        "command": "roboskills.startBackend",
+        "title": "RoboSkills: Start Local Studio Backend",
+        "icon": "$(server-process)"
+      },
+      {
+        "command": "roboskills.refreshAll",
+        "title": "RoboSkills: Refresh Telemetry & Views",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "roboskills.refreshAll",
+          "when": "view == roboskills.statusView || view == roboskills.buildView || view == roboskills.configsView || view == roboskills.mapsView",
+          "group": "navigation"
+        },
+        {
+          "command": "roboskills.openStudio",
+          "when": "view == roboskills.statusView",
+          "group": "navigation"
+        },
+        {
+          "command": "roboskills.openBuildGuide",
+          "when": "view == roboskills.buildView",
+          "group": "navigation"
+        },
+        {
+          "command": "roboskills.generateConfigs",
+          "when": "view == roboskills.configsView",
+          "group": "navigation"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "roboskills.runCurrentScript",
+          "when": "editorLangId == python",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "RoboSkills Studio V0.2",
+      "properties": {
+        "roboskills.backendUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8765",
+          "description": "Local RoboSkills Studio FastAPI backend URL."
+        },
+        "roboskills.workspacePath": {
+          "type": "string",
+          "default": "~/RoboSkills_Workspace",
+          "description": "Path to the RoboSkills workspace directory (also auto-detects ~/RDMS_Workspace)."
+        },
+        "roboskills.appPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional explicit path to the RoboSkills_Studio repository root for direct backend launching."
+        },
+        "roboskills.autoStartBackend": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically launch the local RoboSkills backend when opening Studio or 3D Building Instructions."
+        },
+        "roboskills.pollIntervalMs": {
+          "type": "number",
+          "default": 4000,
+          "minimum": 1500,
+          "description": "Telemetry polling interval in milliseconds."
+        }
+      }
+    },
+    "snippets": [
+      {
+        "language": "python",
+        "path": "./snippets/roboskills_python.json"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npx @vscode/vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.5.0"
+  }
+}

@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Instructions — Drive Train Frame 1 (4WD Rectangular Direct-Drive) (RoboSkills 3D)</title>
+<style>
+  :root {
+    --navy: #0B2D5C;
+    --blue: #1565C0;
+    --blue-light: #EBF3FE;
+    --orange: #F97316;
+    --teal: #06B6D4;
+    --emerald: #10B981;
+    --gold: #D97706;
+    --violet: #7C3AED;
+    --crimson: #EF4444;
+    --slate: #1E293B;
+    --muted: #64748B;
+    --border: #DCE4EE;
+    --bg: #F4F7FB;
+    --card: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--slate); line-height: 1.52;
+  }
+
+  /* Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy); color: #fff; padding: 10px 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; box-shadow: 0 2px 10px rgba(11,45,92,0.22);
+  }
+  .brand { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .brand span { color: #60A5FA; font-weight: 600; }
+  .ver-pill { background: linear-gradient(90deg, #F97316, #EF4444); color: #fff; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; font-style: normal; }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-links a {
+    color: #E2E8F0; text-decoration: none; font-size: 12.5px; font-weight: 600;
+    padding: 5px 10px; border-radius: 6px; background: rgba(255,255,255,0.08);
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.2); color: #fff; }
+  .progress-wrap { display: flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 600; }
+  .progress-bar { width: 105px; height: 8px; background: rgba(255,255,255,0.2); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: #34D399; transition: width 0.25s; }
+  .print-btn { background: var(--orange); color: #fff; border: none; border-radius: 6px; padding: 6px 12px; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+  .print-btn:hover { background: #EA580C; }
+
+  .container { max-width: 1380px; margin: 0 auto; padding: 22px 18px 64px; }
+
+  /* Role Color Badges & Dots */
+  .rc-blue, .qty-pill.rc-blue { background: #1D6FE8; color: #fff; }
+  .rc-emerald, .qty-pill.rc-emerald { background: #059669; color: #fff; }
+  .rc-gold, .qty-pill.rc-gold { background: #CA8A04; color: #fff; }
+  .rc-violet, .qty-pill.rc-violet { background: #7C3AED; color: #fff; }
+  .rc-teal, .qty-pill.rc-teal { background: #0891B2; color: #fff; }
+  .rc-orange, .qty-pill.rc-orange { background: #F97316; color: #fff; }
+  .rc-red, .qty-pill.rc-red { background: #DC2626; color: #fff; }
+  .rc-vivid, .qty-pill.rc-vivid { background: linear-gradient(135deg, #1565C0 0%, #059669 100%); color: #fff; }
+  .rc-prevsub { background: #7EA0CA; }
+  .rc-ghost { background: #B8C4D4; border: 1px solid #94A3B8; }
+  .rc-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+  /* Interactive 3D Viewport */
+  .cad3d-frame { margin-bottom: 12px; }
+  .cad3d-box { width: 100%; aspect-ratio: 16 / 10.6; border-radius: 10px 10px 0 0; overflow: hidden; border: 1px solid var(--border); position: relative; }
+  .cad3d-box.hero-3d-box { aspect-ratio: 16 / 11; border: none; border-radius: 0; height: 100%; min-height: 390px; }
+  .cad3d-box.exploded-3d-box { aspect-ratio: 16 / 12.2; border-radius: 10px; }
+  .cad3d-host { width: 100%; height: 100%; }
+  .cad3d-stage {
+    position: relative; width: 100%; height: 100%;
+    background: linear-gradient(180deg, #F4F8FD 0%, #E3ECF6 100%);
+    cursor: grab; user-select: none; touch-action: none; overflow: hidden;
+  }
+  .cad3d-stage.grabbing { cursor: grabbing; }
+  .cad3d-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; transition: opacity 0.2s; }
+  .cad3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.2s; }
+  .cad3d-stage.is-live .cad3d-canvas { opacity: 1; }
+  .cad3d-stage.is-live .cad3d-poster { opacity: 0; }
+
+  .cad3d-badge {
+    position: absolute; top: 10px; left: 10px; z-index: 4;
+    background: rgba(11, 45, 92, 0.85); color: #F8FAFC; backdrop-filter: blur(6px);
+    font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 99px;
+    display: flex; align-items: center; gap: 6px; pointer-events: none;
+  }
+  .cad3d-dot { width: 8px; height: 8px; border-radius: 50%; background: #34D399; box-shadow: 0 0 6px #34D399; }
+
+  .cad3d-play-pill {
+    position: absolute; top: 10px; right: 10px; z-index: 5;
+    background: linear-gradient(135deg, #F97316, #EA580C); color: #fff; border: none;
+    border-radius: 99px; padding: 6px 13px; font-size: 12px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 3px 12px rgba(249,115,22,0.42); transition: transform 0.14s, background 0.14s;
+  }
+  .cad3d-play-pill:hover { transform: scale(1.04); }
+  .cad3d-play-pill.playing { background: linear-gradient(135deg, #059669, #047857); box-shadow: 0 3px 12px rgba(5,150,105,0.42); }
+
+  .cad3d-toolbar {
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 5;
+    display: flex; align-items: center; gap: 3px; flex-wrap: nowrap;
+    background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(8px);
+    padding: 4px 7px; border-radius: 99px;
+    box-shadow: 0 4px 16px rgba(15,23,42,0.28); max-width: calc(100% - 12px); overflow-x: auto;
+  }
+  .cad3d-btn {
+    background: rgba(255,255,255,0.12); color: #F1F5F9; border: none;
+    border-radius: 99px; padding: 4px 7.5px; font-size: 11px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; transition: background 0.15s;
+  }
+  .cad3d-btn:hover { background: rgba(255,255,255,0.26); color: #fff; }
+  .cad3d-btn.active { background: var(--orange); color: #fff; }
+  .cad3d-btn.cad3d-btn-accent { background: #2563EB; color: #fff; }
+  .cad3d-btn.cad3d-btn-accent:hover { background: #1D4ED8; }
+  .cad3d-sep { width: 1px; height: 15px; background: rgba(255,255,255,0.22); margin: 0 2px; flex-shrink: 0; }
+  .cad3d-slider-wrap { display: flex; align-items: center; gap: 6px; color: #E2E8F0; font-size: 11px; font-weight: 700; padding: 0 4px; }
+  .cad3d-slider-wrap input[type=range] { width: 76px; accent-color: var(--orange); cursor: pointer; }
+  .print-only-img { display: none; width: 100%; border-radius: 10px; border: 1px solid var(--border); }
+
+  /* Animation Control Deck right under each Step 3D Viewport */
+  .anim-deck {
+    background: #F1F5F9; border: 1px solid var(--border); border-top: none;
+    border-radius: 0 0 10px 10px; padding: 10px 12px;
+  }
+  .anim-deck-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .anim-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+  .anim-ctrl-btn {
+    background: #fff; color: var(--navy); border: 1px solid #CBD5E1; border-radius: 7px;
+    padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.14s;
+  }
+  .anim-ctrl-btn:hover { background: #E2E8F0; }
+  .anim-ctrl-btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .anim-ctrl-btn.primary:hover { background: #1D4ED8; }
+  .anim-ctrl-btn.primary.playing { background: #059669; border-color: #059669; }
+  .scrub-wrap { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #334155; font-weight: 600; }
+  .anim-scrub { width: 120px; accent-color: var(--orange); cursor: pointer; }
+  .sub-pills-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sub-pill {
+    background: #fff; color: #334155; border: 1px solid #CBD5E1; border-radius: 99px;
+    padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.14s;
+  }
+  .sub-pill:hover { border-color: var(--blue); color: var(--blue); }
+  .sub-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* Modal Anim Bar inside Fullscreen 3D */
+  .cad3d-modal-animbar {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 6;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+    padding: 6px 10px; border-radius: 10px; box-shadow: 0 4px 16px rgba(15,23,42,0.22); max-width: calc(100% - 24px);
+  }
+
+  /* Hero Card */
+  .hero-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; box-shadow: 0 4px 20px rgba(15,23,42,0.06); margin-bottom: 26px;
+  }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0; align-items: stretch; }
+  .hero-grid > div { min-width: 0; }
+  .hero-info { padding: 24px 26px; display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--border); }
+  .kit-pill { display: inline-block; background: var(--blue-light); color: var(--blue); font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 99px; margin-bottom: 10px; width: fit-content; }
+  .hero-info h1 { margin: 0 0 8px; font-size: 26px; color: var(--navy); line-height: 1.2; }
+  .hero-info p.lead { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 14px; }
+  .spec-item { background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; }
+  .spec-item .lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; }
+  .spec-item .val { font-size: 14px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+  .legend-bar {
+    background: #F8FAFC; border-top: 1px solid var(--border); padding: 11px 20px;
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 12px; font-weight: 700; color: #334155;
+  }
+  .legend-chip { display: inline-flex; align-items: center; gap: 5px; }
+
+  /* Sections */
+  .section-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px 26px; margin-bottom: 26px; box-shadow: 0 2px 12px rgba(15,23,42,0.04);
+  }
+  .section-card h2 { margin: 0 0 6px; font-size: 21px; color: var(--navy); }
+  .section-card .sec-sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+  .arch-grid { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); gap: 22px; align-items: center; }
+  .level-cards { display: flex; flex-direction: column; gap: 11px; }
+  .lvl-card { border-left: 4px solid var(--blue); background: #F8FAFC; padding: 11px 15px; border-radius: 0 8px 8px 0; }
+  .lvl-card.l0 { border-color: #1D4ED8; }
+  .lvl-card.l1 { border-color: #0284C7; }
+  .lvl-card.l2 { border-color: #0D9488; }
+  .lvl-card.l3 { border-color: #D97706; }
+  .lvl-card h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--navy); }
+  .lvl-card p { margin: 0; font-size: 13px; color: #475569; }
+
+  .tools-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 9px; margin-top: 6px; }
+  .tool-chip { background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; font-size: 12.5px; }
+  .tool-chip code { background: var(--blue-light); color: var(--blue); padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 11.5px; }
+
+  /* Part Thumbnails */
+  .part-thumb-btn {
+    padding: 2px; border: 1px solid var(--border); border-radius: 7px;
+    background: linear-gradient(180deg, #F8FBFF 0%, #EBF1F8 100%);
+    cursor: zoom-in; display: flex; align-items: center; justify-content: center;
+    width: 68px; height: 50px; overflow: hidden; transition: transform 0.14s, border-color 0.14s;
+  }
+  .part-thumb-btn:hover { transform: scale(1.06); border-color: var(--blue); box-shadow: 0 3px 10px rgba(21,101,192,0.22); }
+  .part-thumb-btn img { width: 100%; height: 100%; object-fit: contain; }
+  .part-name-link { background: none; border: none; padding: 0; text-align: left; font: inherit; font-weight: 700; color: var(--navy); cursor: pointer; }
+  .part-name-link:hover { color: var(--blue); text-decoration: underline; }
+
+  .bom-group { margin-bottom: 16px; }
+  .bom-group h4 { margin: 0 0 7px; padding: 6px 12px; background: var(--blue-light); color: var(--navy); border-radius: 6px; font-size: 13.5px; }
+  .bom-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .bom-table th { text-align: left; padding: 7px 10px; border-bottom: 2px solid var(--border); color: var(--muted); font-size: 11.5px; text-transform: uppercase; }
+  .bom-table td { padding: 6px 10px; border-bottom: 1px solid #EEF2F7; vertical-align: middle; }
+  .bom-table tr:hover { background: #FAFCFF; }
+  .file-code { font-size: 11px; color: #475569; background: #F1F5F9; padding: 2px 6px; border-radius: 4px; word-break: break-all; }
+  .qty-pill { display: inline-block; background: var(--navy); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 99px; min-width: 38px; text-align: center; }
+
+  /* Phase & Step Cards */
+  .phase-banner {
+    margin: 32px 0 14px; padding: 12px 20px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 100%);
+    color: #fff; border-radius: 10px; font-size: 16.5px; font-weight: 800;
+    box-shadow: 0 3px 12px rgba(21,101,192,0.18);
+  }
+  .step-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px 22px; margin-bottom: 24px; box-shadow: 0 3px 14px rgba(15,23,42,0.05);
+    break-inside: avoid;
+  }
+  .step-card.is-done { border-color: #86EFAC; background: #F7FEF9; }
+  .step-header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
+    border-bottom: 1px solid var(--border); padding-bottom: 13px; margin-bottom: 16px;
+  }
+  .step-title-wrap { display: flex; align-items: flex-start; gap: 13px; }
+  .step-badge { background: var(--navy); color: #fff; font-weight: 800; font-size: 13px; padding: 7px 12px; border-radius: 8px; white-space: nowrap; }
+  .step-header h3 { margin: 0 0 3px; font-size: 19.5px; color: var(--navy); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .subcount-tag { background: #FEF3C7; color: #92400E; font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 99px; }
+  .step-sub { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .done-toggle {
+    display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700;
+    color: #334155; background: #F1F5F9; padding: 6px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+  }
+
+  .step-grid { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .step-grid > div { min-width: 0; }
+
+  /* Sub-Step Cards in Right Column */
+  .substeps-heading h4 { margin: 0 0 10px; font-size: 14.5px; color: var(--navy); }
+  .substeps-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .substep-card {
+    background: #F8FAFC; border: 2px solid var(--border); border-radius: 10px;
+    padding: 11px 13px; cursor: pointer; transition: all 0.16s;
+  }
+  .substep-card:hover { border-color: #93C5FD; background: #F0F7FF; }
+  .substep-card.active { border-color: var(--orange); background: #FFFBF5; box-shadow: 0 3px 12px rgba(249,115,22,0.14); }
+  .substep-head { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .substep-num {
+    background: var(--navy); color: #fff; font-size: 11.5px; font-weight: 800;
+    padding: 2px 8px; border-radius: 6px; flex-shrink: 0;
+  }
+  .substep-card.active .substep-num { background: var(--orange); }
+  .substep-title { font-weight: 800; font-size: 14px; color: var(--navy); flex: 1; }
+  .substep-pcs { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .substep-play-mini {
+    background: var(--blue-light); color: var(--blue); border: none; border-radius: 6px;
+    width: 26px; height: 26px; font-size: 11px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+  }
+  .substep-play-mini:hover { background: var(--orange); color: #fff; }
+  .substep-desc { margin: 0 0 8px; font-size: 13px; color: #334155; }
+  .substep-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sub-part-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #fff; border: 1px solid #CBD5E1; border-radius: 7px;
+    padding: 3px 7px 3px 4px; font-size: 11.5px; color: #1E293B; cursor: pointer; transition: all 0.13s;
+  }
+  .sub-part-chip:hover { border-color: var(--blue); background: #EFF6FF; transform: translateY(-1px); }
+  .sub-part-chip img { width: 28px; height: 22px; object-fit: contain; border-radius: 3px; background: #F1F5F9; }
+
+  /* Parts Table */
+  .parts-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .parts-box-head {
+    background: #F1F5F9; padding: 8px 13px; font-weight: 800; font-size: 13px; color: var(--navy);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .parts-count { font-size: 12px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .step-parts-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .step-part-row { cursor: pointer; transition: background 0.14s; }
+  .step-part-row:hover { background: #EFF6FF; }
+  .step-parts-table td { padding: 5px 8px; border-top: 1px solid #EEF2F7; vertical-align: middle; }
+  .part-thumb-cell {
+    position: relative; width: 62px; height: 46px; border-radius: 6px; overflow: hidden;
+    border: 1px solid var(--border); background: linear-gradient(180deg, #F8FBFF 0%, #E9F0F8 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .part-thumb-cell img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.15s; }
+  .step-part-row:hover .part-thumb-cell img { transform: scale(1.08); }
+  .thumb-zoom-ic { position: absolute; right: 2px; bottom: 1px; font-size: 10px; opacity: 0; background: rgba(255,255,255,0.88); border-radius: 4px; padding: 0 2px; }
+  .step-part-row:hover .thumb-zoom-ic { opacity: 1; }
+  .part-title-cell { font-weight: 600; color: var(--slate); }
+  .step-part-row:hover .part-title-cell { color: var(--blue); }
+
+  .detail-figure { margin: 14px 0 0; }
+  .detail-figure img { width: 100%; height: auto; border-radius: 10px; border: 2px solid var(--blue); cursor: zoom-in; display: block; }
+  .detail-figure figcaption { font-size: 12px; color: var(--navy); font-weight: 600; margin-top: 6px; text-align: center; }
+
+  .tip-box {
+    background: #FFFBEB; border: 1px solid #FDE68A; border-left: 4px solid var(--orange);
+    border-radius: 8px; padding: 10px 13px; font-size: 12.5px; color: #78350F; margin-top: 10px;
+  }
+  .tip-box code { background: rgba(0,0,0,0.06); padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+
+  .checklist { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .checklist li { background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: 10px 13px; font-size: 13px; display: flex; gap: 9px; align-items: flex-start; }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(15, 23, 42, 0.86); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-panel {
+    background: #fff; border-radius: 16px; width: min(980px, 94vw); max-height: 92vh;
+    display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+  }
+  .modal-panel.wide { width: min(1260px, 96vw); height: min(840px, 92vh); }
+  .modal-head { background: var(--navy); color: #fff; padding: 13px 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+  .modal-head h3 { margin: 0; font-size: 17.5px; }
+  .modal-meta { font-size: 12.5px; color: #CBD5E1; margin-top: 2px; }
+  .modal-meta code { background: rgba(255,255,255,0.16); padding: 1px 6px; border-radius: 4px; color: #fff; }
+  .modal-tabs { display: flex; gap: 6px; align-items: center; }
+  .modal-tab-btn { background: rgba(255,255,255,0.14); color: #E2E8F0; border: none; border-radius: 8px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .modal-tab-btn.active { background: var(--orange); color: #fff; }
+  .modal-close { background: rgba(255,255,255,0.15); color: #fff; border: none; border-radius: 8px; width: 34px; height: 34px; font-size: 20px; cursor: pointer; line-height: 1; }
+  .modal-close:hover { background: rgba(255,255,255,0.3); }
+  .modal-body {
+    position: relative; flex: 1; height: 540px; min-height: 480px;
+    background: linear-gradient(180deg, #F5F8FD 0%, #E5EDF7 100%);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .modal-panel.wide .modal-body { height: calc(100% - 62px); }
+  .modal-body img.part-large-img { max-width: 96%; max-height: 520px; object-fit: contain; }
+  .modal-3d-wrap { width: 100%; height: 540px; position: relative; }
+  .modal-panel.wide .modal-3d-wrap { width: 100%; height: 100%; }
+  .modal-foot { background: #F8FAFC; border-top: 1px solid var(--border); padding: 10px 20px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(15,23,42,0.9);
+    align-items: center; justify-content: center; flex-direction: column; padding: 24px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 84vh; border-radius: 10px; }
+  .lightbox p { color: #E2E8F0; font-size: 14px; margin-top: 12px; max-width: 900px; text-align: center; }
+
+  @media (max-width: 1080px) {
+    .hero-grid, .arch-grid, .step-grid, .checklist { grid-template-columns: 1fr; }
+    .hero-info { border-left: none; border-top: 1px solid var(--border); }
+  }
+  @media print {
+    .topbar, .done-toggle, .print-btn, .cad3d-box, .anim-deck, .modal-backdrop, .lightbox { display: none !important; }
+    .print-only-img { display: block !important; }
+    body { background: #fff; }
+    .container { padding: 0; max-width: 100%; }
+    .step-card { page-break-after: always; box-shadow: none; border: 1px solid #cbd5e1; }
+  }
+</style>
+<style>
+  .phase-banner { margin: 28px 0 14px; padding: 12px 18px; background: linear-gradient(90deg, #0B2D5C, #1565C0); color: #fff; border-radius: 10px; }
+  .phase-banner h2 { margin: 0; font-size: 17px; }
+  .hero-panel { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 22px; box-shadow: 0 6px 20px rgba(11,45,92,0.06); }
+  .hero-info { padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .hero-info h1 { margin: 0; font-size: 24px; color: var(--navy); }
+  .hero-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .hero-kpi { background: var(--blue-light); border-radius: 8px; padding: 10px; text-align: center; }
+  .hero-kpi strong { display: block; font-size: 18px; color: var(--navy); }
+  .hero-kpi span { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .step-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
+  .step-card.is-done { border-color: #10B981; background: #F0FDF4; }
+  .step-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .step-head-left { display: flex; align-items: center; gap: 12px; }
+  .step-num { background: var(--navy); color: #fff; font-weight: 800; font-size: 12px; padding: 5px 10px; border-radius: 8px; }
+  .step-head h3 { margin: 0; font-size: 17px; color: var(--navy); }
+  .step-meta { font-size: 12px; color: var(--muted); }
+  .done-toggle { font-size: 12.5px; font-weight: 700; color: var(--emerald); cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .step-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+  .substep-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #0F172A; color: #fff; padding: 8px 10px; border-radius: 0 0 10px 10px; }
+  .anim-play-btn { background: #F97316; color: #fff; border: none; border-radius: 6px; padding: 5px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .anim-play-btn.playing { background: #059669; }
+  .subpills-wrap { display: flex; gap: 4px; flex-wrap: wrap; }
+  .sub-pill { background: #1E293B; color: #CBD5E1; border: 1px solid #334155; border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .sub-pill.active { background: #2563EB; color: #fff; border-color: #60A5FA; }
+  .scrub-wrap { display: flex; align-items: center; gap: 5px; font-size: 11px; margin-left: auto; }
+  .fs-btn { background: #1E293B; color: #F8FAFC; border: 1px solid #475569; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .substep-list { display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow-y: auto; }
+  .substep-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #F8FAFC; cursor: pointer; transition: border-color 0.15s; }
+  .substep-card.active { border-color: #2563EB; background: #EFF6FF; }
+  .substep-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .substep-num { background: #2563EB; color: #fff; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 99px; }
+  .substep-title { font-weight: 700; font-size: 13px; flex: 1; }
+  .substep-pcs { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .substep-play-mini { background: #F97316; color: #fff; border: none; border-radius: 99px; width: 24px; height: 24px; cursor: pointer; font-size: 11px; }
+  .substep-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sub-part-chip { display: inline-flex; align-items: center; gap: 5px; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 4px 8px; font-size: 11.5px; cursor: pointer; }
+  .sub-part-chip img { width: 24px; height: 24px; object-fit: contain; }
+  .section-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 20px; }
+  .bom-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .bom-table th, .bom-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  .bom-table th { background: #F1F5F9; color: var(--navy); font-weight: 700; }
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.72); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+  .modal-backdrop.open { display: flex; }
+  .modal-panel { background: #fff; border-radius: 14px; max-width: 720px; width: 100%; overflow: hidden; }
+  .modal-panel.wide { max-width: 1100px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: var(--navy); color: #fff; }
+  .modal-head h3 { margin: 0; font-size: 16px; }
+  .modal-meta { font-size: 12px; color: #93C5FD; }
+  .modal-tabs { display: flex; gap: 6px; align-items: center; }
+  .modal-tab-btn { background: rgba(255,255,255,0.14); color: #fff; border: none; border-radius: 6px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
+  .modal-tab-btn.active { background: #F97316; }
+  .modal-close { background: transparent; color: #fff; border: none; font-size: 24px; cursor: pointer; margin-left: 6px; }
+  .modal-body { padding: 16px; display: flex; justify-content: center; align-items: center; min-height: 360px; }
+  .part-large-img { max-width: 100%; max-height: 360px; object-fit: contain; }
+  .modal-3d-wrap { width: 100%; height: 480px; }
+  .modal-foot { padding: 10px 18px; background: #F8FAFC; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  @media (max-width: 920px) { .hero-panel, .step-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div style="background:#0f172a;color:#cbd5e1;border-bottom:1px solid #334155;padding:8px 18px;font-size:12px;text-align:center;">
+  <strong style="color:#38bdf8;">Independent Open-Source Educational Project:</strong>
+  RoboSkills Studio is <strong>not</strong> affiliated with, endorsed by, or sponsored by Studica® or WorldSkills®.
+  All 3D views &amp; images are <strong>100% original procedural schematics</strong> (zero third-party CAD meshes redistributed; use <code>tools/import_local_step.py</code> for private local STEP files).
+</div>
+<header class="topbar">
+  <div class="brand">🤖 RoboSkills 3D Manual <span>• Drive Train Frame 1 (4WD Rectangular Direct-Drive)</span> <i class="ver-pill">V2.0 CAD</i></div>
+  <nav class="nav-links">
+    <a href="#overview">Overview</a>
+    <a href="#exploded">Exploded 3D</a>
+    <a href="#phase-1">Phase 1</a>
+<a href="#phase-2">Phase 2</a>
+    <a href="#bom">BOM (8)</a>
+  </nav>
+  <div class="progress-wrap">
+    <span id="prog-text">0 / 3 Steps</span>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    <button type="button" class="print-btn" onclick="window.print()">Print</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero-panel" id="overview">
+    <div class="cad3d-box hero-3d-box">
+      <div data-cad3d='{&quot;mode&quot;: &quot;hero&quot;, &quot;posterSrc&quot;: &quot;images/hero_overview.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.44, &quot;initZoom&quot;: 1.06, &quot;multiColor&quot;: false, &quot;showEdges&quot;: true}'></div>
+    </div>
+    <div class="hero-info">
+      <span style="display:inline-block;width:fit-content;background:#DBEAFE;color:#1E40AF;font-weight:800;font-size:11px;padding:3px 10px;border-radius:99px;">ORIGINAL PROCEDURAL 3D SCHEMATIC • KIT 70211 COMPATIBLE</span>
+      <h1>Drive Train Frame 1 (4WD Rectangular Direct-Drive)</h1>
+      <p style="margin:0;color:var(--muted);font-size:14px;">Studica Modular 4WD Rectangular U-Channel Chassis with 4× Maverick Motors</p>
+      <div class="hero-kpis">
+        <div class="hero-kpi"><strong>3</strong><span>Main Steps</span></div>
+        <div class="hero-kpi"><strong>3</strong><span>3D Sub-Steps</span></div>
+        <div class="hero-kpi"><strong>8</strong><span>Part Types</span></div>
+        <div class="hero-kpi"><strong>28</strong><span>Total Pieces</span></div>
+      </div>
+      <p style="margin:0;font-size:12.5px;color:var(--muted);">Drag any 3D viewport to orbit 360°, scroll to zoom, toggle <strong>Edges</strong> for SolidWorks CAD crease lines, or press <strong>▶ Animate Step</strong> to watch parts slide into place.</p>
+    </div>
+  </section>
+
+  <section class="section-card" id="exploded">
+    <h2 style="margin-top:0;color:var(--navy);">Interactive 3D Exploded Architecture</h2>
+    <div class="cad3d-box exploded-3d-box">
+      <div data-cad3d='{&quot;mode&quot;: &quot;exploded&quot;, &quot;posterSrc&quot;: &quot;images/architecture_exploded.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.48, &quot;initZoom&quot;: 0.92, &quot;explodePct&quot;: 65, &quot;multiColor&quot;: false, &quot;showEdges&quot;: true}'></div>
+    </div>
+  </section>
+
+  <div class="phase-banner" id="phase-1"><h2>Phase 1: Structural U-Channel Chassis</h2></div>
+<section class="step-card" id="step-1">
+  <div class="step-head">
+    <div class="step-head-left">
+      <span class="step-num">STEP 01</span>
+      <div>
+        <h3>Assemble Main U-Channels &amp; Structural Brackets</h3>
+        <div class="step-meta">1 Animated 3D Sub-Step(s) • 16 Pieces Added</div>
+      </div>
+    </div>
+    <label class="done-toggle"><input type="checkbox" class="step-check" data-step="1"> Mark Step Done</label>
+  </div>
+  <div class="step-grid">
+    <div class="step-left">
+      <div class="cad3d-frame">
+        <div class="cad3d-box">
+          <div id="cadbox-1" data-cad3d='{&quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 1, &quot;subCount&quot;: 1, &quot;subLabels&quot;: [&quot;Sub-Step 1.1&quot;], &quot;posterSrc&quot;: &quot;images/step_01.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true}'></div>
+        </div>
+        <div class="substep-bar">
+          <button type="button" class="anim-play-btn" id="playbtn-1" onclick="togglePlayStep(1)">▶ Play All (1 Sub-Steps)</button>
+          <div class="subpills-wrap" id="subpills-1"><button type="button" class="sub-pill active" data-sub="1" onclick="triggerSubStep(1, 1)">1.1</button></div>
+          <div class="scrub-wrap">
+            <input type="range" id="scrub-1" min="0" max="100" value="100" oninput="scrubStep(1, this.value)">
+            <span id="scrubpct-1">100%</span>
+          </div>
+          <button type="button" class="fs-btn" onclick='openFullscreen3D({&quot;title&quot;: &quot;Step 01: Assemble Main U-Channels &amp; Structural Brackets&quot;, &quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 1, &quot;subCount&quot;: 1, &quot;subLabels&quot;: [&quot;Sub-Step 1.1&quot;], &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true})'>⛶ Fullscreen 3D</button>
+        </div>
+      </div>
+    </div>
+    <div class="step-right">
+      <div class="substep-list"><div class="substep-card active" id="subcard-1-1" onclick="triggerSubStep(1, 1)"><div class="substep-head"><span class="substep-num">1.1</span><span class="substep-title">Install 5 Part Type(s)</span><span class="substep-pcs">16 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(1, 1)" title="Animate 1.1">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;48&quot;, &quot;name&quot;: &quot;48&quot;, &quot;sku&quot;: &quot;STD-CAD&quot;, &quot;img&quot;: &quot;images/parts/48.png&quot;, &quot;qtyText&quot;: &quot;4\u00d7 in Step 1.1 (4\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;Drive_Train_Frame_1.stp&quot;})'><img src="images/parts/48.png" alt="48" loading="lazy"><span class="rc-dot rc-blue"></span><strong>4×</strong><span>48</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Offset Mount&quot;, &quot;name&quot;: &quot;Offset Mount&quot;, &quot;sku&quot;: &quot;STD-CAD&quot;, &quot;img&quot;: &quot;images/parts/offset_mount.png&quot;, &quot;qtyText&quot;: &quot;4\u00d7 in Step 1.1 (4\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;Drive_Train_Frame_1.stp&quot;})'><img src="images/parts/offset_mount.png" alt="Offset Mount" loading="lazy"><span class="rc-dot rc-blue"></span><strong>4×</strong><span>Offset Mount</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Omni Wheel Assembly&quot;, &quot;name&quot;: &quot;100mm Omni Wheel&quot;, &quot;sku&quot;: &quot;76272&quot;, &quot;img&quot;: &quot;images/parts/omni_wheel_assembly.png&quot;, &quot;qtyText&quot;: &quot;4\u00d7 in Step 1.1 (4\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;Drive_Train_Frame_1.stp&quot;})'><img src="images/parts/omni_wheel_assembly.png" alt="Omni Wheel Assembly" loading="lazy"><span class="rc-dot rc-blue"></span><strong>4×</strong><span>100mm Omni Wheel</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;144&quot;, &quot;name&quot;: &quot;144mm U-Channel&quot;, &quot;sku&quot;: &quot;76016-2&quot;, &quot;img&quot;: &quot;images/parts/144.png&quot;, &quot;qtyText&quot;: &quot;2\u00d7 in Step 1.1 (2\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;Drive_Train_Frame_1.stp&quot;})'><img src="images/parts/144.png" alt="144" loading="lazy"><span class="rc-dot rc-blue"></span><strong>2×</strong><span>144mm U-Channel</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;336&quot;, &quot;name&quot;: &quot;336mm U-Channel&quot;, &quot;sku&quot;: &quot;76012&quot;, &quot;img&quot;: &quot;images/parts/336.png&quot;, &quot;qtyText&quot;: &quot;2\u00d7 in Step 1.1 (2\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;Drive_Train_Frame_1.stp&quot;})'><img src="images/parts/336.png" alt="336" loading="lazy"><span class="rc-dot rc-blue"></span><strong>2×</strong><span>336mm U-Channel</span></button></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="step-card" id="step-2">
+  <div class="step-head">
+    <div class="step-head-left">
+      <span class="step-num">STEP 02</span>
+      <div>
+        <h3>Attach End Pieces, L-Brackets &amp; Chassis Fasteners</h3>
+        <div class="step-meta">1 Animated 3D Sub-Step(s) • 8 Pieces Added</div>
+      </div>
+    </div>
+    <label class="done-toggle"><input type="checkbox" class="step-check" data-step="2"> Mark Step Done</label>
+  </div>
+  <div class="step-grid">
+    <div class="step-left">
+      <div class="cad3d-frame">
+        <div class="cad3d-box">
+          <div id="cadbox-2" data-cad3d='{&quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 2, &quot;subCount&quot;: 1, &quot;subLabels&quot;: [&quot;Sub-Step 2.1&quot;], &quot;posterSrc&quot;: &quot;images/step_02.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true}'></div>
+        </div>
+        <div class="substep-bar">
+          <button type="button" class="anim-play-btn" id="playbtn-2" onclick="togglePlayStep(2)">▶ Play All (1 Sub-Steps)</button>
+          <div class="subpills-wrap" id="subpills-2"><button type="button" class="sub-pill active" data-sub="1" onclick="triggerSubStep(2, 1)">2.1</button></div>
+          <div class="scrub-wrap">
+            <input type="range" id="scrub-2" min="0" max="100" value="100" oninput="scrubStep(2, this.value)">
+            <span id="scrubpct-2">100%</span>
+          </div>
+          <button type="button" class="fs-btn" onclick='openFullscreen3D({&quot;title&quot;: &quot;Step 02: Attach End Pieces, L-Brackets &amp; Chassis Fasteners&quot;, &quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 2, &quot;subCount&quot;: 1, &quot;subLabels&quot;: [&quot;Sub-Step 2.1&quot;], &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true})'>⛶ Fullscreen 3D</button>
+        </div>
+      </div>
+    </div>
+    <div class="step-right">
+      <div class="substep-list"><div class="substep-card active" id="subcard-2-1" onclick="triggerSubStep(2, 1)"><div class="substep-head"><span class="substep-num">2.1</span><span class="substep-title">Install 2 Part Type(s)</span><span class="substep-pcs">8 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(2, 1)" title="Animate 2.1">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;End Peice&quot;, &quot;name&quot;: &quot;End Piece Plate&quot;, &quot;sku&quot;: &quot;76143-2&quot;, &quot;img&quot;: &quot;images/parts/end_peice.png&quot;, &quot;qtyText&quot;: &quot;4\u00d7 in Step 2.1 (4\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;Drive_Train_Frame_1.stp&quot;})'><img src="images/parts/end_peice.png" alt="End Peice" loading="lazy"><span class="rc-dot rc-blue"></span><strong>4×</strong><span>End Piece Plate</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;M6 x 16mm&quot;, &quot;name&quot;: &quot;M6 x 16mm&quot;, &quot;sku&quot;: &quot;STD-CAD&quot;, &quot;img&quot;: &quot;images/parts/m6_x_16mm.png&quot;, &quot;qtyText&quot;: &quot;4\u00d7 in Step 2.1 (4\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;Drive_Train_Frame_1.stp&quot;})'><img src="images/parts/m6_x_16mm.png" alt="M6 x 16mm" loading="lazy"><span class="rc-dot rc-blue"></span><strong>4×</strong><span>M6 x 16mm</span></button></div></div></div>
+    </div>
+  </div>
+</section><div class="phase-banner" id="phase-2"><h2>Phase 2: Motor &amp; Drivetrain Sub-Assemblies</h2></div>
+<section class="step-card" id="step-3">
+  <div class="step-head">
+    <div class="step-head-left">
+      <span class="step-num">STEP 03</span>
+      <div>
+        <h3>Install Motor Mounts, Gearbox &amp; Maverick DC Motors</h3>
+        <div class="step-meta">1 Animated 3D Sub-Step(s) • 4 Pieces Added</div>
+      </div>
+    </div>
+    <label class="done-toggle"><input type="checkbox" class="step-check" data-step="3"> Mark Step Done</label>
+  </div>
+  <div class="step-grid">
+    <div class="step-left">
+      <div class="cad3d-frame">
+        <div class="cad3d-box">
+          <div id="cadbox-3" data-cad3d='{&quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 3, &quot;subCount&quot;: 1, &quot;subLabels&quot;: [&quot;Sub-Step 3.1&quot;], &quot;posterSrc&quot;: &quot;images/step_03.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true}'></div>
+        </div>
+        <div class="substep-bar">
+          <button type="button" class="anim-play-btn" id="playbtn-3" onclick="togglePlayStep(3)">▶ Play All (1 Sub-Steps)</button>
+          <div class="subpills-wrap" id="subpills-3"><button type="button" class="sub-pill active" data-sub="1" onclick="triggerSubStep(3, 1)">3.1</button></div>
+          <div class="scrub-wrap">
+            <input type="range" id="scrub-3" min="0" max="100" value="100" oninput="scrubStep(3, this.value)">
+            <span id="scrubpct-3">100%</span>
+          </div>
+          <button type="button" class="fs-btn" onclick='openFullscreen3D({&quot;title&quot;: &quot;Step 03: Install Motor Mounts, Gearbox &amp; Maverick DC Motors&quot;, &quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 3, &quot;subCount&quot;: 1, &quot;subLabels&quot;: [&quot;Sub-Step 3.1&quot;], &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true})'>⛶ Fullscreen 3D</button>
+        </div>
+      </div>
+    </div>
+    <div class="step-right">
+      <div class="substep-list"><div class="substep-card active" id="subcard-3-1" onclick="triggerSubStep(3, 1)"><div class="substep-head"><span class="substep-num">3.1</span><span class="substep-title">Install 1 Part Type(s)</span><span class="substep-pcs">4 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(3, 1)" title="Animate 3.1">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Maverick&quot;, &quot;name&quot;: &quot;Maverick Planetary Gearbox Motor w/Encoder&quot;, &quot;sku&quot;: &quot;75001-509&quot;, &quot;img&quot;: &quot;images/parts/maverick.png&quot;, &quot;qtyText&quot;: &quot;4\u00d7 in Step 3.1 (4\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;Drive_Train_Frame_1.stp&quot;})'><img src="images/parts/maverick.png" alt="Maverick" loading="lazy"><span class="rc-dot rc-blue"></span><strong>4×</strong><span>Maverick Planetary Gearbox Motor w/Encoder</span></button></div></div></div>
+    </div>
+  </div>
+</section>
+
+  <section class="section-card" id="bom">
+    <h2 style="margin-top:0;color:var(--navy);">Complete Bill of Materials — 8 Part Types (28 Pieces)</h2>
+    <table class="bom-table">
+      <thead><tr><th>✓</th><th>Preview</th><th>Kit 70211 SKU</th><th>Part Name</th><th>Build Step</th><th>Qty Robot</th><th>Qty Kit 70211</th></tr></thead>
+      <tbody><tr><td><input type="checkbox" class="bom-check" data-id="bom-1"></td><td><img src="images/parts/48.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>STD-CAD</code></td><td><strong>48</strong><br><small style="color:#64748b">48</small></td><td>Step 01</td><td><strong>4×</strong></td><td>—</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-2"></td><td><img src="images/parts/offset_mount.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>STD-CAD</code></td><td><strong>Offset Mount</strong><br><small style="color:#64748b">Offset Mount</small></td><td>Step 01</td><td><strong>4×</strong></td><td>—</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-3"></td><td><img src="images/parts/omni_wheel_assembly.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76272</code></td><td><strong>100mm Omni Wheel</strong><br><small style="color:#64748b">Omni Wheel Assembly</small></td><td>Step 01</td><td><strong>4×</strong></td><td>4</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-4"></td><td><img src="images/parts/144.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76016-2</code></td><td><strong>144mm U-Channel</strong><br><small style="color:#64748b">144</small></td><td>Step 01</td><td><strong>2×</strong></td><td>2</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-5"></td><td><img src="images/parts/336.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76012</code></td><td><strong>336mm U-Channel</strong><br><small style="color:#64748b">336</small></td><td>Step 01</td><td><strong>2×</strong></td><td>2</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-6"></td><td><img src="images/parts/end_peice.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76143-2</code></td><td><strong>End Piece Plate</strong><br><small style="color:#64748b">End Peice</small></td><td>Step 02</td><td><strong>4×</strong></td><td>8</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-7"></td><td><img src="images/parts/m6_x_16mm.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>STD-CAD</code></td><td><strong>M6 x 16mm</strong><br><small style="color:#64748b">M6 x 16mm</small></td><td>Step 02</td><td><strong>4×</strong></td><td>—</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-8"></td><td><img src="images/parts/maverick.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>75001-509</code></td><td><strong>Maverick Planetary Gearbox Motor w/Encoder</strong><br><small style="color:#64748b">Maverick</small></td><td>Step 03</td><td><strong>4×</strong></td><td>4</td></tr></tbody>
+    </table>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="part-modal" onclick="if(event.target===this) closePartModal()">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div><h3 id="pm-title">Part</h3><div class="modal-meta">SKU: <code id="pm-sku">—</code> | <span id="pm-qty">—</span></div></div>
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab-btn active" id="pm-tab-img" onclick="setPartModalMode('img')">Image</button>
+        <button type="button" class="modal-tab-btn" id="pm-tab-3d" onclick="setPartModalMode('3d')">Interactive 3D</button>
+        <button type="button" class="modal-close" onclick="closePartModal()">&times;</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <img id="pm-img" class="part-large-img" src="" alt="">
+      <div id="pm-3d" class="modal-3d-wrap" style="display:none"></div>
+    </div>
+    <div class="modal-foot"><span>Source CAD: <code id="pm-stp">—</code></span><span>Drag to rotate individual part 360°</span></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="fs3d-modal" onclick="if(event.target===this) closeFullscreen3D()">
+  <div class="modal-panel wide">
+    <div class="modal-head">
+      <div><h3 id="fs3d-title">Interactive 3D Studio</h3><div class="modal-meta">Drag to rotate • Scroll to zoom • Shift+drag to pan</div></div>
+      <button type="button" class="modal-close" onclick="closeFullscreen3D()">&times;</button>
+    </div>
+    <div class="modal-body" style="padding:0"><div id="fs3d-host" class="modal-3d-wrap"></div></div>
+  </div>
+</div>
+
+<script src="assets/robot_scene_data.js"></script>
+<script src="assets/viewer3d.js"></script>
+<script>
+  function getStepViewer(s) { const el = document.getElementById('cadbox-' + s); return el ? el._cadViewer : null; }
+  window.syncStepCardUI = function (stepNum, subNum, animT, isPlaying) {
+    document.querySelectorAll('#subpills-' + stepNum + ' .sub-pill').forEach(p => p.classList.toggle('active', Number(p.dataset.sub) === subNum));
+    document.querySelectorAll('#step-' + stepNum + ' .substep-card').forEach(c => c.classList.toggle('active', c.id === 'subcard-' + stepNum + '-' + subNum));
+    const scrub = document.getElementById('scrub-' + stepNum);
+    const pct = Math.round(animT * 100);
+    if (scrub && !scrub.matches(':active')) scrub.value = String(pct);
+    const pe = document.getElementById('scrubpct-' + stepNum);
+    if (pe) pe.textContent = pct + '%';
+    const pb = document.getElementById('playbtn-' + stepNum);
+    if (pb) {
+      const total = document.querySelectorAll('#subpills-' + stepNum + ' .sub-pill').length;
+      pb.textContent = isPlaying ? '⏸ Pause Animation' : '▶ Play All (' + total + ' Sub-Steps)';
+      pb.classList.toggle('playing', isPlaying);
+    }
+  };
+  function triggerSubStep(s, sub) { const v = getStepViewer(s); if (v) v.playSubStep(sub, false); }
+  function togglePlayStep(s) { const v = getStepViewer(s); if (!v) return; if (v.isPlaying) v.pauseAnimation(); else v.playAllSubSteps(); }
+  function scrubStep(s, val) { const v = getStepViewer(s); if (v) v.setScrub(Number(val) / 100.0); }
+
+  let currentPartInfo = null, partModalViewer = null;
+  function openPartModal(info) {
+    currentPartInfo = info;
+    document.getElementById('pm-title').textContent = info.name;
+    document.getElementById('pm-sku').textContent = info.sku;
+    document.getElementById('pm-qty').textContent = info.qtyText;
+    document.getElementById('pm-stp').textContent = info.stpFile;
+    document.getElementById('pm-img').src = info.img;
+    document.getElementById('part-modal').classList.add('open');
+    setPartModalMode('img');
+  }
+  function setPartModalMode(mode) {
+    const imgEl = document.getElementById('pm-img'), hostEl = document.getElementById('pm-3d');
+    document.getElementById('pm-tab-img').classList.toggle('active', mode === 'img');
+    document.getElementById('pm-tab-3d').classList.toggle('active', mode === '3d');
+    if (mode === 'img') {
+      imgEl.style.display = 'block'; hostEl.style.display = 'none';
+      if (partModalViewer) { partModalViewer.suspend(); partModalViewer = null; hostEl.innerHTML = ''; }
+    } else {
+      imgEl.style.display = 'none'; hostEl.style.display = 'block';
+      if (partModalViewer) partModalViewer.suspend();
+      hostEl.innerHTML = '';
+      if (currentPartInfo && window.CADViewport) {
+        partModalViewer = new window.CADViewport(hostEl, { mode: 'part', partName: currentPartInfo.proto, posterSrc: currentPartInfo.img, initYaw: 0.85, initPitch: 0.45, initZoom: 1.05, multiColor: false, isModal: true });
+        partModalViewer.activate();
+      }
+    }
+  }
+  function closePartModal() {
+    document.getElementById('part-modal').classList.remove('open');
+    if (partModalViewer) { partModalViewer.suspend(); partModalViewer = null; document.getElementById('pm-3d').innerHTML = ''; }
+  }
+  let fsModalViewer = null;
+  window.openFullscreen3D = function (opts) {
+    const host = document.getElementById('fs3d-host');
+    document.getElementById('fs3d-title').textContent = opts.title || 'Interactive 3D Studio';
+    document.getElementById('fs3d-modal').classList.add('open');
+    if (fsModalViewer) fsModalViewer.suspend();
+    host.innerHTML = '';
+    fsModalViewer = new window.CADViewport(host, Object.assign({}, opts, { isModal: true, onSubStepChange: null }));
+    fsModalViewer.activate();
+    if (opts.mode === 'step') fsModalViewer.playSubStep(fsModalViewer.activeSub, false);
+  };
+  function closeFullscreen3D() {
+    document.getElementById('fs3d-modal').classList.remove('open');
+    if (fsModalViewer) { fsModalViewer.suspend(); fsModalViewer = null; document.getElementById('fs3d-host').innerHTML = ''; }
+  }
+  const KEY = 'sf_progress_drive_train_frame_1';
+  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const checks = document.querySelectorAll('.step-check');
+  function updateProgress() {
+    let done = 0;
+    checks.forEach(cb => {
+      const card = document.getElementById('step-' + cb.dataset.step);
+      if (cb.checked) { done++; card.classList.add('is-done'); } else card.classList.remove('is-done');
+    });
+    document.getElementById('prog-text').textContent = done + ' / ' + checks.length + ' Steps';
+    document.getElementById('prog-fill').style.width = (done / Math.max(1, checks.length) * 100) + '%';
+  }
+  checks.forEach(cb => {
+    if (saved['s' + cb.dataset.step]) cb.checked = true;
+    cb.addEventListener('change', () => { saved['s' + cb.dataset.step] = cb.checked; localStorage.setItem(KEY, JSON.stringify(saved)); updateProgress(); });
+  });
+  updateProgress();
+  window.addEventListener('DOMContentLoaded', () => { if (window.initAllCADViewports) window.initAllCADViewports(); });
+</script>
+</body>
+</html>

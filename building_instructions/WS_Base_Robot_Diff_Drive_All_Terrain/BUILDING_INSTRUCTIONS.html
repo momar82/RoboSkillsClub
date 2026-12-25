@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Instructions — WS Base Robot Diff Drive (All-Terrain) (RoboSkills 3D)</title>
+<style>
+  :root {
+    --navy: #0B2D5C;
+    --blue: #1565C0;
+    --blue-light: #EBF3FE;
+    --orange: #F97316;
+    --teal: #06B6D4;
+    --emerald: #10B981;
+    --gold: #D97706;
+    --violet: #7C3AED;
+    --crimson: #EF4444;
+    --slate: #1E293B;
+    --muted: #64748B;
+    --border: #DCE4EE;
+    --bg: #F4F7FB;
+    --card: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--slate); line-height: 1.52;
+  }
+
+  /* Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy); color: #fff; padding: 10px 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; box-shadow: 0 2px 10px rgba(11,45,92,0.22);
+  }
+  .brand { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .brand span { color: #60A5FA; font-weight: 600; }
+  .ver-pill { background: linear-gradient(90deg, #F97316, #EF4444); color: #fff; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; font-style: normal; }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-links a {
+    color: #E2E8F0; text-decoration: none; font-size: 12.5px; font-weight: 600;
+    padding: 5px 10px; border-radius: 6px; background: rgba(255,255,255,0.08);
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.2); color: #fff; }
+  .progress-wrap { display: flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 600; }
+  .progress-bar { width: 105px; height: 8px; background: rgba(255,255,255,0.2); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: #34D399; transition: width 0.25s; }
+  .print-btn { background: var(--orange); color: #fff; border: none; border-radius: 6px; padding: 6px 12px; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+  .print-btn:hover { background: #EA580C; }
+
+  .container { max-width: 1380px; margin: 0 auto; padding: 22px 18px 64px; }
+
+  /* Role Color Badges & Dots */
+  .rc-blue, .qty-pill.rc-blue { background: #1D6FE8; color: #fff; }
+  .rc-emerald, .qty-pill.rc-emerald { background: #059669; color: #fff; }
+  .rc-gold, .qty-pill.rc-gold { background: #CA8A04; color: #fff; }
+  .rc-violet, .qty-pill.rc-violet { background: #7C3AED; color: #fff; }
+  .rc-teal, .qty-pill.rc-teal { background: #0891B2; color: #fff; }
+  .rc-orange, .qty-pill.rc-orange { background: #F97316; color: #fff; }
+  .rc-red, .qty-pill.rc-red { background: #DC2626; color: #fff; }
+  .rc-vivid, .qty-pill.rc-vivid { background: linear-gradient(135deg, #1565C0 0%, #059669 100%); color: #fff; }
+  .rc-prevsub { background: #7EA0CA; }
+  .rc-ghost { background: #B8C4D4; border: 1px solid #94A3B8; }
+  .rc-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+  /* Interactive 3D Viewport */
+  .cad3d-frame { margin-bottom: 12px; }
+  .cad3d-box { width: 100%; aspect-ratio: 16 / 10.6; border-radius: 10px 10px 0 0; overflow: hidden; border: 1px solid var(--border); position: relative; }
+  .cad3d-box.hero-3d-box { aspect-ratio: 16 / 11; border: none; border-radius: 0; height: 100%; min-height: 390px; }
+  .cad3d-box.exploded-3d-box { aspect-ratio: 16 / 12.2; border-radius: 10px; }
+  .cad3d-host { width: 100%; height: 100%; }
+  .cad3d-stage {
+    position: relative; width: 100%; height: 100%;
+    background: linear-gradient(180deg, #F4F8FD 0%, #E3ECF6 100%);
+    cursor: grab; user-select: none; touch-action: none; overflow: hidden;
+  }
+  .cad3d-stage.grabbing { cursor: grabbing; }
+  .cad3d-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; transition: opacity 0.2s; }
+  .cad3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.2s; }
+  .cad3d-stage.is-live .cad3d-canvas { opacity: 1; }
+  .cad3d-stage.is-live .cad3d-poster { opacity: 0; }
+
+  .cad3d-badge {
+    position: absolute; top: 10px; left: 10px; z-index: 4;
+    background: rgba(11, 45, 92, 0.85); color: #F8FAFC; backdrop-filter: blur(6px);
+    font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 99px;
+    display: flex; align-items: center; gap: 6px; pointer-events: none;
+  }
+  .cad3d-dot { width: 8px; height: 8px; border-radius: 50%; background: #34D399; box-shadow: 0 0 6px #34D399; }
+
+  .cad3d-play-pill {
+    position: absolute; top: 10px; right: 10px; z-index: 5;
+    background: linear-gradient(135deg, #F97316, #EA580C); color: #fff; border: none;
+    border-radius: 99px; padding: 6px 13px; font-size: 12px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 3px 12px rgba(249,115,22,0.42); transition: transform 0.14s, background 0.14s;
+  }
+  .cad3d-play-pill:hover { transform: scale(1.04); }
+  .cad3d-play-pill.playing { background: linear-gradient(135deg, #059669, #047857); box-shadow: 0 3px 12px rgba(5,150,105,0.42); }
+
+  .cad3d-toolbar {
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 5;
+    display: flex; align-items: center; gap: 3px; flex-wrap: nowrap;
+    background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(8px);
+    padding: 4px 7px; border-radius: 99px;
+    box-shadow: 0 4px 16px rgba(15,23,42,0.28); max-width: calc(100% - 12px); overflow-x: auto;
+  }
+  .cad3d-btn {
+    background: rgba(255,255,255,0.12); color: #F1F5F9; border: none;
+    border-radius: 99px; padding: 4px 7.5px; font-size: 11px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; transition: background 0.15s;
+  }
+  .cad3d-btn:hover { background: rgba(255,255,255,0.26); color: #fff; }
+  .cad3d-btn.active { background: var(--orange); color: #fff; }
+  .cad3d-btn.cad3d-btn-accent { background: #2563EB; color: #fff; }
+  .cad3d-btn.cad3d-btn-accent:hover { background: #1D4ED8; }
+  .cad3d-sep { width: 1px; height: 15px; background: rgba(255,255,255,0.22); margin: 0 2px; flex-shrink: 0; }
+  .cad3d-slider-wrap { display: flex; align-items: center; gap: 6px; color: #E2E8F0; font-size: 11px; font-weight: 700; padding: 0 4px; }
+  .cad3d-slider-wrap input[type=range] { width: 76px; accent-color: var(--orange); cursor: pointer; }
+  .print-only-img { display: none; width: 100%; border-radius: 10px; border: 1px solid var(--border); }
+
+  /* Animation Control Deck right under each Step 3D Viewport */
+  .anim-deck {
+    background: #F1F5F9; border: 1px solid var(--border); border-top: none;
+    border-radius: 0 0 10px 10px; padding: 10px 12px;
+  }
+  .anim-deck-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .anim-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+  .anim-ctrl-btn {
+    background: #fff; color: var(--navy); border: 1px solid #CBD5E1; border-radius: 7px;
+    padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.14s;
+  }
+  .anim-ctrl-btn:hover { background: #E2E8F0; }
+  .anim-ctrl-btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .anim-ctrl-btn.primary:hover { background: #1D4ED8; }
+  .anim-ctrl-btn.primary.playing { background: #059669; border-color: #059669; }
+  .scrub-wrap { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #334155; font-weight: 600; }
+  .anim-scrub { width: 120px; accent-color: var(--orange); cursor: pointer; }
+  .sub-pills-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sub-pill {
+    background: #fff; color: #334155; border: 1px solid #CBD5E1; border-radius: 99px;
+    padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.14s;
+  }
+  .sub-pill:hover { border-color: var(--blue); color: var(--blue); }
+  .sub-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* Modal Anim Bar inside Fullscreen 3D */
+  .cad3d-modal-animbar {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 6;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+    padding: 6px 10px; border-radius: 10px; box-shadow: 0 4px 16px rgba(15,23,42,0.22); max-width: calc(100% - 24px);
+  }
+
+  /* Hero Card */
+  .hero-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; box-shadow: 0 4px 20px rgba(15,23,42,0.06); margin-bottom: 26px;
+  }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0; align-items: stretch; }
+  .hero-grid > div { min-width: 0; }
+  .hero-info { padding: 24px 26px; display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--border); }
+  .kit-pill { display: inline-block; background: var(--blue-light); color: var(--blue); font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 99px; margin-bottom: 10px; width: fit-content; }
+  .hero-info h1 { margin: 0 0 8px; font-size: 26px; color: var(--navy); line-height: 1.2; }
+  .hero-info p.lead { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 14px; }
+  .spec-item { background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; }
+  .spec-item .lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; }
+  .spec-item .val { font-size: 14px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+  .legend-bar {
+    background: #F8FAFC; border-top: 1px solid var(--border); padding: 11px 20px;
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 12px; font-weight: 700; color: #334155;
+  }
+  .legend-chip { display: inline-flex; align-items: center; gap: 5px; }
+
+  /* Sections */
+  .section-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px 26px; margin-bottom: 26px; box-shadow: 0 2px 12px rgba(15,23,42,0.04);
+  }
+  .section-card h2 { margin: 0 0 6px; font-size: 21px; color: var(--navy); }
+  .section-card .sec-sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+  .arch-grid { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); gap: 22px; align-items: center; }
+  .level-cards { display: flex; flex-direction: column; gap: 11px; }
+  .lvl-card { border-left: 4px solid var(--blue); background: #F8FAFC; padding: 11px 15px; border-radius: 0 8px 8px 0; }
+  .lvl-card.l0 { border-color: #1D4ED8; }
+  .lvl-card.l1 { border-color: #0284C7; }
+  .lvl-card.l2 { border-color: #0D9488; }
+  .lvl-card.l3 { border-color: #D97706; }
+  .lvl-card h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--navy); }
+  .lvl-card p { margin: 0; font-size: 13px; color: #475569; }
+
+  .tools-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 9px; margin-top: 6px; }
+  .tool-chip { background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; font-size: 12.5px; }
+  .tool-chip code { background: var(--blue-light); color: var(--blue); padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 11.5px; }
+
+  /* Part Thumbnails */
+  .part-thumb-btn {
+    padding: 2px; border: 1px solid var(--border); border-radius: 7px;
+    background: linear-gradient(180deg, #F8FBFF 0%, #EBF1F8 100%);
+    cursor: zoom-in; display: flex; align-items: center; justify-content: center;
+    width: 68px; height: 50px; overflow: hidden; transition: transform 0.14s, border-color 0.14s;
+  }
+  .part-thumb-btn:hover { transform: scale(1.06); border-color: var(--blue); box-shadow: 0 3px 10px rgba(21,101,192,0.22); }
+  .part-thumb-btn img { width: 100%; height: 100%; object-fit: contain; }
+  .part-name-link { background: none; border: none; padding: 0; text-align: left; font: inherit; font-weight: 700; color: var(--navy); cursor: pointer; }
+  .part-name-link:hover { color: var(--blue); text-decoration: underline; }
+
+  .bom-group { margin-bottom: 16px; }
+  .bom-group h4 { margin: 0 0 7px; padding: 6px 12px; background: var(--blue-light); color: var(--navy); border-radius: 6px; font-size: 13.5px; }
+  .bom-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .bom-table th { text-align: left; padding: 7px 10px; border-bottom: 2px solid var(--border); color: var(--muted); font-size: 11.5px; text-transform: uppercase; }
+  .bom-table td { padding: 6px 10px; border-bottom: 1px solid #EEF2F7; vertical-align: middle; }
+  .bom-table tr:hover { background: #FAFCFF; }
+  .file-code { font-size: 11px; color: #475569; background: #F1F5F9; padding: 2px 6px; border-radius: 4px; word-break: break-all; }
+  .qty-pill { display: inline-block; background: var(--navy); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 99px; min-width: 38px; text-align: center; }
+
+  /* Phase & Step Cards */
+  .phase-banner {
+    margin: 32px 0 14px; padding: 12px 20px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 100%);
+    color: #fff; border-radius: 10px; font-size: 16.5px; font-weight: 800;
+    box-shadow: 0 3px 12px rgba(21,101,192,0.18);
+  }
+  .step-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px 22px; margin-bottom: 24px; box-shadow: 0 3px 14px rgba(15,23,42,0.05);
+    break-inside: avoid;
+  }
+  .step-card.is-done { border-color: #86EFAC; background: #F7FEF9; }
+  .step-header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
+    border-bottom: 1px solid var(--border); padding-bottom: 13px; margin-bottom: 16px;
+  }
+  .step-title-wrap { display: flex; align-items: flex-start; gap: 13px; }
+  .step-badge { background: var(--navy); color: #fff; font-weight: 800; font-size: 13px; padding: 7px 12px; border-radius: 8px; white-space: nowrap; }
+  .step-header h3 { margin: 0 0 3px; font-size: 19.5px; color: var(--navy); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .subcount-tag { background: #FEF3C7; color: #92400E; font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 99px; }
+  .step-sub { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .done-toggle {
+    display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700;
+    color: #334155; background: #F1F5F9; padding: 6px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+  }
+
+  .step-grid { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .step-grid > div { min-width: 0; }
+
+  /* Sub-Step Cards in Right Column */
+  .substeps-heading h4 { margin: 0 0 10px; font-size: 14.5px; color: var(--navy); }
+  .substeps-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .substep-card {
+    background: #F8FAFC; border: 2px solid var(--border); border-radius: 10px;
+    padding: 11px 13px; cursor: pointer; transition: all 0.16s;
+  }
+  .substep-card:hover { border-color: #93C5FD; background: #F0F7FF; }
+  .substep-card.active { border-color: var(--orange); background: #FFFBF5; box-shadow: 0 3px 12px rgba(249,115,22,0.14); }
+  .substep-head { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .substep-num {
+    background: var(--navy); color: #fff; font-size: 11.5px; font-weight: 800;
+    padding: 2px 8px; border-radius: 6px; flex-shrink: 0;
+  }
+  .substep-card.active .substep-num { background: var(--orange); }
+  .substep-title { font-weight: 800; font-size: 14px; color: var(--navy); flex: 1; }
+  .substep-pcs { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .substep-play-mini {
+    background: var(--blue-light); color: var(--blue); border: none; border-radius: 6px;
+    width: 26px; height: 26px; font-size: 11px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+  }
+  .substep-play-mini:hover { background: var(--orange); color: #fff; }
+  .substep-desc { margin: 0 0 8px; font-size: 13px; color: #334155; }
+  .substep-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sub-part-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #fff; border: 1px solid #CBD5E1; border-radius: 7px;
+    padding: 3px 7px 3px 4px; font-size: 11.5px; color: #1E293B; cursor: pointer; transition: all 0.13s;
+  }
+  .sub-part-chip:hover { border-color: var(--blue); background: #EFF6FF; transform: translateY(-1px); }
+  .sub-part-chip img { width: 28px; height: 22px; object-fit: contain; border-radius: 3px; background: #F1F5F9; }
+
+  /* Parts Table */
+  .parts-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .parts-box-head {
+    background: #F1F5F9; padding: 8px 13px; font-weight: 800; font-size: 13px; color: var(--navy);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .parts-count { font-size: 12px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .step-parts-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .step-part-row { cursor: pointer; transition: background 0.14s; }
+  .step-part-row:hover { background: #EFF6FF; }
+  .step-parts-table td { padding: 5px 8px; border-top: 1px solid #EEF2F7; vertical-align: middle; }
+  .part-thumb-cell {
+    position: relative; width: 62px; height: 46px; border-radius: 6px; overflow: hidden;
+    border: 1px solid var(--border); background: linear-gradient(180deg, #F8FBFF 0%, #E9F0F8 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .part-thumb-cell img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.15s; }
+  .step-part-row:hover .part-thumb-cell img { transform: scale(1.08); }
+  .thumb-zoom-ic { position: absolute; right: 2px; bottom: 1px; font-size: 10px; opacity: 0; background: rgba(255,255,255,0.88); border-radius: 4px; padding: 0 2px; }
+  .step-part-row:hover .thumb-zoom-ic { opacity: 1; }
+  .part-title-cell { font-weight: 600; color: var(--slate); }
+  .step-part-row:hover .part-title-cell { color: var(--blue); }
+
+  .detail-figure { margin: 14px 0 0; }
+  .detail-figure img { width: 100%; height: auto; border-radius: 10px; border: 2px solid var(--blue); cursor: zoom-in; display: block; }
+  .detail-figure figcaption { font-size: 12px; color: var(--navy); font-weight: 600; margin-top: 6px; text-align: center; }
+
+  .tip-box {
+    background: #FFFBEB; border: 1px solid #FDE68A; border-left: 4px solid var(--orange);
+    border-radius: 8px; padding: 10px 13px; font-size: 12.5px; color: #78350F; margin-top: 10px;
+  }
+  .tip-box code { background: rgba(0,0,0,0.06); padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+
+  .checklist { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .checklist li { background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: 10px 13px; font-size: 13px; display: flex; gap: 9px; align-items: flex-start; }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(15, 23, 42, 0.86); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-panel {
+    background: #fff; border-radius: 16px; width: min(980px, 94vw); max-height: 92vh;
+    display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+  }
+  .modal-panel.wide { width: min(1260px, 96vw); height: min(840px, 92vh); }
+  .modal-head { background: var(--navy); color: #fff; padding: 13px 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+  .modal-head h3 { margin: 0; font-size: 17.5px; }
+  .modal-meta { font-size: 12.5px; color: #CBD5E1; margin-top: 2px; }
+  .modal-meta code { background: rgba(255,255,255,0.16); padding: 1px 6px; border-radius: 4px; color: #fff; }
+  .modal-tabs { display: flex; gap: 6px; align-items: center; }
+  .modal-tab-btn { background: rgba(255,255,255,0.14); color: #E2E8F0; border: none; border-radius: 8px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .modal-tab-btn.active { background: var(--orange); color: #fff; }
+  .modal-close { background: rgba(255,255,255,0.15); color: #fff; border: none; border-radius: 8px; width: 34px; height: 34px; font-size: 20px; cursor: pointer; line-height: 1; }
+  .modal-close:hover { background: rgba(255,255,255,0.3); }
+  .modal-body {
+    position: relative; flex: 1; height: 540px; min-height: 480px;
+    background: linear-gradient(180deg, #F5F8FD 0%, #E5EDF7 100%);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .modal-panel.wide .modal-body { height: calc(100% - 62px); }
+  .modal-body img.part-large-img { max-width: 96%; max-height: 520px; object-fit: contain; }
+  .modal-3d-wrap { width: 100%; height: 540px; position: relative; }
+  .modal-panel.wide .modal-3d-wrap { width: 100%; height: 100%; }
+  .modal-foot { background: #F8FAFC; border-top: 1px solid var(--border); padding: 10px 20px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(15,23,42,0.9);
+    align-items: center; justify-content: center; flex-direction: column; padding: 24px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 84vh; border-radius: 10px; }
+  .lightbox p { color: #E2E8F0; font-size: 14px; margin-top: 12px; max-width: 900px; text-align: center; }
+
+  @media (max-width: 1080px) {
+    .hero-grid, .arch-grid, .step-grid, .checklist { grid-template-columns: 1fr; }
+    .hero-info { border-left: none; border-top: 1px solid var(--border); }
+  }
+  @media print {
+    .topbar, .done-toggle, .print-btn, .cad3d-box, .anim-deck, .modal-backdrop, .lightbox { display: none !important; }
+    .print-only-img { display: block !important; }
+    body { background: #fff; }
+    .container { padding: 0; max-width: 100%; }
+    .step-card { page-break-after: always; box-shadow: none; border: 1px solid #cbd5e1; }
+  }
+</style>
+<style>
+  .phase-banner { margin: 28px 0 14px; padding: 12px 18px; background: linear-gradient(90deg, #0B2D5C, #1565C0); color: #fff; border-radius: 10px; }
+  .phase-banner h2 { margin: 0; font-size: 17px; }
+  .hero-panel { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 22px; box-shadow: 0 6px 20px rgba(11,45,92,0.06); }
+  .hero-info { padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .hero-info h1 { margin: 0; font-size: 24px; color: var(--navy); }
+  .hero-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .hero-kpi { background: var(--blue-light); border-radius: 8px; padding: 10px; text-align: center; }
+  .hero-kpi strong { display: block; font-size: 18px; color: var(--navy); }
+  .hero-kpi span { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .step-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
+  .step-card.is-done { border-color: #10B981; background: #F0FDF4; }
+  .step-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .step-head-left { display: flex; align-items: center; gap: 12px; }
+  .step-num { background: var(--navy); color: #fff; font-weight: 800; font-size: 12px; padding: 5px 10px; border-radius: 8px; }
+  .step-head h3 { margin: 0; font-size: 17px; color: var(--navy); }
+  .step-meta { font-size: 12px; color: var(--muted); }
+  .done-toggle { font-size: 12.5px; font-weight: 700; color: var(--emerald); cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .step-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+  .substep-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #0F172A; color: #fff; padding: 8px 10px; border-radius: 0 0 10px 10px; }
+  .anim-play-btn { background: #F97316; color: #fff; border: none; border-radius: 6px; padding: 5px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .anim-play-btn.playing { background: #059669; }
+  .subpills-wrap { display: flex; gap: 4px; flex-wrap: wrap; }
+  .sub-pill { background: #1E293B; color: #CBD5E1; border: 1px solid #334155; border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .sub-pill.active { background: #2563EB; color: #fff; border-color: #60A5FA; }
+  .scrub-wrap { display: flex; align-items: center; gap: 5px; font-size: 11px; margin-left: auto; }
+  .fs-btn { background: #1E293B; color: #F8FAFC; border: 1px solid #475569; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .substep-list { display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow-y: auto; }
+  .substep-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #F8FAFC; cursor: pointer; transition: border-color 0.15s; }
+  .substep-card.active { border-color: #2563EB; background: #EFF6FF; }
+  .substep-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .substep-num { background: #2563EB; color: #fff; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 99px; }
+  .substep-title { font-weight: 700; font-size: 13px; flex: 1; }
+  .substep-pcs { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .substep-play-mini { background: #F97316; color: #fff; border: none; border-radius: 99px; width: 24px; height: 24px; cursor: pointer; font-size: 11px; }
+  .substep-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sub-part-chip { display: inline-flex; align-items: center; gap: 5px; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 4px 8px; font-size: 11.5px; cursor: pointer; }
+  .sub-part-chip img { width: 24px; height: 24px; object-fit: contain; }
+  .section-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 20px; }
+  .bom-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .bom-table th, .bom-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  .bom-table th { background: #F1F5F9; color: var(--navy); font-weight: 700; }
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.72); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+  .modal-backdrop.open { display: flex; }
+  .modal-panel { background: #fff; border-radius: 14px; max-width: 720px; width: 100%; overflow: hidden; }
+  .modal-panel.wide { max-width: 1100px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: var(--navy); color: #fff; }
+  .modal-head h3 { margin: 0; font-size: 16px; }
+  .modal-meta { font-size: 12px; color: #93C5FD; }
+  .modal-tabs { display: flex; gap: 6px; align-items: center; }
+  .modal-tab-btn { background: rgba(255,255,255,0.14); color: #fff; border: none; border-radius: 6px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
+  .modal-tab-btn.active { background: #F97316; }
+  .modal-close { background: transparent; color: #fff; border: none; font-size: 24px; cursor: pointer; margin-left: 6px; }
+  .modal-body { padding: 16px; display: flex; justify-content: center; align-items: center; min-height: 360px; }
+  .part-large-img { max-width: 100%; max-height: 360px; object-fit: contain; }
+  .modal-3d-wrap { width: 100%; height: 480px; }
+  .modal-foot { padding: 10px 18px; background: #F8FAFC; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  @media (max-width: 920px) { .hero-panel, .step-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div style="background:#0f172a;color:#cbd5e1;border-bottom:1px solid #334155;padding:8px 18px;font-size:12px;text-align:center;">
+  <strong style="color:#38bdf8;">Independent Open-Source Educational Project:</strong>
+  RoboSkills Studio is <strong>not</strong> affiliated with, endorsed by, or sponsored by Studica® or WorldSkills®.
+  All 3D views &amp; images are <strong>100% original procedural schematics</strong> (zero third-party CAD meshes redistributed; use <code>tools/import_local_step.py</code> for private local STEP files).
+</div>
+<header class="topbar">
+  <div class="brand">🤖 RoboSkills 3D Manual <span>• WS Base Robot Diff Drive (All-Terrain)</span> <i class="ver-pill">V2.0 CAD</i></div>
+  <nav class="nav-links">
+    <a href="#overview">Overview</a>
+    <a href="#exploded">Exploded 3D</a>
+    <a href="#phase-1">Phase 1</a>
+<a href="#phase-2">Phase 2</a>
+<a href="#phase-3">Phase 3</a>
+<a href="#phase-4">Phase 4</a>
+    <a href="#bom">BOM (40)</a>
+  </nav>
+  <div class="progress-wrap">
+    <span id="prog-text">0 / 12 Steps</span>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    <button type="button" class="print-btn" onclick="window.print()">Print</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero-panel" id="overview">
+    <div class="cad3d-box hero-3d-box">
+      <div data-cad3d='{&quot;mode&quot;: &quot;hero&quot;, &quot;posterSrc&quot;: &quot;images/hero_overview.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.44, &quot;initZoom&quot;: 1.06, &quot;multiColor&quot;: false, &quot;showEdges&quot;: true}'></div>
+    </div>
+    <div class="hero-info">
+      <span style="display:inline-block;width:fit-content;background:#DBEAFE;color:#1E40AF;font-weight:800;font-size:11px;padding:3px 10px;border-radius:99px;">ORIGINAL PROCEDURAL 3D SCHEMATIC • KIT 70211 COMPATIBLE</span>
+      <h1>WS Base Robot Diff Drive (All-Terrain)</h1>
+      <p style="margin:0;color:var(--muted);font-size:14px;">WorldSkills AMR 4WD All-Terrain Differential Drive — 125mm Treaded Wheels</p>
+      <div class="hero-kpis">
+        <div class="hero-kpi"><strong>12</strong><span>Main Steps</span></div>
+        <div class="hero-kpi"><strong>22</strong><span>3D Sub-Steps</span></div>
+        <div class="hero-kpi"><strong>40</strong><span>Part Types</span></div>
+        <div class="hero-kpi"><strong>358</strong><span>Total Pieces</span></div>
+      </div>
+      <p style="margin:0;font-size:12.5px;color:var(--muted);">Drag any 3D viewport to orbit 360°, scroll to zoom, toggle <strong>Edges</strong> for SolidWorks CAD crease lines, or press <strong>▶ Animate Step</strong> to watch parts slide into place.</p>
+    </div>
+  </section>
+
+  <section class="section-card" id="exploded">
+    <h2 style="margin-top:0;color:var(--navy);">Interactive 3D Exploded Architecture</h2>
+    <div class="cad3d-box exploded-3d-box">
+      <div data-cad3d='{&quot;mode&quot;: &quot;exploded&quot;, &quot;posterSrc&quot;: &quot;images/architecture_exploded.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.48, &quot;initZoom&quot;: 0.92, &quot;explodePct&quot;: 65, &quot;multiColor&quot;: false, &quot;showEdges&quot;: true}'></div>
+    </div>
+  </section>
+
+  <div class="phase-banner" id="phase-1"><h2>Phase 1: Base Chassis &amp; Drivetrain (Level 0)</h2></div>
+<section class="step-card" id="step-1">
+  <div class="step-head">
+    <div class="step-head-left">
+      <span class="step-num">STEP 01</span>
+      <div>
+        <h3>Build Main Chassis Frame (U-Channels &amp; Crossbars)</h3>
+        <div class="step-meta">2 Animated 3D Sub-Step(s) • 140 Pieces Added</div>
+      </div>
+    </div>
+    <label class="done-toggle"><input type="checkbox" class="step-check" data-step="1"> Mark Step Done</label>
+  </div>
+  <div class="step-grid">
+    <div class="step-left">
+      <div class="cad3d-frame">
+        <div class="cad3d-box">
+          <div id="cadbox-1" data-cad3d='{&quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 1, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 1.1&quot;, &quot;Sub-Step 1.2&quot;], &quot;posterSrc&quot;: &quot;images/step_01.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true}'></div>
+        </div>
+        <div class="substep-bar">
+          <button type="button" class="anim-play-btn" id="playbtn-1" onclick="togglePlayStep(1)">▶ Play All (2 Sub-Steps)</button>
+          <div class="subpills-wrap" id="subpills-1"><button type="button" class="sub-pill" data-sub="1" onclick="triggerSubStep(1, 1)">1.1</button><button type="button" class="sub-pill active" data-sub="2" onclick="triggerSubStep(1, 2)">1.2</button></div>
+          <div class="scrub-wrap">
+            <input type="range" id="scrub-1" min="0" max="100" value="100" oninput="scrubStep(1, this.value)">
+            <span id="scrubpct-1">100%</span>
+          </div>
+          <button type="button" class="fs-btn" onclick='openFullscreen3D({&quot;title&quot;: &quot;Step 01: Build Main Chassis Frame (U-Channels &amp; Crossbars)&quot;, &quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 1, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 1.1&quot;, &quot;Sub-Step 1.2&quot;], &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true})'>⛶ Fullscreen 3D</button>
+        </div>
+      </div>
+    </div>
+    <div class="step-right">
+      <div class="substep-list"><div class="substep-card" id="subcard-1-1" onclick="triggerSubStep(1, 1)"><div class="substep-head"><span class="substep-num">1.1</span><span class="substep-title">Install 1 Part Type(s)</span><span class="substep-pcs">2 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(1, 1)" title="Animate 1.1">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;76012-336mm-u-channel&quot;, &quot;name&quot;: &quot;336mm U-Channel&quot;, &quot;sku&quot;: &quot;76012&quot;, &quot;img&quot;: &quot;images/parts/76012_336mm_u_channel.png&quot;, &quot;qtyText&quot;: &quot;2\u00d7 in Step 1.1 (2\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/76012_336mm_u_channel.png" alt="76012-336mm-u-channel" loading="lazy"><span class="rc-dot rc-blue"></span><strong>2×</strong><span>336mm U-Channel</span></button></div></div><div class="substep-card active" id="subcard-1-2" onclick="triggerSubStep(1, 2)"><div class="substep-head"><span class="substep-num">1.2</span><span class="substep-title">Install 8 Part Type(s)</span><span class="substep-pcs">138 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(1, 2)" title="Animate 1.2">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;M3 x 10mm Socket Head&quot;, &quot;name&quot;: &quot;M3 \u00d7 10mm Socket Head Cap Screw&quot;, &quot;sku&quot;: &quot;76201-100&quot;, &quot;img&quot;: &quot;images/parts/m3_x_10mm_socket_head.png&quot;, &quot;qtyText&quot;: &quot;40\u00d7 in Step 1.2 (40\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/m3_x_10mm_socket_head.png" alt="M3 x 10mm Socket Head" loading="lazy"><span class="rc-dot rc-blue"></span><strong>40×</strong><span>M3 × 10mm Socket Head Cap Screw</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;M3 x 12mm Socket Head&quot;, &quot;name&quot;: &quot;6mm Hex Shaft Nylon Spacer 2mm&quot;, &quot;sku&quot;: &quot;76306H-24&quot;, &quot;img&quot;: &quot;images/parts/m3_x_12mm_socket_head.png&quot;, &quot;qtyText&quot;: &quot;24\u00d7 in Step 1.2 (76\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/m3_x_12mm_socket_head.png" alt="M3 x 12mm Socket Head" loading="lazy"><span class="rc-dot rc-blue"></span><strong>24×</strong><span>6mm Hex Shaft Nylon Spacer 2mm</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;M3 x 25mm Socket Head&quot;, &quot;name&quot;: &quot;6mm Hex Shaft Nylon Spacer 5mm&quot;, &quot;sku&quot;: &quot;76307H-12&quot;, &quot;img&quot;: &quot;images/parts/m3_x_25mm_socket_head.png&quot;, &quot;qtyText&quot;: &quot;24\u00d7 in Step 1.2 (24\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/m3_x_25mm_socket_head.png" alt="M3 x 25mm Socket Head" loading="lazy"><span class="rc-dot rc-blue"></span><strong>24×</strong><span>6mm Hex Shaft Nylon Spacer 5mm</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;M3 x 10mm Button Head&quot;, &quot;name&quot;: &quot;M3 \u00d7 10mm Button Head Cap Screw&quot;, &quot;sku&quot;: &quot;76203-50&quot;, &quot;img&quot;: &quot;images/parts/m3_x_10mm_button_head.png&quot;, &quot;qtyText&quot;: &quot;20\u00d7 in Step 1.2 (20\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/m3_x_10mm_button_head.png" alt="M3 x 10mm Button Head" loading="lazy"><span class="rc-dot rc-blue"></span><strong>20×</strong><span>M3 × 10mm Button Head Cap Screw</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;M3 Nyloc Nut&quot;, &quot;name&quot;: &quot;M3 Nyloc Nut&quot;, &quot;sku&quot;: &quot;76205-100&quot;, &quot;img&quot;: &quot;images/parts/m3_nyloc_nut.png&quot;, &quot;qtyText&quot;: &quot;16\u00d7 in Step 1.2 (24\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/m3_nyloc_nut.png" alt="M3 Nyloc Nut" loading="lazy"><span class="rc-dot rc-blue"></span><strong>16×</strong><span>M3 Nyloc Nut</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;M3 x 8mm Socket Head&quot;, &quot;name&quot;: &quot;M3 \u00d7 8mm Socket Head Cap Screw&quot;, &quot;sku&quot;: &quot;76200-100&quot;, &quot;img&quot;: &quot;images/parts/m3_x_8mm_socket_head.png&quot;, &quot;qtyText&quot;: &quot;8\u00d7 in Step 1.2 (34\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/m3_x_8mm_socket_head.png" alt="M3 x 8mm Socket Head" loading="lazy"><span class="rc-dot rc-blue"></span><strong>8×</strong><span>M3 × 8mm Socket Head Cap Screw</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;M3 Washer&quot;, &quot;name&quot;: &quot;M3 Stainless Steel Flat Washer&quot;, &quot;sku&quot;: &quot;76217&quot;, &quot;img&quot;: &quot;images/parts/m3_washer.png&quot;, &quot;qtyText&quot;: &quot;4\u00d7 in Step 1.2 (4\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/m3_washer.png" alt="M3 Washer" loading="lazy"><span class="rc-dot rc-blue"></span><strong>4×</strong><span>M3 Stainless Steel Flat Washer</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;76125-192mm-t-slot-extrusion&quot;, &quot;name&quot;: &quot;192mm T-Slot Extrusion&quot;, &quot;sku&quot;: &quot;76125&quot;, &quot;img&quot;: &quot;images/parts/76125_192mm_t_slot_extrusion.png&quot;, &quot;qtyText&quot;: &quot;2\u00d7 in Step 1.2 (2\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/76125_192mm_t_slot_extrusion.png" alt="76125-192mm-t-slot-extrusion" loading="lazy"><span class="rc-dot rc-blue"></span><strong>2×</strong><span>192mm T-Slot Extrusion</span></button></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="step-card" id="step-2">
+  <div class="step-head">
+    <div class="step-head-left">
+      <span class="step-num">STEP 02</span>
+      <div>
+        <h3>Install Clover Motor Mounts &amp; 4× Maverick 50.9:1 Motors</h3>
+        <div class="step-meta">2 Animated 3D Sub-Step(s) • 8 Pieces Added</div>
+      </div>
+    </div>
+    <label class="done-toggle"><input type="checkbox" class="step-check" data-step="2"> Mark Step Done</label>
+  </div>
+  <div class="step-grid">
+    <div class="step-left">
+      <div class="cad3d-frame">
+        <div class="cad3d-box">
+          <div id="cadbox-2" data-cad3d='{&quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 2, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 2.1&quot;, &quot;Sub-Step 2.2&quot;], &quot;posterSrc&quot;: &quot;images/step_02.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true}'></div>
+        </div>
+        <div class="substep-bar">
+          <button type="button" class="anim-play-btn" id="playbtn-2" onclick="togglePlayStep(2)">▶ Play All (2 Sub-Steps)</button>
+          <div class="subpills-wrap" id="subpills-2"><button type="button" class="sub-pill" data-sub="1" onclick="triggerSubStep(2, 1)">2.1</button><button type="button" class="sub-pill active" data-sub="2" onclick="triggerSubStep(2, 2)">2.2</button></div>
+          <div class="scrub-wrap">
+            <input type="range" id="scrub-2" min="0" max="100" value="100" oninput="scrubStep(2, this.value)">
+            <span id="scrubpct-2">100%</span>
+          </div>
+          <button type="button" class="fs-btn" onclick='openFullscreen3D({&quot;title&quot;: &quot;Step 02: Install Clover Motor Mounts &amp; 4\u00d7 Maverick 50.9:1 Motors&quot;, &quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 2, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 2.1&quot;, &quot;Sub-Step 2.2&quot;], &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true})'>⛶ Fullscreen 3D</button>
+        </div>
+      </div>
+    </div>
+    <div class="step-right">
+      <div class="substep-list"><div class="substep-card" id="subcard-2-1" onclick="triggerSubStep(2, 1)"><div class="substep-head"><span class="substep-num">2.1</span><span class="substep-title">Install 1 Part Type(s)</span><span class="substep-pcs">4 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(2, 1)" title="Animate 2.1">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Clover Mount&quot;, &quot;name&quot;: &quot;Clover Motor Mount&quot;, &quot;sku&quot;: &quot;76137&quot;, &quot;img&quot;: &quot;images/parts/clover_mount.png&quot;, &quot;qtyText&quot;: &quot;4\u00d7 in Step 2.1 (4\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/clover_mount.png" alt="Clover Mount" loading="lazy"><span class="rc-dot rc-blue"></span><strong>4×</strong><span>Clover Motor Mount</span></button></div></div><div class="substep-card active" id="subcard-2-2" onclick="triggerSubStep(2, 2)"><div class="substep-head"><span class="substep-num">2.2</span><span class="substep-title">Install 1 Part Type(s)</span><span class="substep-pcs">4 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(2, 2)" title="Animate 2.2">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;50.9 Maverick&quot;, &quot;name&quot;: &quot;Maverick Planetary Gearbox Motor 50.9:1&quot;, &quot;sku&quot;: &quot;75001-509&quot;, &quot;img&quot;: &quot;images/parts/50_9_maverick.png&quot;, &quot;qtyText&quot;: &quot;4\u00d7 in Step 2.2 (4\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/50_9_maverick.png" alt="50.9 Maverick" loading="lazy"><span class="rc-dot rc-blue"></span><strong>4×</strong><span>Maverick Planetary Gearbox Motor 50.9:1</span></button></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="step-card" id="step-3">
+  <div class="step-head">
+    <div class="step-head-left">
+      <span class="step-num">STEP 03</span>
+      <div>
+        <h3>Assemble Miter/Bevel Gears, Hex Shafts &amp; Flanged Bearings</h3>
+        <div class="step-meta">2 Animated 3D Sub-Step(s) • 80 Pieces Added</div>
+      </div>
+    </div>
+    <label class="done-toggle"><input type="checkbox" class="step-check" data-step="3"> Mark Step Done</label>
+  </div>
+  <div class="step-grid">
+    <div class="step-left">
+      <div class="cad3d-frame">
+        <div class="cad3d-box">
+          <div id="cadbox-3" data-cad3d='{&quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 3, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 3.1&quot;, &quot;Sub-Step 3.2&quot;], &quot;posterSrc&quot;: &quot;images/step_03.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true}'></div>
+        </div>
+        <div class="substep-bar">
+          <button type="button" class="anim-play-btn" id="playbtn-3" onclick="togglePlayStep(3)">▶ Play All (2 Sub-Steps)</button>
+          <div class="subpills-wrap" id="subpills-3"><button type="button" class="sub-pill" data-sub="1" onclick="triggerSubStep(3, 1)">3.1</button><button type="button" class="sub-pill active" data-sub="2" onclick="triggerSubStep(3, 2)">3.2</button></div>
+          <div class="scrub-wrap">
+            <input type="range" id="scrub-3" min="0" max="100" value="100" oninput="scrubStep(3, this.value)">
+            <span id="scrubpct-3">100%</span>
+          </div>
+          <button type="button" class="fs-btn" onclick='openFullscreen3D({&quot;title&quot;: &quot;Step 03: Assemble Miter/Bevel Gears, Hex Shafts &amp; Flanged Bearings&quot;, &quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 3, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 3.1&quot;, &quot;Sub-Step 3.2&quot;], &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true})'>⛶ Fullscreen 3D</button>
+        </div>
+      </div>
+    </div>
+    <div class="step-right">
+      <div class="substep-list"><div class="substep-card" id="subcard-3-1" onclick="triggerSubStep(3, 1)"><div class="substep-head"><span class="substep-num">3.1</span><span class="substep-title">Install 1 Part Type(s)</span><span class="substep-pcs">8 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(3, 1)" title="Animate 3.1">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;6mm Hex Flanged Bearing&quot;, &quot;name&quot;: &quot;6mm Hex-Shaft Flanged Bearing&quot;, &quot;sku&quot;: &quot;76302H-12&quot;, &quot;img&quot;: &quot;images/parts/6mm_hex_flanged_bearing.png&quot;, &quot;qtyText&quot;: &quot;8\u00d7 in Step 3.1 (8\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/6mm_hex_flanged_bearing.png" alt="6mm Hex Flanged Bearing" loading="lazy"><span class="rc-dot rc-blue"></span><strong>8×</strong><span>6mm Hex-Shaft Flanged Bearing</span></button></div></div><div class="substep-card active" id="subcard-3-2" onclick="triggerSubStep(3, 2)"><div class="substep-head"><span class="substep-num">3.2</span><span class="substep-title">Install 9 Part Type(s)</span><span class="substep-pcs">72 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(3, 2)" title="Animate 3.2">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;5mm - 6mm Hex Spacer&quot;, &quot;name&quot;: &quot;6mm Hex Shaft Nylon Spacer 5mm&quot;, &quot;sku&quot;: &quot;76307H-12&quot;, &quot;img&quot;: &quot;images/parts/5mm_6mm_hex_spacer.png&quot;, &quot;qtyText&quot;: &quot;16\u00d7 in Step 3.2 (16\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/5mm_6mm_hex_spacer.png" alt="5mm - 6mm Hex Spacer" loading="lazy"><span class="rc-dot rc-blue"></span><strong>16×</strong><span>6mm Hex Shaft Nylon Spacer 5mm</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Pattern Spacer&quot;, &quot;name&quot;: &quot;Pattern Spacer&quot;, &quot;sku&quot;: &quot;STD-CAD&quot;, &quot;img&quot;: &quot;images/parts/pattern_spacer.png&quot;, &quot;qtyText&quot;: &quot;16\u00d7 in Step 3.2 (16\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/pattern_spacer.png" alt="Pattern Spacer" loading="lazy"><span class="rc-dot rc-blue"></span><strong>16×</strong><span>Pattern Spacer</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;2mm - 6mm Hex Spacer&quot;, &quot;name&quot;: &quot;6mm Hex Shaft Nylon Spacer 2mm&quot;, &quot;sku&quot;: &quot;76306H-24&quot;, &quot;img&quot;: &quot;images/parts/2mm_6mm_hex_spacer.png&quot;, &quot;qtyText&quot;: &quot;12\u00d7 in Step 3.2 (12\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/2mm_6mm_hex_spacer.png" alt="2mm - 6mm Hex Spacer" loading="lazy"><span class="rc-dot rc-blue"></span><strong>12×</strong><span>6mm Hex Shaft Nylon Spacer 2mm</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Miter Gear V2 - 6mm Hex&quot;, &quot;name&quot;: &quot;36T Hex-Shaft Helical Bevel Gear 1:1&quot;, &quot;sku&quot;: &quot;77224H&quot;, &quot;img&quot;: &quot;images/parts/miter_gear_v2_6mm_hex.png&quot;, &quot;qtyText&quot;: &quot;8\u00d7 in Step 3.2 (8\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/miter_gear_v2_6mm_hex.png" alt="Miter Gear V2 - 6mm Hex" loading="lazy"><span class="rc-dot rc-blue"></span><strong>8×</strong><span>36T Hex-Shaft Helical Bevel Gear 1:1</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;1mm - 6mm Hex Spacer&quot;, &quot;name&quot;: &quot;6mm Hex Shaft Nylon Spacer 1mm&quot;, &quot;sku&quot;: &quot;76305H-24&quot;, &quot;img&quot;: &quot;images/parts/1mm_6mm_hex_spacer.png&quot;, &quot;qtyText&quot;: &quot;4\u00d7 in Step 3.2 (4\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/1mm_6mm_hex_spacer.png" alt="1mm - 6mm Hex Spacer" loading="lazy"><span class="rc-dot rc-blue"></span><strong>4×</strong><span>6mm Hex Shaft Nylon Spacer 1mm</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;6mm Hex Hub&quot;, &quot;name&quot;: &quot;Clamping 6mm Hex Shaft Hub&quot;, &quot;sku&quot;: &quot;76295H&quot;, &quot;img&quot;: &quot;images/parts/6mm_hex_hub.png&quot;, &quot;qtyText&quot;: &quot;4\u00d7 in Step 3.2 (4\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/6mm_hex_hub.png" alt="6mm Hex Hub" loading="lazy"><span class="rc-dot rc-blue"></span><strong>4×</strong><span>Clamping 6mm Hex Shaft Hub</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;96mm - 6mm Hex Shaft&quot;, &quot;name&quot;: &quot;6mm \u00d7 96mm Hex-Shaft&quot;, &quot;sku&quot;: &quot;76161H-6&quot;, &quot;img&quot;: &quot;images/parts/96mm_6mm_hex_shaft.png&quot;, &quot;qtyText&quot;: &quot;4\u00d7 in Step 3.2 (4\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/96mm_6mm_hex_shaft.png" alt="96mm - 6mm Hex Shaft" loading="lazy"><span class="rc-dot rc-blue"></span><strong>4×</strong><span>6mm × 96mm Hex-Shaft</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Core&quot;, &quot;name&quot;: &quot;Core&quot;, &quot;sku&quot;: &quot;STD-CAD&quot;, &quot;img&quot;: &quot;images/parts/core.png&quot;, &quot;qtyText&quot;: &quot;4\u00d7 in Step 3.2 (4\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/core.png" alt="Core" loading="lazy"><span class="rc-dot rc-blue"></span><strong>4×</strong><span>Core</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Foam&quot;, &quot;name&quot;: &quot;Foam&quot;, &quot;sku&quot;: &quot;STD-CAD&quot;, &quot;img&quot;: &quot;images/parts/foam.png&quot;, &quot;qtyText&quot;: &quot;4\u00d7 in Step 3.2 (4\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/foam.png" alt="Foam" loading="lazy"><span class="rc-dot rc-blue"></span><strong>4×</strong><span>Foam</span></button></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="step-card" id="step-4">
+  <div class="step-head">
+    <div class="step-head-left">
+      <span class="step-num">STEP 04</span>
+      <div>
+        <h3>Assemble &amp; Mount 4× 125mm All-Terrain Wheels</h3>
+        <div class="step-meta">1 Animated 3D Sub-Step(s) • 4 Pieces Added</div>
+      </div>
+    </div>
+    <label class="done-toggle"><input type="checkbox" class="step-check" data-step="4"> Mark Step Done</label>
+  </div>
+  <div class="step-grid">
+    <div class="step-left">
+      <div class="cad3d-frame">
+        <div class="cad3d-box">
+          <div id="cadbox-4" data-cad3d='{&quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 4, &quot;subCount&quot;: 1, &quot;subLabels&quot;: [&quot;Sub-Step 4.1&quot;], &quot;posterSrc&quot;: &quot;images/step_04.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true}'></div>
+        </div>
+        <div class="substep-bar">
+          <button type="button" class="anim-play-btn" id="playbtn-4" onclick="togglePlayStep(4)">▶ Play All (1 Sub-Steps)</button>
+          <div class="subpills-wrap" id="subpills-4"><button type="button" class="sub-pill active" data-sub="1" onclick="triggerSubStep(4, 1)">4.1</button></div>
+          <div class="scrub-wrap">
+            <input type="range" id="scrub-4" min="0" max="100" value="100" oninput="scrubStep(4, this.value)">
+            <span id="scrubpct-4">100%</span>
+          </div>
+          <button type="button" class="fs-btn" onclick='openFullscreen3D({&quot;title&quot;: &quot;Step 04: Assemble &amp; Mount 4\u00d7 125mm All-Terrain Wheels&quot;, &quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 4, &quot;subCount&quot;: 1, &quot;subLabels&quot;: [&quot;Sub-Step 4.1&quot;], &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true})'>⛶ Fullscreen 3D</button>
+        </div>
+      </div>
+    </div>
+    <div class="step-right">
+      <div class="substep-list"><div class="substep-card active" id="subcard-4-1" onclick="triggerSubStep(4, 1)"><div class="substep-head"><span class="substep-num">4.1</span><span class="substep-title">Install 2 Part Type(s)</span><span class="substep-pcs">4 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(4, 1)" title="Animate 4.1">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Left Tire V2&quot;, &quot;name&quot;: &quot;Left Tire V2&quot;, &quot;sku&quot;: &quot;STD-CAD&quot;, &quot;img&quot;: &quot;images/parts/left_tire_v2.png&quot;, &quot;qtyText&quot;: &quot;2\u00d7 in Step 4.1 (2\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/left_tire_v2.png" alt="Left Tire V2" loading="lazy"><span class="rc-dot rc-blue"></span><strong>2×</strong><span>Left Tire V2</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Right Tire V2&quot;, &quot;name&quot;: &quot;Right Tire V2&quot;, &quot;sku&quot;: &quot;STD-CAD&quot;, &quot;img&quot;: &quot;images/parts/right_tire_v2.png&quot;, &quot;qtyText&quot;: &quot;2\u00d7 in Step 4.1 (2\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/right_tire_v2.png" alt="Right Tire V2" loading="lazy"><span class="rc-dot rc-blue"></span><strong>2×</strong><span>Right Tire V2</span></button></div></div></div>
+    </div>
+  </div>
+</section><div class="phase-banner" id="phase-2"><h2>Phase 2: Level 1 Deck — Base Plate, Titans &amp; LiDARs</h2></div>
+<section class="step-card" id="step-5">
+  <div class="step-head">
+    <div class="step-head-left">
+      <span class="step-num">STEP 05</span>
+      <div>
+        <h3>Attach Level 1 Base Plate B &amp; Vertical Columns</h3>
+        <div class="step-meta">2 Animated 3D Sub-Step(s) • 13 Pieces Added</div>
+      </div>
+    </div>
+    <label class="done-toggle"><input type="checkbox" class="step-check" data-step="5"> Mark Step Done</label>
+  </div>
+  <div class="step-grid">
+    <div class="step-left">
+      <div class="cad3d-frame">
+        <div class="cad3d-box">
+          <div id="cadbox-5" data-cad3d='{&quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 5, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 5.1&quot;, &quot;Sub-Step 5.2&quot;], &quot;posterSrc&quot;: &quot;images/step_05.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true}'></div>
+        </div>
+        <div class="substep-bar">
+          <button type="button" class="anim-play-btn" id="playbtn-5" onclick="togglePlayStep(5)">▶ Play All (2 Sub-Steps)</button>
+          <div class="subpills-wrap" id="subpills-5"><button type="button" class="sub-pill" data-sub="1" onclick="triggerSubStep(5, 1)">5.1</button><button type="button" class="sub-pill active" data-sub="2" onclick="triggerSubStep(5, 2)">5.2</button></div>
+          <div class="scrub-wrap">
+            <input type="range" id="scrub-5" min="0" max="100" value="100" oninput="scrubStep(5, this.value)">
+            <span id="scrubpct-5">100%</span>
+          </div>
+          <button type="button" class="fs-btn" onclick='openFullscreen3D({&quot;title&quot;: &quot;Step 05: Attach Level 1 Base Plate B &amp; Vertical Columns&quot;, &quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 5, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 5.1&quot;, &quot;Sub-Step 5.2&quot;], &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true})'>⛶ Fullscreen 3D</button>
+        </div>
+      </div>
+    </div>
+    <div class="step-right">
+      <div class="substep-list"><div class="substep-card" id="subcard-5-1" onclick="triggerSubStep(5, 1)"><div class="substep-head"><span class="substep-num">5.1</span><span class="substep-title">Install 1 Part Type(s)</span><span class="substep-pcs">1 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(5, 1)" title="Animate 5.1">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Base Plate V2&quot;, &quot;name&quot;: &quot;Robot Base Plate B (432\u00d7336\u00d73mm)&quot;, &quot;sku&quot;: &quot;73998&quot;, &quot;img&quot;: &quot;images/parts/base_plate_v2.png&quot;, &quot;qtyText&quot;: &quot;1\u00d7 in Step 5.1 (2\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/base_plate_v2.png" alt="Base Plate V2" loading="lazy"><span class="rc-dot rc-blue"></span><strong>1×</strong><span>Robot Base Plate B (432×336×3mm)</span></button></div></div><div class="substep-card active" id="subcard-5-2" onclick="triggerSubStep(5, 2)"><div class="substep-head"><span class="substep-num">5.2</span><span class="substep-title">Install 2 Part Type(s)</span><span class="substep-pcs">12 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(5, 2)" title="Animate 5.2">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;M3 x 30mm Socket Head&quot;, &quot;name&quot;: &quot;M3 \u00d7 30mm Socket Head Cap Screw&quot;, &quot;sku&quot;: &quot;76206-50&quot;, &quot;img&quot;: &quot;images/parts/m3_x_30mm_socket_head.png&quot;, &quot;qtyText&quot;: &quot;8\u00d7 in Step 5.2 (8\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/m3_x_30mm_socket_head.png" alt="M3 x 30mm Socket Head" loading="lazy"><span class="rc-dot rc-blue"></span><strong>8×</strong><span>M3 × 30mm Socket Head Cap Screw</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;60mm-t-slot-extrusion&quot;, &quot;name&quot;: &quot;64mm T-Slot Extrusion&quot;, &quot;sku&quot;: &quot;76129&quot;, &quot;img&quot;: &quot;images/parts/60mm_t_slot_extrusion.png&quot;, &quot;qtyText&quot;: &quot;4\u00d7 in Step 5.2 (8\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/60mm_t_slot_extrusion.png" alt="60mm-t-slot-extrusion" loading="lazy"><span class="rc-dot rc-blue"></span><strong>4×</strong><span>64mm T-Slot Extrusion</span></button></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="step-card" id="step-6">
+  <div class="step-head">
+    <div class="step-head-left">
+      <span class="step-num">STEP 06</span>
+      <div>
+        <h3>Mount 2× Titan Quad Motor Controllers (Level 1)</h3>
+        <div class="step-meta">1 Animated 3D Sub-Step(s) • 2 Pieces Added</div>
+      </div>
+    </div>
+    <label class="done-toggle"><input type="checkbox" class="step-check" data-step="6"> Mark Step Done</label>
+  </div>
+  <div class="step-grid">
+    <div class="step-left">
+      <div class="cad3d-frame">
+        <div class="cad3d-box">
+          <div id="cadbox-6" data-cad3d='{&quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 6, &quot;subCount&quot;: 1, &quot;subLabels&quot;: [&quot;Sub-Step 6.1&quot;], &quot;posterSrc&quot;: &quot;images/step_06.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true}'></div>
+        </div>
+        <div class="substep-bar">
+          <button type="button" class="anim-play-btn" id="playbtn-6" onclick="togglePlayStep(6)">▶ Play All (1 Sub-Steps)</button>
+          <div class="subpills-wrap" id="subpills-6"><button type="button" class="sub-pill active" data-sub="1" onclick="triggerSubStep(6, 1)">6.1</button></div>
+          <div class="scrub-wrap">
+            <input type="range" id="scrub-6" min="0" max="100" value="100" oninput="scrubStep(6, this.value)">
+            <span id="scrubpct-6">100%</span>
+          </div>
+          <button type="button" class="fs-btn" onclick='openFullscreen3D({&quot;title&quot;: &quot;Step 06: Mount 2\u00d7 Titan Quad Motor Controllers (Level 1)&quot;, &quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 6, &quot;subCount&quot;: 1, &quot;subLabels&quot;: [&quot;Sub-Step 6.1&quot;], &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true})'>⛶ Fullscreen 3D</button>
+        </div>
+      </div>
+    </div>
+    <div class="step-right">
+      <div class="substep-list"><div class="substep-card active" id="subcard-6-1" onclick="triggerSubStep(6, 1)"><div class="substep-head"><span class="substep-num">6.1</span><span class="substep-title">Install 1 Part Type(s)</span><span class="substep-pcs">2 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(6, 1)" title="Animate 6.1">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Titan&quot;, &quot;name&quot;: &quot;Titan Quad Motor Controller&quot;, &quot;sku&quot;: &quot;70152&quot;, &quot;img&quot;: &quot;images/parts/titan.png&quot;, &quot;qtyText&quot;: &quot;2\u00d7 in Step 6.1 (2\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/titan.png" alt="Titan" loading="lazy"><span class="rc-dot rc-blue"></span><strong>2×</strong><span>Titan Quad Motor Controller</span></button></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="step-card" id="step-7">
+  <div class="step-head">
+    <div class="step-head-left">
+      <span class="step-num">STEP 07</span>
+      <div>
+        <h3>Mount Front &amp; Rear T-Mini LiDARs &amp; Control Units</h3>
+        <div class="step-meta">2 Animated 3D Sub-Step(s) • 4 Pieces Added</div>
+      </div>
+    </div>
+    <label class="done-toggle"><input type="checkbox" class="step-check" data-step="7"> Mark Step Done</label>
+  </div>
+  <div class="step-grid">
+    <div class="step-left">
+      <div class="cad3d-frame">
+        <div class="cad3d-box">
+          <div id="cadbox-7" data-cad3d='{&quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 7, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 7.1&quot;, &quot;Sub-Step 7.2&quot;], &quot;posterSrc&quot;: &quot;images/step_07.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true}'></div>
+        </div>
+        <div class="substep-bar">
+          <button type="button" class="anim-play-btn" id="playbtn-7" onclick="togglePlayStep(7)">▶ Play All (2 Sub-Steps)</button>
+          <div class="subpills-wrap" id="subpills-7"><button type="button" class="sub-pill" data-sub="1" onclick="triggerSubStep(7, 1)">7.1</button><button type="button" class="sub-pill active" data-sub="2" onclick="triggerSubStep(7, 2)">7.2</button></div>
+          <div class="scrub-wrap">
+            <input type="range" id="scrub-7" min="0" max="100" value="100" oninput="scrubStep(7, this.value)">
+            <span id="scrubpct-7">100%</span>
+          </div>
+          <button type="button" class="fs-btn" onclick='openFullscreen3D({&quot;title&quot;: &quot;Step 07: Mount Front &amp; Rear T-Mini LiDARs &amp; Control Units&quot;, &quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 7, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 7.1&quot;, &quot;Sub-Step 7.2&quot;], &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true})'>⛶ Fullscreen 3D</button>
+        </div>
+      </div>
+    </div>
+    <div class="step-right">
+      <div class="substep-list"><div class="substep-card" id="subcard-7-1" onclick="triggerSubStep(7, 1)"><div class="substep-head"><span class="substep-num">7.1</span><span class="substep-title">Install 1 Part Type(s)</span><span class="substep-pcs">2 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(7, 1)" title="Animate 7.1">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Lidar Control Unit&quot;, &quot;name&quot;: &quot;T-Mini LiDAR &amp; Control Unit&quot;, &quot;sku&quot;: &quot;70499&quot;, &quot;img&quot;: &quot;images/parts/lidar_control_unit.png&quot;, &quot;qtyText&quot;: &quot;2\u00d7 in Step 7.1 (2\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/lidar_control_unit.png" alt="Lidar Control Unit" loading="lazy"><span class="rc-dot rc-blue"></span><strong>2×</strong><span>T-Mini LiDAR &amp; Control Unit</span></button></div></div><div class="substep-card active" id="subcard-7-2" onclick="triggerSubStep(7, 2)"><div class="substep-head"><span class="substep-num">7.2</span><span class="substep-title">Install 1 Part Type(s)</span><span class="substep-pcs">2 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(7, 2)" title="Animate 7.2">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Micro Lidar&quot;, &quot;name&quot;: &quot;T-Mini LiDAR &amp; Control Unit&quot;, &quot;sku&quot;: &quot;70499&quot;, &quot;img&quot;: &quot;images/parts/micro_lidar.png&quot;, &quot;qtyText&quot;: &quot;2\u00d7 in Step 7.2 (2\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/micro_lidar.png" alt="Micro Lidar" loading="lazy"><span class="rc-dot rc-blue"></span><strong>2×</strong><span>T-Mini LiDAR &amp; Control Unit</span></button></div></div></div>
+    </div>
+  </div>
+</section><div class="phase-banner" id="phase-3"><h2>Phase 3: Level 2 Deck — Power, VMX2 &amp; Batteries</h2></div>
+<section class="step-card" id="step-8">
+  <div class="step-head">
+    <div class="step-head-left">
+      <span class="step-num">STEP 08</span>
+      <div>
+        <h3>Attach Level 2 Middle Deck (Base Plate B #2)</h3>
+        <div class="step-meta">2 Animated 3D Sub-Step(s) • 61 Pieces Added</div>
+      </div>
+    </div>
+    <label class="done-toggle"><input type="checkbox" class="step-check" data-step="8"> Mark Step Done</label>
+  </div>
+  <div class="step-grid">
+    <div class="step-left">
+      <div class="cad3d-frame">
+        <div class="cad3d-box">
+          <div id="cadbox-8" data-cad3d='{&quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 8, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 8.1&quot;, &quot;Sub-Step 8.2&quot;], &quot;posterSrc&quot;: &quot;images/step_08.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true}'></div>
+        </div>
+        <div class="substep-bar">
+          <button type="button" class="anim-play-btn" id="playbtn-8" onclick="togglePlayStep(8)">▶ Play All (2 Sub-Steps)</button>
+          <div class="subpills-wrap" id="subpills-8"><button type="button" class="sub-pill" data-sub="1" onclick="triggerSubStep(8, 1)">8.1</button><button type="button" class="sub-pill active" data-sub="2" onclick="triggerSubStep(8, 2)">8.2</button></div>
+          <div class="scrub-wrap">
+            <input type="range" id="scrub-8" min="0" max="100" value="100" oninput="scrubStep(8, this.value)">
+            <span id="scrubpct-8">100%</span>
+          </div>
+          <button type="button" class="fs-btn" onclick='openFullscreen3D({&quot;title&quot;: &quot;Step 08: Attach Level 2 Middle Deck (Base Plate B #2)&quot;, &quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 8, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 8.1&quot;, &quot;Sub-Step 8.2&quot;], &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true})'>⛶ Fullscreen 3D</button>
+        </div>
+      </div>
+    </div>
+    <div class="step-right">
+      <div class="substep-list"><div class="substep-card" id="subcard-8-1" onclick="triggerSubStep(8, 1)"><div class="substep-head"><span class="substep-num">8.1</span><span class="substep-title">Install 1 Part Type(s)</span><span class="substep-pcs">1 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(8, 1)" title="Animate 8.1">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Base Plate V2&quot;, &quot;name&quot;: &quot;Robot Base Plate B (432\u00d7336\u00d73mm)&quot;, &quot;sku&quot;: &quot;73998&quot;, &quot;img&quot;: &quot;images/parts/base_plate_v2.png&quot;, &quot;qtyText&quot;: &quot;1\u00d7 in Step 8.1 (2\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/base_plate_v2.png" alt="Base Plate V2" loading="lazy"><span class="rc-dot rc-blue"></span><strong>1×</strong><span>Robot Base Plate B (432×336×3mm)</span></button></div></div><div class="substep-card active" id="subcard-8-2" onclick="triggerSubStep(8, 2)"><div class="substep-head"><span class="substep-num">8.2</span><span class="substep-title">Install 4 Part Type(s)</span><span class="substep-pcs">60 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(8, 2)" title="Animate 8.2">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;M3 x 12mm Socket Head&quot;, &quot;name&quot;: &quot;6mm Hex Shaft Nylon Spacer 2mm&quot;, &quot;sku&quot;: &quot;76306H-24&quot;, &quot;img&quot;: &quot;images/parts/m3_x_12mm_socket_head.png&quot;, &quot;qtyText&quot;: &quot;36\u00d7 in Step 8.2 (76\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/m3_x_12mm_socket_head.png" alt="M3 x 12mm Socket Head" loading="lazy"><span class="rc-dot rc-blue"></span><strong>36×</strong><span>6mm Hex Shaft Nylon Spacer 2mm</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;M3 x 8mm Socket Head&quot;, &quot;name&quot;: &quot;M3 \u00d7 8mm Socket Head Cap Screw&quot;, &quot;sku&quot;: &quot;76200-100&quot;, &quot;img&quot;: &quot;images/parts/m3_x_8mm_socket_head.png&quot;, &quot;qtyText&quot;: &quot;12\u00d7 in Step 8.2 (34\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/m3_x_8mm_socket_head.png" alt="M3 x 8mm Socket Head" loading="lazy"><span class="rc-dot rc-blue"></span><strong>12×</strong><span>M3 × 8mm Socket Head Cap Screw</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;M3 Nyloc Nut&quot;, &quot;name&quot;: &quot;M3 Nyloc Nut&quot;, &quot;sku&quot;: &quot;76205-100&quot;, &quot;img&quot;: &quot;images/parts/m3_nyloc_nut.png&quot;, &quot;qtyText&quot;: &quot;8\u00d7 in Step 8.2 (24\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/m3_nyloc_nut.png" alt="M3 Nyloc Nut" loading="lazy"><span class="rc-dot rc-blue"></span><strong>8×</strong><span>M3 Nyloc Nut</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;M3 x 20mm Socket Head&quot;, &quot;name&quot;: &quot;M3 \u00d7 20mm Socket Head Cap Screw&quot;, &quot;sku&quot;: &quot;76209-50&quot;, &quot;img&quot;: &quot;images/parts/m3_x_20mm_socket_head.png&quot;, &quot;qtyText&quot;: &quot;4\u00d7 in Step 8.2 (4\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/m3_x_20mm_socket_head.png" alt="M3 x 20mm Socket Head" loading="lazy"><span class="rc-dot rc-blue"></span><strong>4×</strong><span>M3 × 20mm Socket Head Cap Screw</span></button></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="step-card" id="step-9">
+  <div class="step-head">
+    <div class="step-head-left">
+      <span class="step-num">STEP 09</span>
+      <div>
+        <h3>Mount HCPDB Power Board &amp; VMX2 Robotics Controller</h3>
+        <div class="step-meta">2 Animated 3D Sub-Step(s) • 2 Pieces Added</div>
+      </div>
+    </div>
+    <label class="done-toggle"><input type="checkbox" class="step-check" data-step="9"> Mark Step Done</label>
+  </div>
+  <div class="step-grid">
+    <div class="step-left">
+      <div class="cad3d-frame">
+        <div class="cad3d-box">
+          <div id="cadbox-9" data-cad3d='{&quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 9, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 9.1&quot;, &quot;Sub-Step 9.2&quot;], &quot;posterSrc&quot;: &quot;images/step_09.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true}'></div>
+        </div>
+        <div class="substep-bar">
+          <button type="button" class="anim-play-btn" id="playbtn-9" onclick="togglePlayStep(9)">▶ Play All (2 Sub-Steps)</button>
+          <div class="subpills-wrap" id="subpills-9"><button type="button" class="sub-pill" data-sub="1" onclick="triggerSubStep(9, 1)">9.1</button><button type="button" class="sub-pill active" data-sub="2" onclick="triggerSubStep(9, 2)">9.2</button></div>
+          <div class="scrub-wrap">
+            <input type="range" id="scrub-9" min="0" max="100" value="100" oninput="scrubStep(9, this.value)">
+            <span id="scrubpct-9">100%</span>
+          </div>
+          <button type="button" class="fs-btn" onclick='openFullscreen3D({&quot;title&quot;: &quot;Step 09: Mount HCPDB Power Board &amp; VMX2 Robotics Controller&quot;, &quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 9, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 9.1&quot;, &quot;Sub-Step 9.2&quot;], &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true})'>⛶ Fullscreen 3D</button>
+        </div>
+      </div>
+    </div>
+    <div class="step-right">
+      <div class="substep-list"><div class="substep-card" id="subcard-9-1" onclick="triggerSubStep(9, 1)"><div class="substep-head"><span class="substep-num">9.1</span><span class="substep-title">Install 1 Part Type(s)</span><span class="substep-pcs">1 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(9, 1)" title="Animate 9.1">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Assem1&quot;, &quot;name&quot;: &quot;High-Current Power Distribution Board (HCPDB)&quot;, &quot;sku&quot;: &quot;70028&quot;, &quot;img&quot;: &quot;images/parts/assem1.png&quot;, &quot;qtyText&quot;: &quot;1\u00d7 in Step 9.1 (1\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/assem1.png" alt="Assem1" loading="lazy"><span class="rc-dot rc-blue"></span><strong>1×</strong><span>High-Current Power Distribution Board (HCPDB)</span></button></div></div><div class="substep-card active" id="subcard-9-2" onclick="triggerSubStep(9, 2)"><div class="substep-head"><span class="substep-num">9.2</span><span class="substep-title">Install 1 Part Type(s)</span><span class="substep-pcs">1 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(9, 2)" title="Animate 9.2">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;VMX&quot;, &quot;name&quot;: &quot;VMX2 Robotics Controller&quot;, &quot;sku&quot;: &quot;70174&quot;, &quot;img&quot;: &quot;images/parts/vmx.png&quot;, &quot;qtyText&quot;: &quot;1\u00d7 in Step 9.2 (1\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/vmx.png" alt="VMX" loading="lazy"><span class="rc-dot rc-blue"></span><strong>1×</strong><span>VMX2 Robotics Controller</span></button></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="step-card" id="step-10">
+  <div class="step-head">
+    <div class="step-head-left">
+      <span class="step-num">STEP 10</span>
+      <div>
+        <h3>Install Side-Mounted 12V Batteries &amp; Level-2 Columns</h3>
+        <div class="step-meta">2 Animated 3D Sub-Step(s) • 8 Pieces Added</div>
+      </div>
+    </div>
+    <label class="done-toggle"><input type="checkbox" class="step-check" data-step="10"> Mark Step Done</label>
+  </div>
+  <div class="step-grid">
+    <div class="step-left">
+      <div class="cad3d-frame">
+        <div class="cad3d-box">
+          <div id="cadbox-10" data-cad3d='{&quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 10, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 10.1&quot;, &quot;Sub-Step 10.2&quot;], &quot;posterSrc&quot;: &quot;images/step_10.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true}'></div>
+        </div>
+        <div class="substep-bar">
+          <button type="button" class="anim-play-btn" id="playbtn-10" onclick="togglePlayStep(10)">▶ Play All (2 Sub-Steps)</button>
+          <div class="subpills-wrap" id="subpills-10"><button type="button" class="sub-pill" data-sub="1" onclick="triggerSubStep(10, 1)">10.1</button><button type="button" class="sub-pill active" data-sub="2" onclick="triggerSubStep(10, 2)">10.2</button></div>
+          <div class="scrub-wrap">
+            <input type="range" id="scrub-10" min="0" max="100" value="100" oninput="scrubStep(10, this.value)">
+            <span id="scrubpct-10">100%</span>
+          </div>
+          <button type="button" class="fs-btn" onclick='openFullscreen3D({&quot;title&quot;: &quot;Step 10: Install Side-Mounted 12V Batteries &amp; Level-2 Columns&quot;, &quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 10, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 10.1&quot;, &quot;Sub-Step 10.2&quot;], &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true})'>⛶ Fullscreen 3D</button>
+        </div>
+      </div>
+    </div>
+    <div class="step-right">
+      <div class="substep-list"><div class="substep-card" id="subcard-10-1" onclick="triggerSubStep(10, 1)"><div class="substep-head"><span class="substep-num">10.1</span><span class="substep-title">Install 2 Part Type(s)</span><span class="substep-pcs">4 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(10, 1)" title="Animate 10.1">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Side Mounted Battery&quot;, &quot;name&quot;: &quot;12V 3,000 mAh NiMH Battery Pack&quot;, &quot;sku&quot;: &quot;70018&quot;, &quot;img&quot;: &quot;images/parts/side_mounted_battery.png&quot;, &quot;qtyText&quot;: &quot;2\u00d7 in Step 10.1 (2\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/side_mounted_battery.png" alt="Side Mounted Battery" loading="lazy"><span class="rc-dot rc-blue"></span><strong>2×</strong><span>12V 3,000 mAh NiMH Battery Pack</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Updated Battery&quot;, &quot;name&quot;: &quot;12V 3,000 mAh NiMH Battery Pack&quot;, &quot;sku&quot;: &quot;70018&quot;, &quot;img&quot;: &quot;images/parts/updated_battery.png&quot;, &quot;qtyText&quot;: &quot;2\u00d7 in Step 10.1 (2\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/updated_battery.png" alt="Updated Battery" loading="lazy"><span class="rc-dot rc-blue"></span><strong>2×</strong><span>12V 3,000 mAh NiMH Battery Pack</span></button></div></div><div class="substep-card active" id="subcard-10-2" onclick="triggerSubStep(10, 2)"><div class="substep-head"><span class="substep-num">10.2</span><span class="substep-title">Install 1 Part Type(s)</span><span class="substep-pcs">4 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(10, 2)" title="Animate 10.2">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;60mm-t-slot-extrusion&quot;, &quot;name&quot;: &quot;64mm T-Slot Extrusion&quot;, &quot;sku&quot;: &quot;76129&quot;, &quot;img&quot;: &quot;images/parts/60mm_t_slot_extrusion.png&quot;, &quot;qtyText&quot;: &quot;4\u00d7 in Step 10.2 (8\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/60mm_t_slot_extrusion.png" alt="60mm-t-slot-extrusion" loading="lazy"><span class="rc-dot rc-blue"></span><strong>4×</strong><span>64mm T-Slot Extrusion</span></button></div></div></div>
+    </div>
+  </div>
+</section><div class="phase-banner" id="phase-4"><h2>Phase 4: Level 3 — Top Plate, Control Panel &amp; LED Tower</h2></div>
+<section class="step-card" id="step-11">
+  <div class="step-head">
+    <div class="step-head-left">
+      <span class="step-num">STEP 11</span>
+      <div>
+        <h3>Mount Control Panel Housing, LED Interface &amp; Top Plate</h3>
+        <div class="step-meta">2 Animated 3D Sub-Step(s) • 22 Pieces Added</div>
+      </div>
+    </div>
+    <label class="done-toggle"><input type="checkbox" class="step-check" data-step="11"> Mark Step Done</label>
+  </div>
+  <div class="step-grid">
+    <div class="step-left">
+      <div class="cad3d-frame">
+        <div class="cad3d-box">
+          <div id="cadbox-11" data-cad3d='{&quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 11, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 11.1&quot;, &quot;Sub-Step 11.2&quot;], &quot;posterSrc&quot;: &quot;images/step_11.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true}'></div>
+        </div>
+        <div class="substep-bar">
+          <button type="button" class="anim-play-btn" id="playbtn-11" onclick="togglePlayStep(11)">▶ Play All (2 Sub-Steps)</button>
+          <div class="subpills-wrap" id="subpills-11"><button type="button" class="sub-pill" data-sub="1" onclick="triggerSubStep(11, 1)">11.1</button><button type="button" class="sub-pill active" data-sub="2" onclick="triggerSubStep(11, 2)">11.2</button></div>
+          <div class="scrub-wrap">
+            <input type="range" id="scrub-11" min="0" max="100" value="100" oninput="scrubStep(11, this.value)">
+            <span id="scrubpct-11">100%</span>
+          </div>
+          <button type="button" class="fs-btn" onclick='openFullscreen3D({&quot;title&quot;: &quot;Step 11: Mount Control Panel Housing, LED Interface &amp; Top Plate&quot;, &quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 11, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 11.1&quot;, &quot;Sub-Step 11.2&quot;], &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true})'>⛶ Fullscreen 3D</button>
+        </div>
+      </div>
+    </div>
+    <div class="step-right">
+      <div class="substep-list"><div class="substep-card" id="subcard-11-1" onclick="triggerSubStep(11, 1)"><div class="substep-head"><span class="substep-num">11.1</span><span class="substep-title">Install 3 Part Type(s)</span><span class="substep-pcs">3 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(11, 1)" title="Animate 11.1">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;CP Mount V2&quot;, &quot;name&quot;: &quot;Control Panel Mount&quot;, &quot;sku&quot;: &quot;70171CPM&quot;, &quot;img&quot;: &quot;images/parts/cp_mount_v2.png&quot;, &quot;qtyText&quot;: &quot;1\u00d7 in Step 11.1 (1\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/cp_mount_v2.png" alt="CP Mount V2" loading="lazy"><span class="rc-dot rc-blue"></span><strong>1×</strong><span>Control Panel Mount</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;LED Tower Interface Board Mount&quot;, &quot;name&quot;: &quot;Light Tower PCB Mount&quot;, &quot;sku&quot;: &quot;70113PCBM&quot;, &quot;img&quot;: &quot;images/parts/led_tower_interface_board_mount.png&quot;, &quot;qtyText&quot;: &quot;1\u00d7 in Step 11.1 (1\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/led_tower_interface_board_mount.png" alt="LED Tower Interface Board Mount" loading="lazy"><span class="rc-dot rc-blue"></span><strong>1×</strong><span>Light Tower PCB Mount</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;LED Tower Interface Board PCB&quot;, &quot;name&quot;: &quot;Light Tower PCB Mount&quot;, &quot;sku&quot;: &quot;70113PCBM&quot;, &quot;img&quot;: &quot;images/parts/led_tower_interface_board_pcb.png&quot;, &quot;qtyText&quot;: &quot;1\u00d7 in Step 11.1 (1\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/led_tower_interface_board_pcb.png" alt="LED Tower Interface Board PCB" loading="lazy"><span class="rc-dot rc-blue"></span><strong>1×</strong><span>Light Tower PCB Mount</span></button></div></div><div class="substep-card active" id="subcard-11-2" onclick="triggerSubStep(11, 2)"><div class="substep-head"><span class="substep-num">11.2</span><span class="substep-title">Install 3 Part Type(s)</span><span class="substep-pcs">19 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(11, 2)" title="Animate 11.2">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;M3 x 12mm Socket Head&quot;, &quot;name&quot;: &quot;6mm Hex Shaft Nylon Spacer 2mm&quot;, &quot;sku&quot;: &quot;76306H-24&quot;, &quot;img&quot;: &quot;images/parts/m3_x_12mm_socket_head.png&quot;, &quot;qtyText&quot;: &quot;16\u00d7 in Step 11.2 (76\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/m3_x_12mm_socket_head.png" alt="M3 x 12mm Socket Head" loading="lazy"><span class="rc-dot rc-blue"></span><strong>16×</strong><span>6mm Hex Shaft Nylon Spacer 2mm</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;M3 x 8mm Socket Head&quot;, &quot;name&quot;: &quot;M3 \u00d7 8mm Socket Head Cap Screw&quot;, &quot;sku&quot;: &quot;76200-100&quot;, &quot;img&quot;: &quot;images/parts/m3_x_8mm_socket_head.png&quot;, &quot;qtyText&quot;: &quot;2\u00d7 in Step 11.2 (34\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/m3_x_8mm_socket_head.png" alt="M3 x 8mm Socket Head" loading="lazy"><span class="rc-dot rc-blue"></span><strong>2×</strong><span>M3 × 8mm Socket Head Cap Screw</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;Top Plate V2&quot;, &quot;name&quot;: &quot;Robot Base Plate T (432\u00d7336\u00d73mm)&quot;, &quot;sku&quot;: &quot;73999&quot;, &quot;img&quot;: &quot;images/parts/top_plate_v2.png&quot;, &quot;qtyText&quot;: &quot;1\u00d7 in Step 11.2 (1\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/top_plate_v2.png" alt="Top Plate V2" loading="lazy"><span class="rc-dot rc-blue"></span><strong>1×</strong><span>Robot Base Plate T (432×336×3mm)</span></button></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="step-card" id="step-12">
+  <div class="step-head">
+    <div class="step-head-left">
+      <span class="step-num">STEP 12</span>
+      <div>
+        <h3>Install Power Control Panel V2 (E-Stop) &amp; LED Light Tower</h3>
+        <div class="step-meta">2 Animated 3D Sub-Step(s) • 14 Pieces Added</div>
+      </div>
+    </div>
+    <label class="done-toggle"><input type="checkbox" class="step-check" data-step="12"> Mark Step Done</label>
+  </div>
+  <div class="step-grid">
+    <div class="step-left">
+      <div class="cad3d-frame">
+        <div class="cad3d-box">
+          <div id="cadbox-12" data-cad3d='{&quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 12, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 12.1&quot;, &quot;Sub-Step 12.2&quot;], &quot;posterSrc&quot;: &quot;images/step_12.png&quot;, &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true}'></div>
+        </div>
+        <div class="substep-bar">
+          <button type="button" class="anim-play-btn" id="playbtn-12" onclick="togglePlayStep(12)">▶ Play All (2 Sub-Steps)</button>
+          <div class="subpills-wrap" id="subpills-12"><button type="button" class="sub-pill" data-sub="1" onclick="triggerSubStep(12, 1)">12.1</button><button type="button" class="sub-pill active" data-sub="2" onclick="triggerSubStep(12, 2)">12.2</button></div>
+          <div class="scrub-wrap">
+            <input type="range" id="scrub-12" min="0" max="100" value="100" oninput="scrubStep(12, this.value)">
+            <span id="scrubpct-12">100%</span>
+          </div>
+          <button type="button" class="fs-btn" onclick='openFullscreen3D({&quot;title&quot;: &quot;Step 12: Install Power Control Panel V2 (E-Stop) &amp; LED Light Tower&quot;, &quot;mode&quot;: &quot;step&quot;, &quot;step&quot;: 12, &quot;subCount&quot;: 2, &quot;subLabels&quot;: [&quot;Sub-Step 12.1&quot;, &quot;Sub-Step 12.2&quot;], &quot;initYaw&quot;: 2.35, &quot;initPitch&quot;: 0.46, &quot;initZoom&quot;: 1.05, &quot;multiColor&quot;: true, &quot;showEdges&quot;: true})'>⛶ Fullscreen 3D</button>
+        </div>
+      </div>
+    </div>
+    <div class="step-right">
+      <div class="substep-list"><div class="substep-card" id="subcard-12-1" onclick="triggerSubStep(12, 1)"><div class="substep-head"><span class="substep-num">12.1</span><span class="substep-title">Install 1 Part Type(s)</span><span class="substep-pcs">1 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(12, 1)" title="Animate 12.1">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;CPV2&quot;, &quot;name&quot;: &quot;Power Control Panel V2&quot;, &quot;sku&quot;: &quot;70171&quot;, &quot;img&quot;: &quot;images/parts/cpv2.png&quot;, &quot;qtyText&quot;: &quot;1\u00d7 in Step 12.1 (1\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/cpv2.png" alt="CPV2" loading="lazy"><span class="rc-dot rc-blue"></span><strong>1×</strong><span>Power Control Panel V2</span></button></div></div><div class="substep-card active" id="subcard-12-2" onclick="triggerSubStep(12, 2)"><div class="substep-head"><span class="substep-num">12.2</span><span class="substep-title">Install 2 Part Type(s)</span><span class="substep-pcs">13 pcs</span><button type="button" class="substep-play-mini" onclick="event.stopPropagation(); triggerSubStep(12, 2)" title="Animate 12.2">▶</button></div><div class="substep-chips"><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;M3 x 8mm Socket Head&quot;, &quot;name&quot;: &quot;M3 \u00d7 8mm Socket Head Cap Screw&quot;, &quot;sku&quot;: &quot;76200-100&quot;, &quot;img&quot;: &quot;images/parts/m3_x_8mm_socket_head.png&quot;, &quot;qtyText&quot;: &quot;12\u00d7 in Step 12.2 (34\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/m3_x_8mm_socket_head.png" alt="M3 x 8mm Socket Head" loading="lazy"><span class="rc-dot rc-blue"></span><strong>12×</strong><span>M3 × 8mm Socket Head Cap Screw</span></button><button type="button" class="sub-part-chip" onclick='event.stopPropagation(); openPartModal({&quot;proto&quot;: &quot;LED Light Tower&quot;, &quot;name&quot;: &quot;LED Light Tower&quot;, &quot;sku&quot;: &quot;70113&quot;, &quot;img&quot;: &quot;images/parts/led_light_tower.png&quot;, &quot;qtyText&quot;: &quot;1\u00d7 in Step 12.2 (1\u00d7 total)&quot;, &quot;stpFile&quot;: &quot;WS Base Robot Diff Drive All Terrain.STEP&quot;})'><img src="images/parts/led_light_tower.png" alt="LED Light Tower" loading="lazy"><span class="rc-dot rc-blue"></span><strong>1×</strong><span>LED Light Tower</span></button></div></div></div>
+    </div>
+  </div>
+</section>
+
+  <section class="section-card" id="bom">
+    <h2 style="margin-top:0;color:var(--navy);">Complete Bill of Materials — 40 Part Types (358 Pieces)</h2>
+    <table class="bom-table">
+      <thead><tr><th>✓</th><th>Preview</th><th>Kit 70211 SKU</th><th>Part Name</th><th>Build Step</th><th>Qty Robot</th><th>Qty Kit 70211</th></tr></thead>
+      <tbody><tr><td><input type="checkbox" class="bom-check" data-id="bom-1"></td><td><img src="images/parts/m3_x_12mm_socket_head.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76306H-24</code></td><td><strong>6mm Hex Shaft Nylon Spacer 2mm</strong><br><small style="color:#64748b">M3 x 12mm Socket Head</small></td><td>Step 01</td><td><strong>76×</strong></td><td>48</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-2"></td><td><img src="images/parts/m3_x_10mm_socket_head.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76201-100</code></td><td><strong>M3 × 10mm Socket Head Cap Screw</strong><br><small style="color:#64748b">M3 x 10mm Socket Head</small></td><td>Step 01</td><td><strong>40×</strong></td><td>200</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-3"></td><td><img src="images/parts/m3_x_8mm_socket_head.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76200-100</code></td><td><strong>M3 × 8mm Socket Head Cap Screw</strong><br><small style="color:#64748b">M3 x 8mm Socket Head</small></td><td>Step 01</td><td><strong>34×</strong></td><td>200</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-4"></td><td><img src="images/parts/m3_nyloc_nut.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76205-100</code></td><td><strong>M3 Nyloc Nut</strong><br><small style="color:#64748b">M3 Nyloc Nut</small></td><td>Step 01</td><td><strong>24×</strong></td><td>100</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-5"></td><td><img src="images/parts/m3_x_25mm_socket_head.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76307H-12</code></td><td><strong>6mm Hex Shaft Nylon Spacer 5mm</strong><br><small style="color:#64748b">M3 x 25mm Socket Head</small></td><td>Step 01</td><td><strong>24×</strong></td><td>24</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-6"></td><td><img src="images/parts/m3_x_10mm_button_head.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76203-50</code></td><td><strong>M3 × 10mm Button Head Cap Screw</strong><br><small style="color:#64748b">M3 x 10mm Button Head</small></td><td>Step 01</td><td><strong>20×</strong></td><td>100</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-7"></td><td><img src="images/parts/m3_washer.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76217</code></td><td><strong>M3 Stainless Steel Flat Washer</strong><br><small style="color:#64748b">M3 Washer</small></td><td>Step 01</td><td><strong>4×</strong></td><td>50</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-8"></td><td><img src="images/parts/76012_336mm_u_channel.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76012</code></td><td><strong>336mm U-Channel</strong><br><small style="color:#64748b">76012-336mm-u-channel</small></td><td>Step 01</td><td><strong>2×</strong></td><td>2</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-9"></td><td><img src="images/parts/76125_192mm_t_slot_extrusion.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76125</code></td><td><strong>192mm T-Slot Extrusion</strong><br><small style="color:#64748b">76125-192mm-t-slot-extrusion</small></td><td>Step 01</td><td><strong>2×</strong></td><td>2</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-10"></td><td><img src="images/parts/50_9_maverick.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>75001-509</code></td><td><strong>Maverick Planetary Gearbox Motor 50.9:1</strong><br><small style="color:#64748b">50.9 Maverick</small></td><td>Step 02</td><td><strong>4×</strong></td><td>4</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-11"></td><td><img src="images/parts/clover_mount.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76137</code></td><td><strong>Clover Motor Mount</strong><br><small style="color:#64748b">Clover Mount</small></td><td>Step 02</td><td><strong>4×</strong></td><td>6</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-12"></td><td><img src="images/parts/5mm_6mm_hex_spacer.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76307H-12</code></td><td><strong>6mm Hex Shaft Nylon Spacer 5mm</strong><br><small style="color:#64748b">5mm - 6mm Hex Spacer</small></td><td>Step 03</td><td><strong>16×</strong></td><td>24</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-13"></td><td><img src="images/parts/pattern_spacer.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>STD-CAD</code></td><td><strong>Pattern Spacer</strong><br><small style="color:#64748b">Pattern Spacer</small></td><td>Step 03</td><td><strong>16×</strong></td><td>—</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-14"></td><td><img src="images/parts/2mm_6mm_hex_spacer.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76306H-24</code></td><td><strong>6mm Hex Shaft Nylon Spacer 2mm</strong><br><small style="color:#64748b">2mm - 6mm Hex Spacer</small></td><td>Step 03</td><td><strong>12×</strong></td><td>48</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-15"></td><td><img src="images/parts/6mm_hex_flanged_bearing.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76302H-12</code></td><td><strong>6mm Hex-Shaft Flanged Bearing</strong><br><small style="color:#64748b">6mm Hex Flanged Bearing</small></td><td>Step 03</td><td><strong>8×</strong></td><td>24</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-16"></td><td><img src="images/parts/miter_gear_v2_6mm_hex.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>77224H</code></td><td><strong>36T Hex-Shaft Helical Bevel Gear 1:1</strong><br><small style="color:#64748b">Miter Gear V2 - 6mm Hex</small></td><td>Step 03</td><td><strong>8×</strong></td><td>8</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-17"></td><td><img src="images/parts/1mm_6mm_hex_spacer.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76305H-24</code></td><td><strong>6mm Hex Shaft Nylon Spacer 1mm</strong><br><small style="color:#64748b">1mm - 6mm Hex Spacer</small></td><td>Step 03</td><td><strong>4×</strong></td><td>48</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-18"></td><td><img src="images/parts/6mm_hex_hub.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76295H</code></td><td><strong>Clamping 6mm Hex Shaft Hub</strong><br><small style="color:#64748b">6mm Hex Hub</small></td><td>Step 03</td><td><strong>4×</strong></td><td>10</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-19"></td><td><img src="images/parts/96mm_6mm_hex_shaft.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76161H-6</code></td><td><strong>6mm × 96mm Hex-Shaft</strong><br><small style="color:#64748b">96mm - 6mm Hex Shaft</small></td><td>Step 03</td><td><strong>4×</strong></td><td>6</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-20"></td><td><img src="images/parts/core.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>STD-CAD</code></td><td><strong>Core</strong><br><small style="color:#64748b">Core</small></td><td>Step 03</td><td><strong>4×</strong></td><td>—</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-21"></td><td><img src="images/parts/foam.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>STD-CAD</code></td><td><strong>Foam</strong><br><small style="color:#64748b">Foam</small></td><td>Step 03</td><td><strong>4×</strong></td><td>—</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-22"></td><td><img src="images/parts/left_tire_v2.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>STD-CAD</code></td><td><strong>Left Tire V2</strong><br><small style="color:#64748b">Left Tire V2</small></td><td>Step 04</td><td><strong>2×</strong></td><td>—</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-23"></td><td><img src="images/parts/right_tire_v2.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>STD-CAD</code></td><td><strong>Right Tire V2</strong><br><small style="color:#64748b">Right Tire V2</small></td><td>Step 04</td><td><strong>2×</strong></td><td>—</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-24"></td><td><img src="images/parts/60mm_t_slot_extrusion.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76129</code></td><td><strong>64mm T-Slot Extrusion</strong><br><small style="color:#64748b">60mm-t-slot-extrusion</small></td><td>Step 05</td><td><strong>8×</strong></td><td>8</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-25"></td><td><img src="images/parts/m3_x_30mm_socket_head.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76206-50</code></td><td><strong>M3 × 30mm Socket Head Cap Screw</strong><br><small style="color:#64748b">M3 x 30mm Socket Head</small></td><td>Step 05</td><td><strong>8×</strong></td><td>50</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-26"></td><td><img src="images/parts/base_plate_v2.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>73998</code></td><td><strong>Robot Base Plate B (432×336×3mm)</strong><br><small style="color:#64748b">Base Plate V2</small></td><td>Step 05</td><td><strong>2×</strong></td><td>2</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-27"></td><td><img src="images/parts/titan.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>70152</code></td><td><strong>Titan Quad Motor Controller</strong><br><small style="color:#64748b">Titan</small></td><td>Step 06</td><td><strong>2×</strong></td><td>2</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-28"></td><td><img src="images/parts/lidar_control_unit.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>70499</code></td><td><strong>T-Mini LiDAR &amp; Control Unit</strong><br><small style="color:#64748b">Lidar Control Unit</small></td><td>Step 07</td><td><strong>2×</strong></td><td>2</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-29"></td><td><img src="images/parts/micro_lidar.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>70499</code></td><td><strong>T-Mini LiDAR &amp; Control Unit</strong><br><small style="color:#64748b">Micro Lidar</small></td><td>Step 07</td><td><strong>2×</strong></td><td>2</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-30"></td><td><img src="images/parts/m3_x_20mm_socket_head.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>76209-50</code></td><td><strong>M3 × 20mm Socket Head Cap Screw</strong><br><small style="color:#64748b">M3 x 20mm Socket Head</small></td><td>Step 08</td><td><strong>4×</strong></td><td>50</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-31"></td><td><img src="images/parts/assem1.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>70028</code></td><td><strong>High-Current Power Distribution Board (HCPDB)</strong><br><small style="color:#64748b">Assem1</small></td><td>Step 09</td><td><strong>1×</strong></td><td>1</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-32"></td><td><img src="images/parts/vmx.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>70174</code></td><td><strong>VMX2 Robotics Controller</strong><br><small style="color:#64748b">VMX</small></td><td>Step 09</td><td><strong>1×</strong></td><td>1</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-33"></td><td><img src="images/parts/side_mounted_battery.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>70018</code></td><td><strong>12V 3,000 mAh NiMH Battery Pack</strong><br><small style="color:#64748b">Side Mounted Battery</small></td><td>Step 10</td><td><strong>2×</strong></td><td>2</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-34"></td><td><img src="images/parts/updated_battery.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>70018</code></td><td><strong>12V 3,000 mAh NiMH Battery Pack</strong><br><small style="color:#64748b">Updated Battery</small></td><td>Step 10</td><td><strong>2×</strong></td><td>2</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-35"></td><td><img src="images/parts/cp_mount_v2.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>70171CPM</code></td><td><strong>Control Panel Mount</strong><br><small style="color:#64748b">CP Mount V2</small></td><td>Step 11</td><td><strong>1×</strong></td><td>1</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-36"></td><td><img src="images/parts/led_tower_interface_board_mount.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>70113PCBM</code></td><td><strong>Light Tower PCB Mount</strong><br><small style="color:#64748b">LED Tower Interface Board Mount</small></td><td>Step 11</td><td><strong>1×</strong></td><td>1</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-37"></td><td><img src="images/parts/led_tower_interface_board_pcb.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>70113PCBM</code></td><td><strong>Light Tower PCB Mount</strong><br><small style="color:#64748b">LED Tower Interface Board PCB</small></td><td>Step 11</td><td><strong>1×</strong></td><td>1</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-38"></td><td><img src="images/parts/top_plate_v2.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>73999</code></td><td><strong>Robot Base Plate T (432×336×3mm)</strong><br><small style="color:#64748b">Top Plate V2</small></td><td>Step 11</td><td><strong>1×</strong></td><td>1</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-39"></td><td><img src="images/parts/cpv2.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>70171</code></td><td><strong>Power Control Panel V2</strong><br><small style="color:#64748b">CPV2</small></td><td>Step 12</td><td><strong>1×</strong></td><td>1</td></tr><tr><td><input type="checkbox" class="bom-check" data-id="bom-40"></td><td><img src="images/parts/led_light_tower.png" style="width:42px;height:42px;object-fit:contain;border-radius:6px;background:#f1f5f9;" loading="lazy"></td><td><code>70113</code></td><td><strong>LED Light Tower</strong><br><small style="color:#64748b">LED Light Tower</small></td><td>Step 12</td><td><strong>1×</strong></td><td>1</td></tr></tbody>
+    </table>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="part-modal" onclick="if(event.target===this) closePartModal()">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div><h3 id="pm-title">Part</h3><div class="modal-meta">SKU: <code id="pm-sku">—</code> | <span id="pm-qty">—</span></div></div>
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab-btn active" id="pm-tab-img" onclick="setPartModalMode('img')">Image</button>
+        <button type="button" class="modal-tab-btn" id="pm-tab-3d" onclick="setPartModalMode('3d')">Interactive 3D</button>
+        <button type="button" class="modal-close" onclick="closePartModal()">&times;</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <img id="pm-img" class="part-large-img" src="" alt="">
+      <div id="pm-3d" class="modal-3d-wrap" style="display:none"></div>
+    </div>
+    <div class="modal-foot"><span>Source CAD: <code id="pm-stp">—</code></span><span>Drag to rotate individual part 360°</span></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="fs3d-modal" onclick="if(event.target===this) closeFullscreen3D()">
+  <div class="modal-panel wide">
+    <div class="modal-head">
+      <div><h3 id="fs3d-title">Interactive 3D Studio</h3><div class="modal-meta">Drag to rotate • Scroll to zoom • Shift+drag to pan</div></div>
+      <button type="button" class="modal-close" onclick="closeFullscreen3D()">&times;</button>
+    </div>
+    <div class="modal-body" style="padding:0"><div id="fs3d-host" class="modal-3d-wrap"></div></div>
+  </div>
+</div>
+
+<script src="assets/robot_scene_data.js"></script>
+<script src="assets/viewer3d.js"></script>
+<script>
+  function getStepViewer(s) { const el = document.getElementById('cadbox-' + s); return el ? el._cadViewer : null; }
+  window.syncStepCardUI = function (stepNum, subNum, animT, isPlaying) {
+    document.querySelectorAll('#subpills-' + stepNum + ' .sub-pill').forEach(p => p.classList.toggle('active', Number(p.dataset.sub) === subNum));
+    document.querySelectorAll('#step-' + stepNum + ' .substep-card').forEach(c => c.classList.toggle('active', c.id === 'subcard-' + stepNum + '-' + subNum));
+    const scrub = document.getElementById('scrub-' + stepNum);
+    const pct = Math.round(animT * 100);
+    if (scrub && !scrub.matches(':active')) scrub.value = String(pct);
+    const pe = document.getElementById('scrubpct-' + stepNum);
+    if (pe) pe.textContent = pct + '%';
+    const pb = document.getElementById('playbtn-' + stepNum);
+    if (pb) {
+      const total = document.querySelectorAll('#subpills-' + stepNum + ' .sub-pill').length;
+      pb.textContent = isPlaying ? '⏸ Pause Animation' : '▶ Play All (' + total + ' Sub-Steps)';
+      pb.classList.toggle('playing', isPlaying);
+    }
+  };
+  function triggerSubStep(s, sub) { const v = getStepViewer(s); if (v) v.playSubStep(sub, false); }
+  function togglePlayStep(s) { const v = getStepViewer(s); if (!v) return; if (v.isPlaying) v.pauseAnimation(); else v.playAllSubSteps(); }
+  function scrubStep(s, val) { const v = getStepViewer(s); if (v) v.setScrub(Number(val) / 100.0); }
+
+  let currentPartInfo = null, partModalViewer = null;
+  function openPartModal(info) {
+    currentPartInfo = info;
+    document.getElementById('pm-title').textContent = info.name;
+    document.getElementById('pm-sku').textContent = info.sku;
+    document.getElementById('pm-qty').textContent = info.qtyText;
+    document.getElementById('pm-stp').textContent = info.stpFile;
+    document.getElementById('pm-img').src = info.img;
+    document.getElementById('part-modal').classList.add('open');
+    setPartModalMode('img');
+  }
+  function setPartModalMode(mode) {
+    const imgEl = document.getElementById('pm-img'), hostEl = document.getElementById('pm-3d');
+    document.getElementById('pm-tab-img').classList.toggle('active', mode === 'img');
+    document.getElementById('pm-tab-3d').classList.toggle('active', mode === '3d');
+    if (mode === 'img') {
+      imgEl.style.display = 'block'; hostEl.style.display = 'none';
+      if (partModalViewer) { partModalViewer.suspend(); partModalViewer = null; hostEl.innerHTML = ''; }
+    } else {
+      imgEl.style.display = 'none'; hostEl.style.display = 'block';
+      if (partModalViewer) partModalViewer.suspend();
+      hostEl.innerHTML = '';
+      if (currentPartInfo && window.CADViewport) {
+        partModalViewer = new window.CADViewport(hostEl, { mode: 'part', partName: currentPartInfo.proto, posterSrc: currentPartInfo.img, initYaw: 0.85, initPitch: 0.45, initZoom: 1.05, multiColor: false, isModal: true });
+        partModalViewer.activate();
+      }
+    }
+  }
+  function closePartModal() {
+    document.getElementById('part-modal').classList.remove('open');
+    if (partModalViewer) { partModalViewer.suspend(); partModalViewer = null; document.getElementById('pm-3d').innerHTML = ''; }
+  }
+  let fsModalViewer = null;
+  window.openFullscreen3D = function (opts) {
+    const host = document.getElementById('fs3d-host');
+    document.getElementById('fs3d-title').textContent = opts.title || 'Interactive 3D Studio';
+    document.getElementById('fs3d-modal').classList.add('open');
+    if (fsModalViewer) fsModalViewer.suspend();
+    host.innerHTML = '';
+    fsModalViewer = new window.CADViewport(host, Object.assign({}, opts, { isModal: true, onSubStepChange: null }));
+    fsModalViewer.activate();
+    if (opts.mode === 'step') fsModalViewer.playSubStep(fsModalViewer.activeSub, false);
+  };
+  function closeFullscreen3D() {
+    document.getElementById('fs3d-modal').classList.remove('open');
+    if (fsModalViewer) { fsModalViewer.suspend(); fsModalViewer = null; document.getElementById('fs3d-host').innerHTML = ''; }
+  }
+  const KEY = 'sf_progress_ws_base_robot_diff_all_terrain';
+  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const checks = document.querySelectorAll('.step-check');
+  function updateProgress() {
+    let done = 0;
+    checks.forEach(cb => {
+      const card = document.getElementById('step-' + cb.dataset.step);
+      if (cb.checked) { done++; card.classList.add('is-done'); } else card.classList.remove('is-done');
+    });
+    document.getElementById('prog-text').textContent = done + ' / ' + checks.length + ' Steps';
+    document.getElementById('prog-fill').style.width = (done / Math.max(1, checks.length) * 100) + '%';
+  }
+  checks.forEach(cb => {
+    if (saved['s' + cb.dataset.step]) cb.checked = true;
+    cb.addEventListener('change', () => { saved['s' + cb.dataset.step] = cb.checked; localStorage.setItem(KEY, JSON.stringify(saved)); updateProgress(); });
+  });
+  updateProgress();
+  window.addEventListener('DOMContentLoaded', () => { if (window.initAllCADViewports) window.initAllCADViewports(); });
+</script>
+</body>
+</html>

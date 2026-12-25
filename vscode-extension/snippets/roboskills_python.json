@@ -1,0 +1,53 @@
+{
+  "RoboSkills Mission Boilerplate": {
+    "prefix": "sf-mission",
+    "body": [
+      "#!/usr/bin/env python3",
+      "\"\"\"RoboSkills Studio V0.2 — WorldSkills AMR Mission Script.\"\"\"",
+      "from __future__ import annotations",
+      "",
+      "from roboskills_api import StudicaRobot",
+      "",
+      "ALLOW_PHYSICAL_MOTION = False  # Set True ONLY when area is clear",
+      "",
+      "with StudicaRobot(host=\"${1:172.22.11.2}\") as robot:",
+      "    print(robot.health())",
+      "    if ALLOW_PHYSICAL_MOTION and robot.lidar.is_path_clear(min_clearance_m=0.55):",
+      "        ${2:robot.drive.move_distance(0.50, speed=0.20, confirmed=True)}",
+      ""
+    ],
+    "description": "Create a safe RoboSkills WorldSkills AMR mission script"
+  },
+  "RoboSkills Mecanum Strafe & Drive": {
+    "prefix": "sf-mecanum",
+    "body": [
+      "robot.drive.set_velocity(vx=${1:0.20}, vy=${2:0.0}, wz=${3:0.0}, duration=${4:1.0}, confirmed=True)"
+    ],
+    "description": "Send safe holonomic Mecanum cmd_vel command"
+  },
+  "RoboSkills LiDAR Safety Check": {
+    "prefix": "sf-lidar",
+    "body": [
+      "front_m = robot.lidar.min_distance(${1:-30}, ${2:30})",
+      "if front_m is not None and front_m > ${3:0.55}:",
+      "    ${4:robot.drive.move_distance(0.40, speed=0.20, confirmed=True)}",
+      "else:",
+      "    robot.drive.stop()"
+    ],
+    "description": "Read YDLidar front sector clearance before moving"
+  },
+  "RoboSkills Nav2 Goal": {
+    "prefix": "sf-nav-goal",
+    "body": [
+      "robot.nav.go_to_pose(x=${1:1.0}, y=${2:0.0}, yaw_deg=${3:0.0}, confirmed=True)"
+    ],
+    "description": "Send autonomous Nav2 waypoint goal"
+  },
+  "RoboSkills Emergency Stop": {
+    "prefix": "sf-estop",
+    "body": [
+      "robot.estop()"
+    ],
+    "description": "Engage software-interlocked emergency stop immediately"
+  }
+}

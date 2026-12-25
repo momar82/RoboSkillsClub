@@ -1,0 +1,18 @@
+{
+  "robot_id": "drive_train_frame_2",
+  "source_step": "Drive_Train_Frame_2.stp",
+  "bbox_min_mm": [
+    -252.0,
+    -9.3,
+    -54.4
+  ],
+  "bbox_max_mm": [
+    188.1,
+    119.5,
+    363.0
+  ],
+  "span_x_mm": 440.1,
+  "span_y_height_mm": 128.9,
+  "span_z_mm": 417.4,
+  "scene_js_mb": 6.27
+}

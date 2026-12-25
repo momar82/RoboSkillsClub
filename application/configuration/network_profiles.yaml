@@ -1,0 +1,63 @@
+# ==============================================================================
+# RDMS Network Profiles Configuration (Versioned Schema v1.0)
+# Contains NO passwords or private keys. Credentials are stored only via the
+# OS keyring (GNOME Keyring / SecretStorage) or prompted at runtime.
+# ==============================================================================
+
+schema_version: "1.0"
+config_type: "network_profiles"
+active_profile: "development"
+
+ros2_middleware:
+  ros_domain_id: 0
+  rmw_implementation: "rmw_cyclonedds_cpp"
+  ros_localhost_only: 0
+  allow_multicast: true
+
+discovery:
+  mdns_hostname: "vmx.local"
+  mdns_service_types: ["_ssh._tcp.local.", "_workstation._tcp.local."]
+  ssh_port: 22
+  ssh_connect_timeout_sec: 3.0
+  verify_robot_identity: true       # Confirm VMX HAL or studica_ws before accepting candidate
+  scan_only_configured_subnets: true
+  never_run_motors_on_discovery: true
+
+profiles:
+  development:
+    label: "Development Mode (Ethernet to Robot + Wi-Fi to MacBook)"
+    description: "Student laptop uses Ethernet for low-latency robot link and Wi-Fi for MacBook Git sync."
+    laptop:
+      robot_interface: "enp0s31f6"
+      robot_subnet_cidr: "172.22.11.0/24"
+      expected_laptop_ip: "172.22.11.247"
+      dev_host_interface: "wlp0s20f3"
+    robot:
+      interface: "eth0"
+      nm_connection: "eth0-static-shared"
+      default_ip: "172.22.11.2"
+      ssh_username: "vmx"
+      ssh_port: 22
+    cyclonedds:
+      laptop_interface: "enp0s31f6"
+      robot_interface: "eth0"
+      allow_multicast: true
+
+  competition:
+    label: "Competition Mode (Robot Wi-Fi Hotspot)"
+    description: "Student laptop connects directly to the robot's onboard Wi-Fi AP hotspot."
+    laptop:
+      robot_interface: "wlp0s20f3"
+      robot_subnet_cidr: "10.12.34.0/24"
+      expected_wifi_ssid: "vmx-1234"
+    robot:
+      interface: "wlan0"
+      nm_connection: "hotspot-config"
+      hotspot_ssid: "vmx-1234"
+      default_ip: "10.12.34.2"
+      ssh_username: "vmx"
+      ssh_port: 22
+    cyclonedds:
+      laptop_interface: "wlp0s20f3"
+      robot_interface: "wlan0"
+      allow_multicast: true
